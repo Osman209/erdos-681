@@ -89,4 +89,6 @@ AI assistants were used as tools: ChatGPT (OpenAI) and Claude (Anthropic) for di
 
 ## Citation
 
+DOI: [10.5281/zenodo.25675701](https://doi.org/10.5281/zenodo.25675701)
+
 See [`CITATION.cff`](CITATION.cff).
