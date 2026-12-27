@@ -1,5 +1,7 @@
 # Erdős Problem 681
 
+**Website: [osman209.github.io/erdos-681](https://osman209.github.io/erdos-681/)**
+
 *Composite numbers with a large least prime factor just after n.*
 
 Erdős Problem 681 asks whether every large $n$ has some $k$ with $n+k$ composite and $p(n+k) > k^2$, where $p(m)$ is the least prime factor of $m$. This repository does not settle it. It proves that the exceptions are rare: for every fixed $d$,
