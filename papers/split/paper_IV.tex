@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\theoremstyle{plain}
+\emergencystretch=3em
+\title{Erd\H{o}s Problem 681, IV: infinitely many exceptions for exponential thresholds}
+\author{Mohamed Osman\\Independent Researcher}
+\date{Working draft, 27 December 2026 --- not yet reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem 681 asks whether every large $n$ has some $k$ with $n+k$ composite and $p(n+k)>k^2$, where $p(m)$ is the least prime factor of $m$. Papers~I--III show that the exceptions are rare. Here we look at the thresholds $e^{g(k)}$ in place of $k^2$ and show that the exceptions can be infinite in number: at least $X^{1/2-o(1)}$ up to $X$ for $g(k)=k$, at least $X^{1-o(1)}$ for $g(k)=ck$ with $c\ge(\log3)/3$ and for thresholds as small as $\exp(k/(\log k)^a)$ with $a<1$, and infinitely many down to $g(k)=A\,k\log_2k/(\log k\log_3k)$ with a large constant $A$. The constructions are one explicit residue class, the Erd\H{o}s--Rankin construction with the quantitative form of Linnik's theorem, and the construction of Ford, Green, Konyagin, Maynard and Tao, adapted to avoid the class of $n+1$. Below $c=(\log3)/3$ the exceptions are tied to primes: for $c<(\log2)/2$ there is at most one, and for $(\log2)/2\le c<(\log3)/3$ every exception $n\ge2$ has $n+1$ and $n+3$ prime. We also record a conditional statement: composite numbers with a large least prime factor in short intervals would give Problem 681 for every exponent.
+\end{abstract}
+
+\section{The statement}\label{sec:statementIV}
+
+For Erd\H{o}s Problem 681~\cite{B} we keep the notation of Paper~I~\cite{PI}. Let $p(m)$ denote the least prime factor of $m$. For a nondecreasing $g:\mathbb N\to[0,\infty)$ let $E_g(X)$ be the number of $n\le X$ for which no $k\ge1$ has $n+k$ composite and $p(n+k)>e^{g(k)}$, and write $E^{\exp}_\theta$ and $E^{\mathrm{lin}}_c$ for $E_g$ with $g(k)=k^\theta$ and $g(k)=ck$. Paper~I shows that $E_g(X)=o(X)$ when $\sum_k1/g(k)$ diverges, and that $E_g(X)$ has positive lower density when $g(k)\ge k\log2$ and $\sum_k1/g(k)$ converges (Theorem~I.7); Papers~I--III~\cite{PII,PIII} give upper bounds for Problem 681 itself. Results of Papers~I--III are cited as Theorem~I.5, Theorem~II.1 and so on, meaning Theorem~5 of Paper~I.
+
+At $\theta=1$ the exceptional set has density zero (Theorem~I.5), but it is not finite: one explicit residue class consists of exceptions up to a height that grows with the modulus.
+
+\begin{theorem}\label{thm11}
+Let $g$ be nondecreasing with $g(k)\ge\log(k+1)$ for every $k\ge1$, and suppose that $g(k)\ge ck$ for all large $k$, with a fixed $c>1/2$. Then $E_g(X)\ge X^{1-1/(2c)-o(1)}$. In particular $E^{\exp}_1(X)\ge X^{1/2-o(1)}$, and infinitely many $n$ have no $k$ with $n+k$ composite and $p(n+k)>e^{k}$.
+\end{theorem}
+
+For the linear thresholds $e^{ck}$ the hypothesis $g(k)\ge\log(k+1)$ of Theorem~\ref{thm11} means $c\ge\log2$. Below that value the first offsets cannot be closed by any prime, and the exceptions are forced onto primes.
+
+\begin{theorem}\label{thm12}
+(a) If $c<(\log2)/2$, then $E^{\mathrm{lin}}_c(X)\le1$ for every $X$: the only possible exception is $n=1$. (b) If $(\log2)/2\le c<(\log3)/3$, then every exception $n\ge2$ has $n+1$ and $n+3$ both prime. In particular, if there are infinitely many exceptions for some such $c$, there are infinitely many twin primes. (c) If $(\log3)/3\le c<\log2$, then every exception $n\ge2$ has $n+1$ prime.
+\end{theorem}
+
+In case (c) the exceptions can still be produced, by a residue class with a much smaller modulus and the quantitative form of Linnik's theorem on primes in a progression. The same construction works below the linear thresholds.
+
+\begin{theorem}\label{thm13}
+Let $g$ be nondecreasing, with $g(k)\ge\log k$ for every $k\ge2$ and
+\[
+\frac{g(k)\log k}{k(\log\log k)^2}\longrightarrow\infty .
+\]
+Then $E_g(X)\ge X^{1-o(1)}$. In particular $E^{\mathrm{lin}}_c(X)\ge X^{1-o(1)}$ for every $c\ge(\log3)/3$, and $E_g(X)\ge X^{1-o(1)}$ when $g$ is nondecreasing, $g(k)\ge\log k$ for every $k\ge2$, and $g(k)=k/(\log k)^a$ for large $k$, with any fixed $0<a<1$.
+\end{theorem}
+
+So for the thresholds $e^{ck}$, by Theorems~II.1, \ref{thm12} and~\ref{thm13},
+\[
+\begin{cases}
+E^{\mathrm{lin}}_c(X)\le1, & c<\frac{\log2}2,\\
+E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-2-e^{-\gamma}/c+\varepsilon}, & \frac{\log2}2\le c<\frac{\log3}3,\\
+X^{1-o(1)}\le E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-1-e^{-\gamma}/c+\varepsilon}, & \frac{\log3}3\le c<\log2,\\
+X^{1-o(1)}\le E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-e^{-\gamma}/c+\varepsilon}, & c\ge\log2.
+\end{cases}
+\]
+In the second range every exception $n\ge2$ has $n+1$ and $n+3$ prime. When $\sum1/g(k)$ diverges, as for linear $g$ and for $g(k)=k/(\log k)^a$, the exceptions have density zero by Theorem~I.7(a); Theorem~\ref{thm13} also covers $g$ with $\sum1/g(k)<\infty$, such as $g(k)=k^2$, where Theorem~I.7 decides the density. For linear thresholds Theorem~\ref{thm13} improves the count $X^{1-1/(2c)-o(1)}$ of Theorem~\ref{thm11}, which needs no primes in progressions.
+
+The construction in the proof of Theorem~\ref{thm13} is the classical one for large gaps between primes. The best known one, due to Ford, Green, Konyagin, Maynard and Tao~\cite{FGKMT}, can be used in its place once one checks that it can avoid the residue class that would fall on $n+1$; this gives a weaker condition on $g$.
+
+\begin{theorem}\label{thm14}
+Let $g$ be nondecreasing, with $g(k)\ge\log k$ for every $k\ge2$ and
+\[
+\frac{g(k)\log k\,\log_3k}{k\log_2k}\longrightarrow\infty ,
+\]
+where $\log_2=\log\log$ and $\log_3=\log\log\log$. Then $E_g(X)\ge X^{1-o(1)}$.
+\end{theorem}
+
+Theorem~\ref{thm14} contains Theorem~\ref{thm13}. In the author's reading its condition is the limit of this method with the known constructions: the cost $\log Q$ of closing $K$ offsets is, up to constants, the inverse of the longest known gap between primes, given by~\cite{FGKMT}. For infinitely many exceptions the ratio in Theorem~\ref{thm14} need not tend to infinity; a large constant is enough.
+
+\begin{corollary}\label{cor15}
+Put $F(k)=k\log_2k/(\log k\log_3k)$. There are absolute constants $A_0$ and $B$ such that, if $g$ is nondecreasing, $g(k)\ge\log k$ for every $k\ge2$, and $g(k)\ge A\,F(k)$ for all large $k$ with some $A\ge A_0$, then $E_g(X)\ge X^{1-B/A}$ for all large $X$. In particular there are infinitely many exceptions.
+\end{corollary}
+
+Theorem~\ref{thm11} is proved in Section~\ref{sec:proofsIV} with one residue class and no sieve, and the other results right after it; Section~\ref{sec:open} records a conditional statement and what stays open. Numerical checks of several statements are in the accompanying code; no proof uses them.
+
+\section{Proofs}\label{sec:proofsIV}
+
+\emph{Proof of Theorem~\ref{thm11}.} Let $K_X$ be the largest $k$ with $2g(k)<\log2X$; it exists for large $X$ because $g(k)\ge ck$ for large $k$. If $n\le X$ and $n+k$ is composite with $p(n+k)>e^{g(k)}$, then $n+k\ge p(n+k)^2>e^{2g(k)}$. For $k>X$ this is impossible, since $e^{2g(k)}\ge(k+1)^2>2k>n+k$; for $k\le X$ it gives $2g(k)<\log(n+k)\le\log2X$, so $k\le K_X$. Hence only $k\le K_X$ can help an $n\le X$.
+
+Let $P$ be the product of the primes $p\le K_X+1$, and take $n\equiv1\pmod P$ with $P<n\le X$. For $k\le K_X$ the integer $k+1$ lies in $[2,K_X+1]$, so it has a prime factor $p\le k+1$, and $p\mid P$. Then $n+k\equiv k+1\equiv0\pmod p$, and $n+k>n>P\ge p$, so $n+k$ is composite with $p(n+k)\le p\le k+1\le e^{g(k)}$. So no $k$ helps, and every such $n$ is counted by $E_g(X)$. There are at least $X/P-2$ of them.
+
+For large $X$ we have $K_X\ge k_1$, where $g(k)\ge ck$ for $k\ge k_1$, and then \[cK_X\le g(K_X)<\frac12\log2X,\] so $K_X+1\le(1+o(1))\log X/(2c)$. By the prime number theorem $\log P=\theta(K_X+1)=(1+o(1))(K_X+1)$, so $P\le X^{1/(2c)+o(1)}$ and $E_g(X)\ge X/P-2\ge X^{1-1/(2c)-o(1)}$. For $g(k)=k$ we have $g(k)\ge\log(k+1)$ and $c=1$, which gives the second statement. \qed
+
+The class $n\equiv1\pmod P$ works because the prime $p$ that closes the offset $k$ divides $k+1$, so it never exceeds $k+1\le e^{k}$. For $\theta<1$ the same class gives nothing: the offsets that can help run up to \[(\frac12\log2X)^{1/\theta},\] and the modulus exceeds $X$.
+
+\emph{Proof of Theorem~\ref{thm12}.} If $e^{ck}<2$, no prime is at most $e^{ck}$, so a composite $n+k$ has $p(n+k)\ge2>e^{ck}$ and $k$ helps. Hence, for an exception $n$, every $k$ with $e^{ck}<2$ has $n+k$ prime.
+
+(a) If $c<(\log2)/2$, then $e^{c}<e^{2c}<2$, so $n+1$ and $n+2$ are both prime. One of them is even, so it equals $2$, and $n=1$.
+
+(b) and (c) Since $c<\log2$, $e^{c}<2$ and $n+1$ is prime; for $n\ge2$ it is odd, so $n$ is even. In (b), moreover, $e^{3c}<3$, so a composite $n+3$ would need $p(n+3)\le e^{3c}<3$, that is $2\mid n+3$, which is false because $n+3$ is odd. So $n+3$ is prime. \qed
+
+The value $(\log3)/3$ is where the class \[n\equiv0\pmod{\prod_{p\le K}p}\] starts to close every offset $2\le k\le K$: there $p\mid n+k$ exactly when $p\mid k$, so $p\le k$, and $k\le e^{ck}$ for every $k\ge2$ exactly when $c\ge\max_{k\ge2}(\log k)/k=(\log3)/3$. This class keeps $n+1$ prime to the modulus, but its modulus is $X^{1/(2c)+o(1)}$, so finding a prime $n+1$ in it is beyond the known bounds for the least prime in a progression. The proof of Theorem~\ref{thm13} below keeps this class for the small primes and closes the remaining offsets with a modulus $X^{o(1)}$.
+
+\emph{Proof of Theorem~\ref{thm13}.} For large $X$ let $K$ be the largest $k$ with $2g(k)<\log2X$, and put $x=K$. Only $k\le K$ can help an $n\le X$: a composite $n+k$ with $p(n+k)>e^{g(k)}$ has $n+k\ge p(n+k)^2>e^{2g(k)}$; for $K<k\le X$ this exceeds $2X\ge n+k$, and for $k>X\ge3$ it exceeds $k^2>2k>n+k$, since $g(k)\ge\log k$. The hypothesis gives $g(k)\ge k/\log k$ for large $k$, and $\log Q=o(g(x))=o(\log X)$ below will follow from it. We build a class $a\bmod Q$ such that every $k\in[2,x]$ has a prime $p\mid Q$ with $p\le e^{g(k)}$ and $p\mid a+k$, and $\gcd(a+1,Q)=1$. Choosing a residue class of $n$ modulo $p$ is the same as choosing the class $r\bmod p$ of the offsets $k$ with $p\mid n+k$; we never choose $r\equiv1\pmod p$, so that $p\nmid n+1$. Put
+\begin{gather*}
+w=\max\bigl(\min\{j\ge2:g(j)\ge2\log x\},\ \lceil\log x\rceil\bigr),\qquad u=e^2\log\log x,\\
+z=x^{1/u},\qquad y=10e^2\,\frac{x(\log\log x)^2}{\log x}.
+\end{gather*}
+Since $g(j)\ge j/\log j$ for large $j$, $w\le3\log x\log\log x$, so $\log w\le(1+o(1))\log\log x$; and $w\ge\log x$. For large $x$, $w<z<y/2$, $(y/2)^2>x$ and $2x/y<w$. Every $k>w$ has $g(k)\ge2\log x$, so $e^{g(k)}\ge x^2>y$.
+
+\emph{Step 1.} For every prime $p\le w$ and every prime $z<p\le y/2$ take $r=0$: $p\mid n+k$ exactly when $p\mid k$. Such a $p$ closes $k$ correctly, because $p\le k\le e^{g(k)}$ for $k\ge2$. Every $k\in[2,w]$ is closed. An offset $k\in[2,x]$ left open has all its prime factors in $(w,z]\cup(y/2,\infty)$. If it has a prime factor $P>y/2$, then $k=Pa$ with $a\le x/P<2x/y<w$, and $a$ has no prime factor $\le w$, so $a=1$ and $k$ is a prime in $(y/2,x]$. Otherwise all prime factors of $k$ lie in $(w,z]$. So the open offsets are the set $U_1$ of primes in $(y/2,x]$ and the set $U_2$ of integers $k\le x$ with all prime factors in $(w,z]$.
+
+For $U_2$ use Rankin's trick: for $0<\sigma\le1$,
+\[
+|U_2|\le\sum_{m}\Bigl(\frac xm\Bigr)^{\sigma}=x^{\sigma}\prod_{w<p\le z}\bigl(1-p^{-\sigma}\bigr)^{-1},
+\]
+the sum over all $m$ with prime factors in $(w,z]$. Take $\sigma=1-v/\log z$ with $e^v=u/A$, $A=\log(\log z/\log w)$; for large $x$, $A\le\log\log x$, so $v\ge2$, and $\sigma\ge9/10$. Since $p^{v/\log z}\le e^v$ for $p\le z$, Mertens' theorem gives \[\sum_{w<p\le z}p^{-\sigma}\le e^v(A+o(1))=u+o(u),\] and the terms $p^{-j\sigma}$ with $j\ge2$ add $o(1)$. With $x^{\sigma}=x\,e^{-vu}$ this gives \[|U_2|\le x\exp(-u(v-1)+o(u))\le x\exp(-(1-o(1))u)\le x(\log x)^{-e^2+o(1)}.\]
+
+\emph{Step 2.} For each prime $p\in(w,z]$ choose $r_p$ uniformly among the $p-1$ classes $r\not\equiv1\pmod p$, independently. A prime $q\in U_1$ is not divisible by $p$, so it is closed by $p$ with probability $1/(p-1)$ if $q\not\equiv1\pmod p$, and with probability $0$ otherwise. The number $q-1<x$ has at most $\log x/\log w$ prime factors above $w$, so the expected number of $q\in U_1$ left open is at most
+\[
+|U_1|\prod_{w<p\le z}\Bigl(1-\frac1{p-1}\Bigr)\cdot\Bigl(1+\frac2w\Bigr)^{\log x/\log w}\le(1+o(1))\,\pi(x)\frac{\log w}{\log z},
+\]
+by Mertens' theorem, since $(2/w)(\log x/\log w)\le2/\log w\to0$. Fix a choice of the $r_p$ with at most this many. With $\pi(x)\le1.26x/\log x$~\cite{RS}, $\log z=\log x/u$ and $\log w\le(1+o(1))\log\log x$, at most \[(1.26+o(1))e^2x(\log\log x)^2/(\log x)^2\] primes of $U_1$ stay open. The primes $p\in(w,z]$ close only offsets that are already closed or lie in $U_1\cup U_2$, all larger than $w$, and for those $p\le z<e^{g(k)}$.
+
+\emph{Step 3.} Every offset $k$ still open lies in $U_1\cup U_2$, so $k>w$ and $e^{g(k)}>y$: every prime $p\le y$ may close it. Their number is at most \[(1.26+o(1))e^2x(\log\log x)^2/(\log x)^2+x(\log x)^{-e^2+o(1)}.\] The primes in $(y/2,y]$ number at least \[y/(3\log y)\ge(10/3)e^2x(\log\log x)^2/(\log x)^2\] for large $x$, which is more than the open offsets plus one. Take the open offsets one by one and give each one an unused prime $P\in(y/2,y]$ with $P\nmid k-1$, with $r_P\equiv k\pmod P$. Since $(y/2)^2>x>k-1$, at most one prime of $(y/2,y]$ divides $k-1$, so such a $P$ is always left. For the unused primes $p\le y$ take $r_p=0$.
+
+Let $Q=\prod_{p\le y}p$ and let $a\bmod Q$ be the class of $n$ so obtained. Every $k\in[2,x]$ is closed by a prime $p\mid Q$ with $p\le e^{g(k)}$, no $r_p$ is $\equiv1$, so $\gcd(a+1,Q)=1$, and \[\log Q=\theta(y)\le(1+o(1))y\ll x(\log\log x)^2/\log x.\] By the hypothesis on $g$ this is $o(g(x))$, and $g(x)<\frac12\log2X$, so $Q=X^{o(1)}$.
+
+\emph{The primes.} By the quantitative form of Linnik's theorem~\cite[Corollary~18.8]{IK}, as quoted in~\cite[Lemma~6]{CLR}, if $\gcd(b,q)=1$ and $q\le c_0x^{c_0}$ for a suitable absolute $c_0>0$, then \[\sum_{p\le x,\,p\equiv b\,(q)}\log p\gg x/(\varphi(q)\sqrt q).\] With $q=Q=X^{o(1)}$, $b=a+1$ and $x=X$, the number of primes $q'\le X$ with $q'\equiv a+1\pmod Q$ is at least $X/(Q^{3/2}\log X)\ge X^{1-o(1)}$. Each such prime does not divide $Q$, so $q'>y$; put $n=q'-1<X$. Then $k=1$ does not help, because $n+1$ is prime; every $k\in[2,K]$ does not help, because a prime $p\le e^{g(k)}$ divides $n+k$, so $n+k$ is either that prime or composite with $p(n+k)\le e^{g(k)}$; and no $k>K$ helps $n\le X$. So each such $n$ is an exception, and $E_g(X)\ge X^{1-o(1)}$.
+
+For $g(k)=ck$ the condition $g(k)\ge\log k$ for $k\ge2$ is $c\ge\max_{k\ge2}(\log k)/k=(\log3)/3$, and the growth condition holds. For $g$ nondecreasing with $g(k)\ge\log k$ for every $k\ge2$ and $g(k)=k/(\log k)^a$ for large $k$, the ratio in the hypothesis is $(\log k)^{1-a}/(\log\log k)^2\to\infty$ when $a<1$. \qed
+
+The proof is the Erd\H{o}s--Rankin construction for large gaps between primes, with the small primes in the class $0$ so that each one closes only offsets $k$ with $p\le k$. Linnik's theorem in its original form~\cite{Li44}, with the exponent $5.5$ of Heath-Brown~\cite{HB92}, already gives one exception up to $X$ for each large $X$; the quantitative form gives the count. A class modulo $Q$ that closes every offset up to $K$ makes an interval of length $K-1$ free of integers prime to $Q$, so Iwaniec's bound~\cite{Iw} forces $\log Q\gg K^{1/2}$; once $g(K)$ is of smaller order than $K^{1/2}$, the modulus exceeds $X$, and one class contains at most one $n\le X$. The proof has been checked once.
+
+\emph{Proof of Theorem~\ref{thm14}.} We use the construction of~\cite{FGKMT}, in the notation of its Sections~3, 4 and~6 (arXiv version 3), and check that it can avoid the class $1$. For large $x$ let $y,z,S,P,Q$ be as in~\cite[(3.1)--(3.5)]{FGKMT}: $y=cx\log x\log_3x/\log_2x$, $z=x^{\log_3x/(4\log_2x)}$, $S$ the primes in $(\log^{20}x,z]$, $P$ the primes in $(x/2,x]$, $Q$ the primes in $(x,y]$.
+
+\emph{Claim.} Theorem~2 of~\cite{FGKMT} holds with $a_s\not\equiv1\pmod s$ for every $s\in S$ and $b_p\not\equiv1\pmod p$ for every $p\in P$; that is, there are such classes with \[\#(Q\cap S(\vec a)\cap S(\vec b))\ll x/\log x.\]
+
+(a) Choose each $a_s$ uniformly among the $s-1$ classes other than $1$, independently. In the proof of~\cite[Lemma~6.1]{FGKMT}, for distinct $n_1,\dots,n_t$ ($t\le\log x$, $|n_i|=O(x^{O(1)})$), the probability that $a_s$ avoids them all is $1-t/s$ except for $O(\log^3x)$ values of $s$, where it is $(1+O(\log^{-19}x))(1-t/s)$. With the new choice and every $n_i\ne1$, it is $1-t/(s-1)=(1-t/s)(1+O(t/s^2))$ unless $s$ divides some $n_i-n_j$ or some $n_i-1$; the latter adds $O(t\log x)=O(\log^2x)$ values of $s$, and for them the probability lies between $1-t/(s-1)$ and $1$, so it is again $(1+O(\log^{-19}x))(1-t/s)$. The factors $1+O(t/s^2)$ multiply to $1+O(\log^{-18}x)$ over $s>\log^{20}x$, so~\cite[Lemma~6.1]{FGKMT} holds as stated for distinct $n_i\ne1$. In Corollary~5 of~\cite{FGKMT} the $n_i$ are primes of $Q$. In (6.18)--(6.20) and the two moment computations in the proof of Lemma~6.2 the integer $1$ can occur only when $\tilde n_p+h_ip=1$ or $q+(h_j-h_i)p=1$, which fixes $\tilde n_p$ (respectively $p$) given the other indices; by~\cite[(6.10)]{FGKMT}, $\Pr(\tilde n_p=n)\ll x^{-2/3+o(1)}$, so these terms add at most $r\,x^{-2/3+o(1)}$ in (6.18)--(6.19), at most $\#P\,r\,x^{-2/3+o(1)}$ in (6.20), and at most $y\,r^2x^{-2/3+o(1)}=x^{1/3+o(1)}$ to each moment in Lemma~6.2, against main terms of size $\sigma^r=x^{o(1)}$, $\#P$ and $x^{1-o(1)}$ respectively.
+
+(b) Replace $Z_p(\vec a;n)$ in~\cite[(6.16)]{FGKMT} by \[Z_p(\vec a;n)\,1[n\not\equiv1\ (\mathrm{mod}\ p)],\] and $X_p(\vec a)$ in (6.14)--(6.15) by the sum of these. The removed values of $n\in[-y,y]$ number at most $2y/p+1$ for each $p$, so by (6.10) the removed mass is $x^{-2/3+o(1)}$, which is absorbed in the error terms of (6.15), (6.18) and (6.19); so Lemma~6.3 still holds. In (6.20) the removed terms add $O(\#P\,x^{-2/3+o(1)})$. In (6.21) a removed term $Z_p(\vec a;q-h_ip)$ has $q\equiv1\pmod p$; since $0<q-1<y<(x/2)^2$, at most one $p\in P$ divides $q-1$, so at most $r$ terms of size $x^{-2/3+o(1)}$ are removed for each $q$, against a main term $\sigma^{r-1}u\,x/(2y)\ge x^{-o(1)}$. The bound \[\Pr(q\in e_p(\vec a)\mid\vec a=\vec a)\le x^{-1/2-1/10}\] still follows from (6.10) and (6.15). So Theorem~4 of~\cite{FGKMT} holds, with $n_p\not\equiv1\pmod p$ always (for $p\notin P(\vec a)$, $n_p=0$). In its deduction of Theorem~2, the sets $e'_p(\vec a)$ given by Corollary~4 have essential range contained in that of $e_p(\vec a)$ together with $\emptyset$; so a nonempty $e'_p(\vec a)$ equals $\{n+h_ip\}\cap Q\cap S(\vec a)$ for some $n$ with $n\not\equiv1\pmod p$, and we take $b_p=n$; for empty $e'_p(\vec a)$ we take $b_p=0$. This proves the claim.
+
+\emph{The class.} Choosing a residue class of $n$ modulo $p$ is again the same as choosing the class $r_p$ of the offsets $k$ with $p\mid n+k$. Take $r_s=a_s$ for $s\in S$, $r_p=b_p$ for $p\in P$, and $r_p=0$ for the other primes $p\le x$, as in~\cite[Section~3]{FGKMT}. An offset $k\in[2,y]$ in no class $r_p$, $p\le x$, has no prime factor $\le\log^{20}x$ or in $(z,x/2]$. If $k>x$, it lies in the set $T$ of~\cite[Section~3]{FGKMT}, of size $\ll x/\log x$. If $k\le x$, it is either $z$-smooth, and the $z$-smooth integers up to $y$ number $\ll y(\log x)^{-4+o(1)}$ by~\cite[Section~3]{FGKMT}, or it has a prime factor $P'>x/2$, and then $k=P'$, since another factor would be at least $\log^{20}x$ and make $k>x$. So at most $C_1x/\log x$ offsets in $[2,y]$ remain, with $C_1$ absolute. Take $C$ so large that $(x,Cx]$ contains more than $C_1x/\log x+1$ primes, and give each remaining $k$ its own prime $P\in(x,Cx]$ with $P\nmid k-1$ and $r_P\equiv k\pmod P$; since $k-1<y<x^2$, at most one prime of $(x,Cx]$ divides $k-1$. For the unused primes $p\le Cx$ take $r_p=0$.
+
+No $r_p$ is $\equiv1$, so $\gcd(a+1,Q)=1$ for the resulting class $a$ modulo $Q=\prod_{p\le Cx}p$, and $\log Q\le(1+o(1))Cx$. Every $k\in[2,\log^{20}x]$ has a prime factor $p\le k\le e^{g(k)}$ with $r_p=0$. Every $k\in(\log^{20}x,y]$ is closed by some prime $p\le Cx$, and $e^{g(k)}\ge Cx$ there for large $x$, because the hypothesis gives $g(j)\ge j/\log j$ for large $j$.
+
+\emph{The count.} For large $X$ let $K$ be the largest $k$ with $2g(k)<\log2X$, and let $x$ be the least value with $y\ge K$, so that $x\asymp K\log_2K/(\log K\log_3K)$. By the hypothesis, $\log Q\ll x=o(g(K))=o(\log X)$, so $Q=X^{o(1)}$. As in the proof of Theorem~\ref{thm13}, only $k\le K$ can help an $n\le X$, and~\cite[Corollary~18.8]{IK}, as quoted in~\cite[Lemma~6]{CLR}, gives at least $X^{1-o(1)}$ primes $q'\le X$ with $q'\equiv a+1\pmod Q$; each $n=q'-1$ is an exception, so $E_g(X)\ge X^{1-o(1)}$. \qed
+
+The changes were checked against Sections~3, 4 and~6 of arXiv version~3 of~\cite{FGKMT}; the proof has been checked once.
+
+\emph{Proof of Corollary~\ref{cor15}.} The proof of Theorem~\ref{thm14} uses the growth of $g$ in two places only. The first is $e^{g(k)}\ge Cx$ for $k>\log^{20}x$, which holds here because $g(k)\ge A\,F(k)\ge k/\log k$ for large $k$. The second is $\log Q=o(\log X)$, which we replace by a bound with a constant. Since $x$ is the least value with $y=cx\log x\log_3x/\log_2x\ge K$, we have $x\le(2/c)F(K)$ for large $K$, so $\log Q\le(1+o(1))Cx\le C_2F(K)$ with $C_2=3C/c$, an absolute constant. As $2g(K)<\log2X$ and $g(K)\ge A\,F(K)$,
+\[
+\log Q\le\frac{C_2}{A}\,g(K)\le\frac{C_2}{2A}\log2X .
+\]
+Let $c_0$ be the constant of~\cite[Corollary~18.8]{IK} and take $A_0$ so large that $C_2/(2A_0)<c_0/2$; then $Q\le c_0X^{c_0}$ for large $X$, and the count in the proof of Theorem~\ref{thm14} gives at least \[X/(Q^{3/2}\log X)\ge X^{1-3C_2/(4A)-o(1)}\] exceptions $n\le X$. This is at least $X^{1-B/A}$ with $B=C_2$. \qed
+
+
+\section{What stays open}\label{sec:open}
+
+The question for a single $n$ asks for a composite number with large least prime factor in a short interval. The next statement records this as an implication; its hypothesis is not proved here.
+
+\begin{proposition}\label{propcond}
+Let $d>0$. Suppose there are $\delta>0$ and $0<\eta<\delta/d$ such that, for every large $x$, the interval $(x,x+x^{\eta}]$ contains a composite $m$ with $p(m)>x^{\delta}$. Then $E_d(X)$ is bounded. In particular, if for some $\delta>0$ and $A>0$ every interval $(x,x+(\log x)^A]$ with $x$ large contains a composite $m$ with $p(m)>x^{\delta}$, then $E_d(X)$ is bounded for every $d>0$.
+\end{proposition}
+
+\begin{proof}
+Take $x=n$ large and $m=n+k$ with $1\le k\le n^{\eta}$. Then $m$ is composite and $k^d\le n^{d\eta}<n^{\delta}<p(n+k)$, so $n$ is not an exception. For the second statement, $(\log x)^A\le x^{\eta}$ for large $x$ with $\eta=\delta/(2d)$.
+\end{proof}
+
+A composite $m\le 2x$ has $p(m)\le\sqrt{2x}$, so the hypothesis needs $\delta\le1/2$, and for $d=2$ it asks for intervals of length $x^{\eta}$ with $\eta<1/4$. The linear sieve gives numbers free of primes below $x^{\delta}$ in $(x,x+x^{\eta}]$ only for $\delta<\eta/2$, and such numbers may be prime.
+
+None of the results of Papers~I--IV shows that the exceptional set for the threshold $k^d$ is finite. Theorem~\ref{thm11} shows that the size of the threshold matters: for $e^{k}$ the exceptional set is infinite, so a proof of finiteness must use the size of $k^d$. For the thresholds $e^{ck}$ the range $(\log2)/2\le c<(\log3)/3$ contains the twin prime problem (Theorem~\ref{thm12}). Going below the thresholds of Corollary~\ref{cor15} with a single residue class would need longer gaps between primes than are known, and below $g(K)\asymp K^{1/2}$ Iwaniec's bound~\cite{Iw} rules it out. In the author's reading, the new part of this paper is the explicit class of Theorem~\ref{thm11}, the split of the thresholds $e^{ck}$ in Theorems~\ref{thm12} and~\ref{thm13}, and the use of the construction of~\cite{FGKMT} in Theorem~\ref{thm14} and Corollary~\ref{cor15}.
+
+\begin{thebibliography}{9}
+\bibitem{B} T.~F. Bloom, Erd\H{o}s Problems, Problem 681, \url{https://www.erdosproblems.com/681}.
+\bibitem{RS} J.~B. Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\bibitem{Iw} H.~Iwaniec, On the problem of Jacobsthal, \emph{Demonstratio Math.} \textbf{11} (1978), 225--231.
+\bibitem{Li44} Yu.~V. Linnik, On the least prime in an arithmetic progression I. The basic theorem, \emph{Rec. Math. (Mat. Sbornik) N.S.} \textbf{15(57)} (1944), 139--178.
+\bibitem{HB92} D.~R. Heath-Brown, Zero-free regions for Dirichlet $L$-functions, and the least prime in an arithmetic progression, \emph{Proc. London Math. Soc. (3)} \textbf{64} (1992), 265--338.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, American Mathematical Society, 2004.
+\bibitem{CLR} E.~Croot, N.~Lyall and A.~Rice, Polynomials and primes in generalized arithmetic progressions (revised version), arXiv:1310.5275.
+\bibitem{FGKMT} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao, Long gaps between primes, \emph{J. Amer. Math. Soc.} \textbf{31} (2018), 65--105; arXiv:1412.5029 (version 3 used here).
+\bibitem{PI} M.~Osman, Erd\H{o}s Problem 681, I: density zero and moments of reduced residues, working draft, 27 December 2026 (Paper I).
+\bibitem{PII} M.~Osman, Erd\H{o}s Problem 681, II: lower tails for reduced residues and the rate at $\theta=1$, working draft, 27 December 2026 (Paper II).
+\bibitem{PIII} M.~Osman, Erd\H{o}s Problem 681, III: a stretched-exponential rate, working draft, 27 December 2026 (Paper III).
+\end{thebibliography}
+
+\section*{AI assistance}
+Parts of this work were developed with the help of AI assistants (ChatGPT and Claude), used for discussion, literature search, checking of arguments and computation. Meta AI was used subsequently to review later drafts. The author checked the statements and proofs and is responsible for any error.
+
+\bigskip
+\noindent Contact: \texttt{mohamedosmannn2999@gmail.com}
+
+\end{document}

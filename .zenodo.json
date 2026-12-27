@@ -1,0 +1,31 @@
+{
+  "title": "Erdős Problem 681: the exceptional set is thin",
+  "description": "<p>Erd&#337;s Problem 681 asks whether every large n has some k with n+k composite and p(n+k) &gt; k<sup>2</sup>, where p(m) is the least prime factor of m. This record does not settle it. It proves that the exceptions are rare: for every fixed d the number of n &le; X with no k such that n+k is composite and p(n+k) &gt; k<sup>d</sup> is O(X exp(&minus;c<sub>d</sub> log X / log log X)), and outside such a set every n has many such k in a window of length a power of log X.</p><p>For thresholds e<sup>g(k)</sup> in place of k<sup>d</sup>: for g(k) = k<sup>&theta;</sup> with &theta; &lt; 1 the exceptions number O(X exp(&minus;(log X)<sup>c</sup>)); at &theta; = 1 they have density zero, at most X (log X)<sup>&minus;e<sup>&minus;&gamma;</sup>+&epsilon;</sup>, but at least X<sup>1/2&minus;o(1)</sup>; for g(k) = ck there is at most one exception when c &lt; (log 2)/2, every exception gives twin primes n+1, n+3 when c &lt; (log 3)/3, and there are at least X<sup>1&minus;o(1)</sup> when c &ge; (log 3)/3; for general nondecreasing g the exceptions have a natural density, positive exactly when the sum of 1/g(k) converges (for g(k) &ge; k log 2). Along the way: a stretched-exponential lower tail for reduced residues in short intervals, and bounds for the density of witness-free residue classes.</p><p>The record contains a summary (8 pages) with one complete proof of the strongest bound, four papers (I&ndash;IV) with the details, the same four papers in one combined file, and every script whose output is quoted, including an exact count of the exceptions up to 2&middot;10<sup>13</sup> (701 exceptions in [10<sup>13</sup>, 2&middot;10<sup>13</sup>)).</p><p><strong>Status.</strong> Research draft, not peer reviewed. No priority is claimed; the results may be known or folklore. AI tools (ChatGPT, OpenAI; Claude, Anthropic; Meta AI) were used throughout the work and its review; every number reported is printed by a script in the archive.</p>",
+  "creators": [
+    {
+      "name": "Osman, Mohamed A.",
+      "orcid": "0009-0004-5912-999X"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "version": "1.0.0",
+  "publication_date": "2026-12-27",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Erdos problems",
+    "Erdos Problem 681",
+    "least prime factor",
+    "rough numbers",
+    "reduced residues",
+    "short intervals",
+    "sieve methods",
+    "Brun-Hooley sieve",
+    "Montgomery-Vaughan moments",
+    "negative association",
+    "martingale lower tail",
+    "Jacobsthal function",
+    "exceptional set",
+    "computation"
+  ]
+}

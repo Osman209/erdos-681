@@ -1,0 +1,1018 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\theoremstyle{plain}
+\emergencystretch=3em
+\title{Erd\H{o}s Problem 681: the exceptional set is thin}
+\author{Mohamed Osman\\Independent Researcher}
+\date{Working draft, version 11, 27 December 2026 --- not yet reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem 681 asks whether every large $n$ has some $k$ with $n+k$ composite and $p(n+k)>k^2$, where $p(m)$ is the least prime factor of $m$. We do not settle it. Let $E_g(X)$ count the $n\le X$ for which no $k$ has $n+k$ composite and $p(n+k)>e^{g(k)}$. For the threshold $k^d$ with fixed $d$ we show $E_g(X)\ll_dX\exp(-c_d\log X/\log\log X)$. For $g(k)=k^\theta$ we show $E_g(X)\ll X\exp(-(\log X)^{c(\theta)})$ when $\theta<1$; $X^{1/2-o(1)}\le E_g(X)\ll X(\log X)^{-e^{-\gamma}+\varepsilon}$ when $\theta=1$; and $\liminf_XE_g(X)/X>0$ when $\theta>1$. For $g(k)=ck$, every exception $n\ge2$ has $n+1$ and $n+3$ prime when $c<(\log3)/3$, and $E_g(X)\ge X^{1-o(1)}$ when $c\ge(\log3)/3$, and also when $g(k)=k/(\log k)^a$ with $a<1$. For nondecreasing $g$ the exceptions have a natural density, which for $g(k)\ge k\log2$ is positive exactly when $\sum1/g(k)<\infty$. The tools are moments of reduced residues in short intervals, the Brun--Hooley sieve in the explicit form of Ford and Halberstam, negative association and a martingale lower-tail bound. An exact count of the exceptions up to $2\cdot10^{13}$ is reported as a measurement.
+\end{abstract}
+
+\noindent\emph{This is the combined version of four papers: Paper~I (Theorems~\ref{thm}--\ref{thm6} and~\ref{thm8}, density zero and moments of reduced residues), Paper~II (Theorem~\ref{thm7}, Lemmas~\ref{tail}--\ref{tail3} and Proposition~\ref{propdK}, lower tails for reduced residues and the rate at $\theta=1$), Paper~III (Theorems~\ref{thm9} and~\ref{thm10} and Section~\ref{sec:census}, a stretched-exponential rate) and Paper~IV (Theorems~\ref{thm11}--\ref{thm14}, Corollary~\ref{cor15} and Proposition~\ref{propcond}, infinitely many exceptions for exponential thresholds). The four papers have their own numbering; the mathematics is the same.}
+
+\section{The statement}\label{sec:statement}
+
+Let $p(m)$ denote the least prime factor of $m$, and fix a real number $d>0$. Call $n$ \emph{$d$-good} if there is $k\ge 1$ with $n+k$ composite and $p(n+k)>k^d$. Erd\H{o}s Problem 681~\cite{B} asks whether every large $n$ is $2$-good; the problem page remarks that the same may hold with $k^2$ replaced by $k^d$ for any $d$. For a nondecreasing $g:\mathbb N\to[0,\infty)$ put
+\[
+E_g(X)=\#\bigl\{n\le X:\ \text{no }k\ge1\text{ has }n+k\text{ composite and }p(n+k)>e^{g(k)}\bigr\},
+\]
+and write $E_d$, $E^{\exp}_\theta$ and $E^{\mathrm{lin}}_c$ for $E_g$ with $g(k)=d\log k$, $k^\theta$ and $ck$. So $E_d(X)$ counts the $n\le X$ that are not $d$-good.
+
+\begin{theorem}\label{thm}
+For every fixed $d>0$, $E_d(X)=o(X/\log X)$. In words, the $n$ that are not $d$-good have density zero, even inside the set of $n$ with $n+1$ prime.
+\end{theorem}
+
+The bound $E_d(X)\le \pi(X+1)=O(X/\log X)$ is immediate from Step~1 below; the content of Theorem~\ref{thm} is the $o$. Theorem~\ref{thm2} below is much stronger.
+
+\begin{theorem}\label{thm2}
+For every fixed $d>0$ and $A>0$, $E_d(X)\ll_{d,A} X/(\log X)^A$.
+\end{theorem}
+
+The same method, with a larger sieve limit, allows a much stronger condition than $p(n+k)>k^d$.
+
+\begin{theorem}\label{thm3}
+Fix $0<\theta<1/2$ and $A>0$. Then \[E^{\exp}_\theta(X)\ll_{\theta,A}X/(\log X)^A.\]
+\end{theorem}
+
+Replacing the moment estimate used for Theorem~\ref{thm3} by an exact transfer of the Montgomery--Vaughan moments removes the limit $\theta<1/2$.
+
+\begin{theorem}\label{thm4}
+The conclusion of Theorem~\ref{thm3} holds for every fixed $0<\theta<1$.
+\end{theorem}
+
+The exponent $\theta=1$ is the borderline for density.
+
+\begin{theorem}\label{thm5}
+$E^{\exp}_1(X)=o(X)$.
+\end{theorem}
+
+\begin{theorem}\label{thm6}
+For every fixed $\theta>1$, \[\liminf_{X\to\infty}E^{\exp}_\theta(X)/X>0.\]
+\end{theorem}
+
+So the exceptional set has density zero for $\theta\le1$ (with every power of $\log X$ saved when $\theta<1$) and positive lower density for $\theta>1$. At $\theta=1$ a power of $\log X$ is still saved:
+
+\begin{theorem}\label{thm7}
+(a) For every $\varepsilon>0$, \[E^{\exp}_1(X)\ll_\varepsilon X(\log X)^{-e^{-\gamma}+\varepsilon},\] where $e^{-\gamma}=0.5614\ldots$ (b) More generally, for fixed $c>0$ and every $\varepsilon>0$, \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-e^{-\gamma}/c+\varepsilon}.\] (c) If $(\log3)/3\le c<\log2$, then \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-1-e^{-\gamma}/c+\varepsilon},\] and if $(\log2)/2\le c<(\log3)/3$, then \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-2-e^{-\gamma}/c+\varepsilon}.\]
+\end{theorem}
+
+The proofs of Theorems~\ref{thm5} and~\ref{thm6} use the exponent $\theta$ only through the size of $\sum1/k^{\theta}$, so they extend to $E_g$.
+
+\begin{theorem}\label{thm8}
+Let $g$ be nondecreasing and positive. (a) If $\sum_k1/g(k)=\infty$, then $E_g(X)=o(X)$. (b) If $g(k)\ge k\log2$ for every $k$ and $\sum_k1/g(k)<\infty$, then $\liminf_{X\to\infty}E_g(X)/X>0$. (c) The limit $\delta_g=\lim_{X\to\infty}E_g(X)/X$ exists. If $\sum_k1/g(k)<\infty$, then $\delta_g=\lim_{K\to\infty}\delta_{g,K}$, where $\delta_{g,K}$ is the proportion of classes \[n\bmod\prod_{p\le e^{g(K)}}p\] such that every $k\le K$ has a prime $p\le e^{g(k)}$ dividing $n+k$, and \[0\le\delta_{g,K}-\delta_g\le C\sum_{k>K}1/g(k)\] for large $K$, with an absolute constant $C$. In particular, if $g(k)\ge k\log2$ for every $k$, then $\delta_g>0$ if and only if $\sum_k1/g(k)<\infty$. (d) Let $\sum_k1/g(k)<\infty$. Then $\delta_g>0$ if and only if $\delta_{g,K}>0$ for every $K$, that is, for every $K$ there are classes $a_p\bmod p$, one for each prime $p$, such that every $k\le K$ satisfies $k\equiv-a_p\pmod p$ for some $p\le e^{g(k)}$. It is enough to check this for one $K=k_0$ with $g(k)-g(k_0)\ge(k-k_0)\log2$ for all $k>k_0$; such $k_0$ exist and can be taken arbitrarily large.
+\end{theorem}
+
+Lower-tail estimates for reduced residues in short intervals (Lemmas~\ref{tail} and~\ref{tail2} in Section~\ref{sec:tail}) let the method of Theorem~\ref{thm7} go back to Problem 681 itself, with a much stronger saving than Theorem~\ref{thm2}:
+
+\begin{theorem}\label{thm9}
+For every fixed $d>0$ there is $c_d>0$ such that \[E_d(X)\ll_dX\exp\bigl(-c_d\log X/\log\log X\bigr).\] In particular \[E_d(X)\ll_{d,c}X\exp\bigl(-(\log X)^{c}\bigr)\] for every fixed $c<1$. More precisely, for fixed $d>0$ and $0<\varepsilon<1/2$ there are $a,c,\delta>0$, depending on $d$ and $\varepsilon$, such that, with \[L=\lfloor(\delta\log X/\log\log X)^{1/\varepsilon}\rfloor,\] all $n\in[X,2X)$ except $\ll X\exp(-c\log X/\log\log X)$ of them have at least $aL/\log L$ integers $k\in(L/2,L]$ with $n+k$ composite and $p(n+k)>k^d$.
+\end{theorem}
+
+The same method improves Theorem~\ref{thm4} from a power of $\log X$ to a stretched exponential.
+
+\begin{theorem}\label{thm10}
+Let $0<\theta<1$ and $s(\theta)=\min(1/2,1-\theta)$. For every fixed $c<s(\theta)/(\theta+s(\theta))$, \[E^{\exp}_\theta(X)\ll_{\theta,c}X\exp\bigl(-(\log X)^{c}\bigr).\] If $1/2<\theta<1$, then \[E^{\exp}_\theta(X)\ll_\theta X\exp\bigl(-c_\theta(\log X)^{1-\theta}\bigr)\] with some $c_\theta>0$.
+\end{theorem}
+
+At $\theta=1$ the exceptional set has density zero (Theorem~\ref{thm5}), but it is not finite: one explicit residue class consists of exceptions up to a height that grows with the modulus.
+
+\begin{theorem}\label{thm11}
+Let $g$ be nondecreasing with $g(k)\ge\log(k+1)$ for every $k\ge1$, and suppose that $g(k)\ge ck$ for all large $k$, with a fixed $c>1/2$. Then $E_g(X)\ge X^{1-1/(2c)-o(1)}$. In particular $E^{\exp}_1(X)\ge X^{1/2-o(1)}$, and infinitely many $n$ have no $k$ with $n+k$ composite and $p(n+k)>e^{k}$.
+\end{theorem}
+
+For the linear thresholds $e^{ck}$ the hypothesis $g(k)\ge\log(k+1)$ of Theorem~\ref{thm11} means $c\ge\log2$. Below that value the first offsets cannot be closed by any prime, and the exceptions are forced onto primes.
+
+\begin{theorem}\label{thm12}
+(a) If $c<(\log2)/2$, then $E^{\mathrm{lin}}_c(X)\le1$ for every $X$: the only possible exception is $n=1$. (b) If $(\log2)/2\le c<(\log3)/3$, then every exception $n\ge2$ has $n+1$ and $n+3$ both prime. In particular, if there are infinitely many exceptions for some such $c$, there are infinitely many twin primes. (c) If $(\log3)/3\le c<\log2$, then every exception $n\ge2$ has $n+1$ prime.
+\end{theorem}
+
+In case (c) the exceptions can still be produced, by a residue class with a much smaller modulus and the quantitative form of Linnik's theorem on primes in a progression. The same construction works below the linear thresholds.
+
+\begin{theorem}\label{thm13}
+Let $g$ be nondecreasing, with $g(k)\ge\log k$ for every $k\ge2$ and
+\[
+\frac{g(k)\log k}{k(\log\log k)^2}\longrightarrow\infty .
+\]
+Then $E_g(X)\ge X^{1-o(1)}$. In particular $E^{\mathrm{lin}}_c(X)\ge X^{1-o(1)}$ for every $c\ge(\log3)/3$, and $E_g(X)\ge X^{1-o(1)}$ when $g$ is nondecreasing, $g(k)\ge\log k$ for every $k\ge2$, and $g(k)=k/(\log k)^a$ for large $k$, with any fixed $0<a<1$.
+\end{theorem}
+
+So for the thresholds $e^{ck}$, by Theorems~\ref{thm7}, \ref{thm12} and~\ref{thm13},
+\[
+\begin{cases}
+E^{\mathrm{lin}}_c(X)\le1, & c<\frac{\log2}2,\\
+E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-2-e^{-\gamma}/c+\varepsilon}, & \frac{\log2}2\le c<\frac{\log3}3,\\
+X^{1-o(1)}\le E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-1-e^{-\gamma}/c+\varepsilon}, & \frac{\log3}3\le c<\log2,\\
+X^{1-o(1)}\le E^{\mathrm{lin}}_c(X)\ll X(\log X)^{-e^{-\gamma}/c+\varepsilon}, & c\ge\log2.
+\end{cases}
+\]
+In the second range every exception $n\ge2$ has $n+1$ and $n+3$ prime. When $\sum1/g(k)$ diverges, as for linear $g$ and for $g(k)=k/(\log k)^a$, the exceptions have density zero by Theorem~\ref{thm8}(a); Theorem~\ref{thm13} also covers $g$ with $\sum1/g(k)<\infty$, such as $g(k)=k^2$, where Theorem~\ref{thm8} decides the density. For linear thresholds Theorem~\ref{thm13} improves the count $X^{1-1/(2c)-o(1)}$ of Theorem~\ref{thm11}, which needs no primes in progressions.
+
+The construction in the proof of Theorem~\ref{thm13} is the classical one for large gaps between primes. The best known one, due to Ford, Green, Konyagin, Maynard and Tao~\cite{FGKMT}, can be used in its place once one checks that it can avoid the residue class that would fall on $n+1$; this gives a weaker condition on $g$.
+
+\begin{theorem}\label{thm14}
+Let $g$ be nondecreasing, with $g(k)\ge\log k$ for every $k\ge2$ and
+\[
+\frac{g(k)\log k\,\log_3k}{k\log_2k}\longrightarrow\infty ,
+\]
+where $\log_2=\log\log$ and $\log_3=\log\log\log$. Then $E_g(X)\ge X^{1-o(1)}$.
+\end{theorem}
+
+Theorem~\ref{thm14} contains Theorem~\ref{thm13}. In the author's reading its condition is the limit of this method with the known constructions: the cost $\log Q$ of closing $K$ offsets is, up to constants, the inverse of the longest known gap between primes, given by~\cite{FGKMT}. For infinitely many exceptions the ratio in Theorem~\ref{thm14} need not tend to infinity; a large constant is enough.
+
+\begin{corollary}\label{cor15}
+Put $F(k)=k\log_2k/(\log k\log_3k)$. There are absolute constants $A_0$ and $B$ such that, if $g$ is nondecreasing, $g(k)\ge\log k$ for every $k\ge2$, and $g(k)\ge A\,F(k)$ for all large $k$ with some $A\ge A_0$, then $E_g(X)\ge X^{1-B/A}$ for all large $X$. In particular there are infinitely many exceptions.
+\end{corollary}
+
+
+
+None of these theorems shows that the exceptional set is finite, which is what Problem 681 asks. Theorem~\ref{thm} is proved in Sections~\ref{sec:step1}--\ref{sec:step4} with elementary tools (the prime number theorem in progressions to one fixed modulus, Mertens' theorem and Brun's bound for prime pairs), and Section~\ref{sec:step5} adds a rate. Theorems~\ref{thm2}, \ref{thm3} and~\ref{thm4} are proved in Sections~\ref{sec:pthm2}--\ref{sec:pthm4} with the Montgomery--Vaughan moments, the moment estimate of Gafni and Tao, an upper-bound sieve for prime tuples with Gallagher's average of the singular series, and the fundamental lemma. Theorems~\ref{thm5}, \ref{thm6}, \ref{thm8} and~\ref{thm11}--\ref{thm14} are proved in Section~\ref{sec:theta1}, Theorem~\ref{thm7} in Section~\ref{sec:pthm7}, and Theorems~\ref{thm9} and~\ref{thm10} in Sections~\ref{sec:pthm9} and~\ref{sec:pthm10}, after the lower tails of Section~\ref{sec:tail}. Theorem~\ref{thm4} contains Theorem~\ref{thm3}, Theorem~\ref{thm7} contains Theorem~\ref{thm5}, Theorem~\ref{thm9} contains Theorems~\ref{thm} and~\ref{thm2}, and Theorem~\ref{thm10} contains Theorem~\ref{thm4}; the shorter proofs of the weaker statements are kept. Section~\ref{sec:census} reports an exact count of the exceptions up to $2\cdot10^{13}$; it is a measurement, and no proof uses it.
+
+\section{Step 1: only $n=q-1$ with $q$ prime can fail}\label{sec:step1}
+
+If $n+1$ is composite, $k=1$ works, because every prime factor of $n+1$ is larger than $1^d=1$. So an $n$ that is not $d$-good has $n+1=q$ prime, and $E_d(X)\le B_d(X+1)$, where $B_d(Y)$ counts the primes $q\le Y$ for which $n=q-1$ is not $d$-good. Call such $q$ \emph{bad}.
+
+From here on $q$ is an odd prime and $n=q-1$. Since $n$ is even, an even $k$ gives an even $n+k$, whose least prime factor $2$ is at most $k^d$ once $k^d\ge 2$; so we only use odd $k\ge 3$, and then $n+k=q+(k-1)$ is odd.
+
+\section{Step 2: fix $K$ and look at $q$ modulo $M$}\label{sec:step2}
+
+Fix an odd $K\ge 3$. Put $z=K^d$ and let $M=\prod_{p\le z}p$. For odd $k$ with $3\le k\le K$, say that the offset $k$ is \emph{open} for $q$ when no prime $p\le k^d$ divides $q-1+k$. Every such $p$ divides $M$, so whether $k$ is open depends only on $q \bmod M$.
+
+If $k$ is open and $q-1+k$ is composite, then $p(q-1+k)>k^d$, so $n=q-1$ is $d$-good. Hence every bad prime $q>z$ falls in one of two cases:
+\begin{enumerate}
+\item no offset $k\le K$ is open for $q$;
+\item some offset $k\le K$ is open and $q-1+k$ is prime.
+\end{enumerate}
+Let $A_K$ be the set of reduced classes $a \bmod M$ for which no offset $k\le K$ is open, and put $c_d(K)=|A_K|/\varphi(M)$. For $q>z$ the class of $q$ modulo $M$ is reduced, so the prime number theorem in arithmetic progressions to the fixed modulus $M$ gives
+\[
+\#\{q\le X \text{ in case 1}\}=(c_d(K)+o(1))\,\pi(X).
+\]
+
+\section{Step 3: the prime case is negligible}\label{sec:step3}
+
+In case 2, $q$ and $q+h$ are both prime, with $h=k-1$ even and $2\le h\le K-1$. Brun's sieve (or any upper-bound sieve, such as Selberg's) gives, for each fixed even $h$, a constant $C(h)$ with
+\[
+\#\{q\le X:\ q \text{ and } q+h \text{ both prime}\}\le C(h)\,\frac{X}{(\log X)^2}.
+\]
+There are fewer than $K$ values of $h$, so case 2 contains $O_K(X/(\log X)^2)=o(\pi(X))$ primes. Together with Step 2,
+\[
+\limsup_{X\to\infty}\frac{B_d(X)}{\pi(X)}\le c_d(K).
+\]
+This holds for every odd $K$, so Theorem~\ref{thm} follows from Lemma~\ref{lem} below. Only an upper bound for primes is needed here: the condition asks for $n+k$ composite, which is the easy side of the parity problem.
+
+\section{Step 4: $c_d(K)\to 0$}\label{sec:step4}
+
+\begin{lemma}\label{lem}
+For every fixed $d>0$, $c_d(K)\to 0$ as $K\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $a$ be a uniformly random reduced class modulo $M$; then $c_d(K)$ is the probability that no offset $k\le K$ is open. Being blocked by a prime $p\le k^d$ implies being blocked by a prime $p\le z$. So $c_d(K)\le \mathbb{P}(N=0)$, where $N$ counts the offsets $k$ in a set $S$ (chosen below) for which $a-1+k$ is coprime to $M$.
+
+\emph{The set $S$.} Put $w=\tfrac13\log K$ and $W=\prod_{p\le w}p$, so $W=K^{1/3+o(1)}$. Let $S$ be the set of $k=1+jW$ with $j\ge 1$ and $k\le K$. These $k$ are odd and $|S|\ge K^{2/3-o(1)}$. Every prime $p\le w$ divides $k-1$, so it never divides $a-1+k$, because $a$ is reduced. No condition on $a \bmod W$ is needed: the restriction is on the offsets, not on $a$. Restricting to a single class modulo $W$ in this way is the W-trick of Green and Tao~\cite[Section 9]{GT}.
+
+\emph{One offset.} For a prime $p\le z$ with $p\nmid k-1$, exactly one of the $p-1$ reduced classes modulo $p$ makes $p$ divide $a-1+k$; the classes modulo different primes are independent by the Chinese remainder theorem. So, by Mertens' theorem, for $K$ large (so that $z>w$),
+\[
+P(k):=\mathbb{P}(k \text{ counted})=\prod_{\substack{w<p\le z\\ p\nmid k-1}}\Bigl(1-\frac{1}{p-1}\Bigr)\ \ge\ \prod_{w<p\le z}\Bigl(1-\frac{1}{p-1}\Bigr)\ \asymp\ \frac{\log w}{d\log K},
+\]
+and \[\mathbb{E}N\gg |S|\log w/(d\log K)\to\infty.\]
+
+\emph{Two offsets.} For $k\ne l$ in $S$, compare \[P(k,l)=\mathbb{P}(k \text{ and } l \text{ counted})\] with $P(k)P(l)$ prime by prime. The ratio of the local factors at $p$ is $1$ when $p$ divides $k-1$ or $l-1$ (this covers every $p\le w$); it is $(p-1)/(p-2)$ when $p\mid k-l$ and $p\nmid k-1$; and it is $(p-1)(p-3)/(p-2)^2<1$ otherwise. Since $(p-1)/(p-2)\le \exp(2/w)$ for $p>w\ge 4$,
+\[
+\frac{P(k,l)}{P(k)P(l)}\ \le \prod_{\substack{p\mid k-l\\ p>w}}\frac{p-1}{p-2}\ \le\ \exp\Bigl(\frac{2\,\omega_w(k-l)}{w}\Bigr),
+\]
+where $\omega_w(h)$ is the number of primes $p>w$ dividing $h$. As $0<|k-l|<K$, we have $\omega_w(k-l)<\log K/\log w$, so the ratio is at most \[\exp(2\log K/(w\log w))=\exp(6/\log w)=1+o(1),\] uniformly in $k\ne l$. This bound does not depend on $d$.
+
+\emph{Chebyshev.} \[\mathbb{E}N^2=\mathbb{E}N+\sum_{k\ne l}P(k,l)\le \mathbb{E}N+(1+o(1))(\mathbb{E}N)^2,\] hence
+\[
+\mathbb{P}(N=0)\le\frac{\operatorname{Var}N}{(\mathbb{E}N)^2}\le \frac{1}{\mathbb{E}N}+o(1)\longrightarrow 0. \qedhere
+\]
+\end{proof}
+
+\section{Step 5: a rate for $c_d(K)$}\label{sec:step5}
+
+\begin{lemma}\label{rate}
+For every fixed $d>0$ and all large $K$, $c_d(K)\ll 1/(\log K\,\log\log K)$, with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+Keep $w$, $W$ and $S$ from Step 4, write $J=|S|$ and $k_i=1+iW$ for $1\le i\le J$, and put \[P_0=\prod_{w<p\le z}(1-\frac{1}{p-1}).\] For $k\in S$,
+\[
+P_0\le P(k)\le P_0\prod_{\substack{p\mid k-1\\ p>w}}\frac{p-1}{p-2}\le P_0\,e^{6/\log w}\le C P_0
+\]
+with an absolute constant $C$, by the bound on $\omega_w$ used in Step 4. Since $W$ has no prime factor above $w$, a prime $p>w$ divides $k_i-k_j=W(i-j)$ exactly when it divides $i-j$. Let $\eta$ be the multiplicative function on squarefree numbers with $\eta(p)=1/(p-2)$ for $p>w$ and $\eta(p)=0$ for $p\le w$. (Recall that $P(k)$ is a product over the primes $p\nmid k-1$ only; a prime $p>w$ dividing both $k_i-1$ and $k_j-1$ never blocks either offset and gives local ratio $1$.) The two-offset computation of Step 4 gives
+\[
+\frac{P(k_i,k_j)}{P(k_i)P(k_j)}-1\ \le \prod_{\substack{p\mid i-j\\ p>w}}\Bigl(1+\frac{1}{p-2}\Bigr)-1=\sum_{\substack{e\mid i-j,\ e>1\\ e\ \mathrm{squarefree}}}\eta(e)=:\rho(i-j).
+\]
+For a fixed squarefree $e$ and a fixed $i$, at most $J/e$ indices $j\ne i$ in $[1,J]$ satisfy $e\mid i-j$. Hence
+\[
+\sum_{i\ne j}\rho(i-j)\le J^2\sum_{\substack{e>1\\ e\ \mathrm{squarefree}}}\frac{\eta(e)}{e}=J^2\Bigl(\prod_{p>w}\Bigl(1+\frac{1}{p(p-2)}\Bigr)-1\Bigr)\ll \frac{J^2}{w\log w},
+\]
+using \[\sum_{p>w}1/p^2\ll 1/(w\log w).\] Therefore
+\[
+\operatorname{Var}N\le \mathbb{E}N+\sum_{i\ne j}P(k_i)P(k_j)\,\rho(i-j)\ll \mathbb{E}N+P_0^2\,\frac{J^2}{w\log w},
+\]
+and since $\mathbb{E}N\ge JP_0$,
+\[
+c_d(K)\le\mathbb{P}(N=0)\le\frac{\operatorname{Var}N}{(\mathbb{E}N)^2}\ll\frac{1}{\mathbb{E}N}+\frac{1}{w\log w}.
+\]
+Here $\mathbb{E}N\gg_d K^{2/3-o(1)}$ and $w=\frac13\log K$, which gives the lemma.
+\end{proof}
+
+The bound is weak compared with the computed values in the next section (for instance $c_2(25)=0.0197$, while $1/(\log 25\,\log\log 25)\approx 0.27$); it only shows a definite rate.
+
+\section{Proof of Theorem~\ref{thm2}}\label{sec:pthm2}
+
+Fix $d>0$ and $A>0$; constants below may depend on $d$, $A$ and on the fixed integers $s,t$ chosen at the end. It is enough to count the exceptional $n\in(X/2,X]$.
+
+\emph{Set-up.} Put $z=\tfrac14\log X$ and $Q=\prod_{p\le z}p$, so $Q\le X^{1/3}$ for large $X$. Put
+\[
+H=\bigl\lfloor \min\bigl(z^{1/d},(\log X)^{1/2}\bigr)\bigr\rfloor,\qquad h=\lfloor H/2\rfloor,
+\]
+and for each $n$ let $I(n)=(n+H-h,\,n+H]$, an interval of $h$ integers $n+k$ with $H/2\le k\le H$. Let $\Sigma(n)$ be the number of $m\in I(n)$ with $\gcd(m,Q)=1$, and $\lambda=h\varphi(Q)/Q$. By Mertens' theorem $\lambda\sim e^{-\gamma}h/\log z$, so $\lambda\gg (\log X)^{c}$ with \[c=\tfrac12\min(1/d,1/2).\]
+
+\emph{The key observation.} If $m=n+k\in I(n)$ has $\gcd(m,Q)=1$ and $m$ is composite, then $p(m)>z\ge H^d\ge k^d$, so $n$ is $d$-good. Hence, if $n$ is not $d$-good, then $n+1$ is prime (Step~1) and \emph{every} $m\in I(n)$ coprime to $Q$ is prime.
+
+\emph{Few rough numbers.} $\Sigma(n)$ depends only on $n \bmod Q$. Montgomery and Vaughan~\cite{MV} proved that for every fixed $k$ (as stated in~\cite[Section 1.1]{BK}, where all implied constants depend only on $k$; see also~\cite[(10)--(14)]{MS}),
+\[
+\sum_{n=1}^{Q}\bigl(\Sigma(n)-\lambda\bigr)^k\ll_k Q\bigl(\lambda+\lambda^{k/2}\bigr).
+\]
+The bound is uniform in the range $1/P\le h\le Q$, $P=\varphi(Q)/Q$ (see Section~\ref{sec:pthm4}); here $h\le Q$ and $1/P\asymp\log z\le h$ for large $X$. With $k=2s$ and $Q\le X^{1/3}$ this gives
+\[
+\#\{n\in(X/2,X]:\ \Sigma(n)\le\lambda/2\}\ \le\ \Bigl(\frac{X}{Q}+1\Bigr)\Bigl(\frac{2}{\lambda}\Bigr)^{2s}\sum_{n=1}^{Q}\bigl(\Sigma(n)-\lambda\bigr)^{2s}\ \ll\ X\lambda^{-s}\ \ll\ X(\log X)^{-cs}.
+\]
+
+\emph{Many rough numbers, all prime.} Fix $t\ge1$. For large $X$, $\lambda/2>t$. So if $n$ is not $d$-good and $\Sigma(n)>\lambda/2$, then $n+1$ is prime and at least $t$ numbers $n+k$ with $k\in T$, for some set $T$ of $t$ integers in $[H/2,H]$, are prime. The upper-bound sieve for prime tuples, in the uniform form of Ford, Konyagin and Luca~\cite[Lemma 5.1]{FKL} (whose proof follows~\cite[\S 5.3]{HR}), gives for fixed $t$ and all such $T$ (the condition there on $B=\sum_p (t+1-\xi(p))\log p/p$ holds, since only primes dividing a difference of two shifts contribute, so $B\ll_t\log\log H$),
+\[
+\#\{n\le X:\ n+1 \text{ and } n+k\ (k\in T)\ \text{all prime}\}\ \ll_t\ \mathfrak{S}(\{1\}\cup T)\,\frac{X}{(\log X)^{t+1}}+O_t(1),
+\]
+where $\mathfrak{S}$ is the singular series. The term $O_t(1)$ covers a non-admissible set, where $\mathfrak{S}=0$ but a form may equal a small prime for boundedly many $n$; over all $T$ it adds at most $O_t(H^t)$, which is negligible.
+
+To sum over $T$, translate. For $1\le a\le H$ put $U=\{a\}\cup(T+a-1)$. Every element of $T$ is at least $H/2\ge 2$, so every element of $T+a-1$ exceeds $a$; thus $a$ is the smallest element of $U$, and $U$ determines both $a$ and $T$. So the map $(a,T)\mapsto U$ is injective into the $(t+1)$-subsets of $[1,2H]$, and \[\mathfrak{S}(U)=\mathfrak{S}(\{1\}\cup T)\] since $\mathfrak{S}$ is invariant under translation. By Gallagher's theorem~\cite{Ga}, the sum of $\mathfrak{S}$ over ordered $(t+1)$-tuples of distinct integers in $[0,y]$ is $\sim y^{t+1}$ for fixed $t$ (see~\cite[(1)]{Fo} for a short proof); each subset appears $(t+1)!$ times among the ordered tuples. Hence
+\[
+H\sum_{T}\mathfrak{S}(\{1\}\cup T)\ \le \sum_{\substack{U\subset[1,2H]\\ |U|=t+1}}\mathfrak{S}(U)\ \ll_t\ H^{t+1}.
+\]
+Hence this case contributes \[\ll_t H^tX/(\log X)^{t+1}\le X(\log X)^{-1-t/2}.\]
+
+\emph{Conclusion.} Taking $s>A/c$ and $t>2A$, the exceptional $n\in(X/2,X]$ number $\ll X/(\log X)^A$; summing over dyadic ranges proves Theorem~\ref{thm2}. \qed
+
+
+
+\begin{remark}
+Both cases lose only a power of $\log X$ per step, so the method does not seem to reach a bound of the form $X^{1-\delta}$: the second case needs about $\log X$ primes in a window that only holds about $(\log X)^{1/2}$ rough numbers, and the constant in the uniform tuple sieve carries a factor $2^t t!$~\cite[Lemma 5.1]{FKL}. A power saving would need a different idea.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm3}}\label{sec:pthm3}
+
+Fix $0<\theta<1/2$ and $A>0$, and choose $\beta$ with $\theta/2<\beta<1/4$, for instance $\beta=\theta/4+1/8$. It is enough to count the exceptional $n\in[X,2X)$. Put
+\[
+H=\bigl\lfloor(\log X)^{1/2}\bigr\rfloor,\qquad z=\exp\bigl((\log X)^{\beta}\bigr),
+\]
+and for each $n$ let $\Sigma(n)$ be the number of $m$ in the window $(n+H,\,n+2H]$ with no prime factor below $z$.
+
+\emph{The key observation.} Here $k=m-n\le 2H$, so \[e^{k^{\theta}}\le \exp\bigl((2H)^{\theta}\bigr)<z\] for large $X$, because $(2H)^{\theta}\ll(\log X)^{\theta/2}$ and $\theta/2<\beta$. Hence a composite $m$ counted by $\Sigma(n)$ has $p(m)\ge z>e^{k^{\theta}}$, and $n$ is not exceptional. So if $n$ is exceptional, every $m$ counted by $\Sigma(n)$ is prime. (Unlike Step 1, $n+1$ need not be prime here: an even $n+1$ has $p(n+1)=2<e$.)
+
+\emph{Few rough numbers.} Gafni and Tao~\cite[Lemma 3.1]{GaT} prove, for fixed $0<\beta<\alpha<1$, $H=\lfloor\log^{\alpha}X\rfloor$, $z=\exp(\log^{\beta}X)$ and every fixed natural number $K$,
+\[
+\frac1X\int_X^{2X}\Bigl(\sum_{x<m\le x+H}1_{p(m)\ge z}-R'\Bigr)^K\,dx\ \ll_K\ H^{K/2+o(1)},\qquad R'=H\prod_{p<z}\Bigl(1-\frac1p\Bigr).
+\]
+We use it with $\alpha=1/2$. For $x\in[n,n+1)$ the integers in $(x+H,x+2H]$ are those in $(n+H,n+2H]$, and the shift by $H$ changes the range of integration by $O(H)$ only, where the integrand is at most $(H+R')^K\ll H^K$; this costs $O(H^{K+1})$, much less than $X$, so the same bound holds for $\Sigma(n)$ averaged over $n\in[X,2X)$. By Mertens' theorem \[R'\sim e^{-\gamma}H/\log z\asymp(\log X)^{1/2-\beta}.\] With $K$ even,
+\[
+\#\{n\in[X,2X):\ \Sigma(n)\le R'/2\}\ \ll_K\ X\,H^{K/2+o(1)}\Bigl(\frac{2}{R'}\Bigr)^{K}\ \ll\ X(\log X)^{-K(1/4-\beta)+o(1)}.
+\]
+
+\emph{Many rough numbers, all prime.} Fix $t\ge1$. For large $X$, $R'/2>t$, so an exceptional $n$ with $\Sigma(n)>R'/2$ has $n+k$ prime for every $k$ in some set $T$ of $t$ integers in $(H,2H]$. By~\cite[Lemma 5.1]{FKL} as in Section~\ref{sec:pthm2},
+\[
+\#\{n\le 2X:\ n+k\ \text{prime for all }k\in T\}\ \ll_t\ \mathfrak{S}(T)\,\frac{X}{(\log X)^{t}}+O_t(1),
+\]
+and by Gallagher's theorem~\cite{Ga} the sum of $\mathfrak{S}(T)$ over these sets is $\ll_t H^t$. So this case contributes \[\ll_t H^tX/(\log X)^t\le X(\log X)^{-t/2}.\]
+
+\emph{Conclusion.} Taking $K$ even with $K>A/(1/4-\beta)$ (the strict inequality absorbs the $o(1)$) and $t>2A$, and summing over dyadic ranges, proves Theorem~\ref{thm3}. \qed
+
+\begin{remark}
+The proof gives more than the statement: outside the exceptional set, the $k$ can be taken in $(H,2H]$. Since $e^{k^{\theta}}>k^d$ once $k$ is large, this stronger form implies Theorem~\ref{thm2}. (The statement of Theorem~\ref{thm3} alone does not, because a small $k$ with $p(n+k)>e^{k^{\theta}}$ need not satisfy $p(n+k)>k^d$.) The separate proof of Theorem~\ref{thm2} in Section~\ref{sec:pthm2} is kept because it rests on the published Montgomery--Vaughan bound rather than on a preprint. The limit $\theta<1/2$ comes from this moment bound: it needs $H^{1/2}$ to be smaller than the expected count $R'$. Section~\ref{sec:pthm4} removes it. Numerically, over the $n=q-1$ with $q$ prime below $10^7$ (only these were tested), the failure rate for $\theta=0.45$ falls from $0.0825$ in $[10^4,10^5)$ to $0.0058$ in $[10^6,10^7)$, and for $\theta=0.6$ from $0.384$ to $0.175$ (script \path{e681_exp_threshold.py}); these rates agree with Theorem~\ref{thm4}, but they prove nothing.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm4}}\label{sec:pthm4}
+
+Fix $0<\theta<1$ and $A>0$, and choose $\beta$ with $\theta/2<\beta<1/2$, for instance $\beta=\theta/4+1/4$. It is enough to count the exceptional $n\in[X,2X)$. Put
+\[
+H=\bigl\lfloor(\log X)^{1/2}\bigr\rfloor,\qquad z=\exp\bigl((\log X)^{\beta}\bigr),\qquad Q=\prod_{p<z}p,\qquad \lambda=H\,\frac{\varphi(Q)}{Q},
+\]
+and for every integer $a$ let $\Sigma(a)$ be the number of $m\in(a+H,a+2H]$ with $\gcd(m,Q)=1$, that is, with no prime factor below $z$. By Mertens' theorem \[\lambda\sim e^{-\gamma}H/\log z\asymp(\log X)^{1/2-\beta},\] which tends to infinity because $\beta<1/2$.
+
+\emph{The key observation} is the same as in Section~\ref{sec:pthm3}: since $(2H)^{\theta}\ll(\log X)^{\theta/2}$ and $\theta/2<\beta$, we have $e^{k^{\theta}}<z$ for every $k\le 2H$, so if $n$ is exceptional then every $m$ counted by $\Sigma(n)$ is prime.
+
+\begin{lemma}\label{transfer}
+For every fixed natural number $K$,
+\[
+\frac1X\sum_{X\le n<2X}\bigl(\Sigma(n)-\lambda\bigr)^K=\frac1Q\sum_{a=1}^{Q}\bigl(\Sigma(a)-\lambda\bigr)^K+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \[\Sigma(a)=\sum_{H<h\le 2H}1[\gcd(a+h,Q)=1]\] and expand the $K$-th power on both sides in the same way:
+\[
+\bigl(\Sigma(a)-\lambda\bigr)^K=\sum_{j=0}^{K}\binom Kj(-\lambda)^{K-j}\sum_{h_1,\dots,h_j}\ \prod_{i\le j}1[\gcd(a+h_i,Q)=1],
+\]
+the inner sum over $h_1,\dots,h_j\in(H,2H]$, not necessarily distinct. A product with repeated $h_i$ equals the product over the distinct values, so it is enough to compare, for each set $\mathcal{H}$ of at most $K$ distinct shifts in $(H,2H]$, the proportion of $n\in[X,2X)$ with $\gcd(n+h,Q)=1$ for all $h\in\mathcal{H}$ with the proportion $V(\mathcal{H})$ of classes $a \bmod Q$ with the same property. By the Chinese remainder theorem \[V(\mathcal{H})=\prod_{p<z}(1-\nu(p)/p),\] where $\nu(p)$ is the number of distinct classes $-h \bmod p$, $h\in\mathcal{H}$.
+
+If $\nu(p)=p$ for some $p<z$ (possible only for $p\le K$), then every $n$ has some $n+h$ divisible by $p$ and larger than $p$, so both proportions are $0$. Otherwise apply the fundamental lemma of sieve theory, in the form of~\cite[Lemma 5.1]{TT} (from~\cite[Theorem 6.9]{FI}), to the numbers \[\prod_{h\in\mathcal{H}}(n+h),\] $n\in[X,2X)$, with dimension $\kappa=|\mathcal{H}|\le K$, density $\nu(d)/d$ for squarefree $d$, and level $D=X^{1/2}$, which exceeds $z^{9\kappa+1}$ for large $X$. Here \[\#\{n\in[X,2X): d\mid\prod(n+h)\}=X\nu(d)/d+r_d\] with $|r_d|\le\nu(d)\le K^{\omega(d)}$; since $\nu(p)\le K$ and $\nu(p)/p\le 1-1/(K+1)$ for every $p$, the condition on \[\prod_{w\le p<z}(1-\nu(p)/p)^{-1}\] holds with a constant depending only on $K$. With \[u=\log D/\log z=\tfrac12(\log X)^{1-\beta}\] (called $s$ in~\cite{TT}) the lemma gives
+\[
+\#\{n\in[X,2X):\ \gcd(n+h,Q)=1\ \forall h\in\mathcal{H}\}=X\,V(\mathcal{H})\bigl(1+O_K(e^{-u})\bigr)+O\Bigl(\sum_{d\le D}K^{\omega(d)}\Bigr),
+\]
+and the last sum is $\ll_K X^{1/2}(\log X)^{K}$. So the two proportions differ by $O_K(e^{-u}+X^{-1/3})$. There are at most $(2H)^K$ terms in the expansion, each with coefficient at most \[\binom Kj\lambda^{K-j}\le 2^KH^{K}\] in size, so the two sides differ by $O_K\bigl(H^{2K}(e^{-u}+X^{-1/3})\bigr)$. This is $o(1)$, because $H^{2K}\le(\log X)^K$ while \[e^{-u}=\exp(-\tfrac12(\log X)^{1-\beta})\] and $\beta<1$.
+\end{proof}
+
+\emph{Few rough numbers.} The right side of Lemma~\ref{transfer} is the Montgomery--Vaughan moment of Section~\ref{sec:pthm2}, for the modulus $Q$ and an interval of $H$ integers. That bound is uniform in the modulus and the length: in the statement quoted in~\cite[Section 1.1]{BK} the implied constant depends only on $k$, and Montgomery~\cite[(16)]{Mo10} records the bound as $O_K\bigl(q(hP)^{K/2}\bigr)$, $P=\varphi(q)/q$, for the whole range $1/P\le h\le q$. Here $h=H$ and $1/P=Q/\varphi(Q)\le H$ for large $X$, because $\lambda=HP\to\infty$. This matters here, because $Q/\varphi(Q)\asymp(\log X)^{\beta}$ is large; a form of the estimate with an error term that grows with $Q/\varphi(Q)$, such as the sharper bound for odd moments in~\cite[(18)]{MV} or the form with a factor \[1+O\bigl(h^{-1/(7k)}(q/\varphi(q))^{2^k+k/2}\bigr)\] recorded in~\cite{MS} and~\cite{MC}, would not do. So for $K=2s$,
+\[
+\frac1X\sum_{X\le n<2X}\bigl(\Sigma(n)-\lambda\bigr)^{2s}\ll_s\lambda+\lambda^{s}+o(1)\ll\lambda^{s},
+\]
+and therefore
+\[
+\#\{n\in[X,2X):\ \Sigma(n)\le\lambda/2\}\ \le\ \Bigl(\frac2\lambda\Bigr)^{2s}\sum_{X\le n<2X}\bigl(\Sigma(n)-\lambda\bigr)^{2s}\ \ll_s\ X\lambda^{-s}\ \ll\ X(\log X)^{-s(1/2-\beta)}.
+\]
+
+\emph{Many rough numbers, all prime.} This case is word for word the same as in Section~\ref{sec:pthm3}, with $\lambda$ in place of $R'$: it contributes $\ll_t X(\log X)^{-t/2}$.
+
+\emph{Conclusion.} Taking $s>A/(1/2-\beta)$ and $t>2A$, and summing over dyadic ranges, proves Theorem~\ref{thm4}. \qed
+
+\begin{remark}
+As in Section~\ref{sec:pthm3}, the proof finds $k\in(H,2H]$. The limit $\theta<1$ is a limit of this road: the key observation needs $\log z>(2H)^{\theta}$, the moment step needs $\lambda\asymp H/\log z\to\infty$, so $H^{\theta}\ll\log z=o(H)$, which forces $\theta<1$; and $H$ cannot be taken as large as $\log X$, since the case of many primes costs a factor $H^t/(\log X)^t$. The condition $p(n+k)>e^{k}$ would need a different idea.
+\end{remark}
+
+\section{The borderline $\theta=1$: proofs of Theorems~\ref{thm5} and~\ref{thm6}}\label{sec:theta1}
+
+The two proofs rest on one heuristic. An offset $k$ helps when $n+k$ has no prime factor up to $e^{k^{\theta}}$, which by Mertens' theorem has probability about $e^{-\gamma}k^{-\theta}$. The sum of $k^{-\theta}$ diverges for $\theta\le1$ and converges for $\theta>1$.
+
+\emph{Proof of Theorem~\ref{thm5}.} Fix an integer $w\ge2$ and $J\ge1$, and put $W=\prod_{p\le w}p$. For each $n$ let $r=r(n)\in[1,W]$ be the integer with $n+r\equiv1\pmod W$, and consider the offsets $k_i=r+iW$, $1\le i\le J$. Call $k_i$ \emph{open} for $n$ when no prime $p<e^{k_i}$ divides $n+k_i$. If some $k_i$ is open and $n+k_i$ is composite, then $p(n+k_i)>e^{k_i}$ and $n$ is not counted by $E^{\exp}_1$. So a counted $n$ has either no open $k_i$, or $n+k_i$ prime for some $i$. The second case holds for at most \[\sum_{k\le(J+1)W}\pi(X+k)=O_{w,J}(X/\log X)\] values $n\le X$. The first case depends only on $n \bmod M$, \[M=\prod_{p<e^{(J+1)W}}p,\] a fixed modulus, so it holds for $(c+o(1))X$ values $n\le X$, where $c$ is the proportion of classes mod $M$ with no open $k_i$. It remains to show $c\le \max_b 1/\mathbb{E}N+4/w$ below, since $\mathbb{E}N\to\infty$ as $J\to\infty$; then letting $J\to\infty$ and then $w\to\infty$ gives the theorem.
+
+Fix the class $b$ of $n$ mod $W$; then $r$ is fixed, and by the Chinese remainder theorem the residues of $n$ modulo the primes $w<p<e^{(J+1)W}$ are independent and uniform. Since $n+k_i\equiv1\pmod W$, primes $p\le w$ never divide $n+k_i$. Let $N$ be the number of open $k_i$. Then $k_i$ is open with probability
+\[
+a_i=\prod_{w<p<e^{k_i}}\Bigl(1-\frac1p\Bigr)\ \asymp\ \frac{\log w}{k_i}\ \ge\ \frac{c_0\log w}{(i+1)W}
+\]
+by Mertens' theorem, so \[\mathbb{E}N=\sum_{i\le J}a_i\gg(\log w/W)\log J\to\infty\] as $J\to\infty$. The $a_i$ decrease in $i$. For $i<j$, a prime $p$ with $w<p<e^{k_i}$ divides one of $n+k_i$, $n+k_j$ with probability $1/p$ if $p\mid k_j-k_i=(j-i)W$, that is if $p\mid j-i$, and $2/p$ otherwise; primes in $[e^{k_i},e^{k_j})$ concern only $k_j$. Since $(1-2/p)\le(1-1/p)^2$,
+\[
+\Pr(k_i,k_j\text{ open})\le a_ia_j\prod_{\substack{p\mid j-i\\ p>w}}\frac{p}{p-1}=a_ia_j\sum_{\substack{e\mid j-i}}\frac{1}{\varphi(e)},
+\]
+the sum over squarefree $e$ with all prime factors larger than $w$. The term $e=1$ gives $a_ia_j$. Because the $a_j$ decrease, \[\sum_{j>i,\ e\mid j-i}a_j\le\frac1e\sum_{j>i}a_j\] (compare $a_{i+me}$ with the $e$ terms just before it). Hence
+\[
+\operatorname{Var}N\le\mathbb{E}N+2\sum_{e>1}\frac{1}{\varphi(e)}\sum_ia_i\sum_{\substack{j>i\\ e\mid j-i}}a_j\le\mathbb{E}N+2(\mathbb{E}N)^2\sigma(w),\qquad \sigma(w)=\sum_{e>1}\frac{1}{e\,\varphi(e)},
+\]
+with $e$ as before. Here \[\sigma(w)\le\exp\bigl(\sum_{p>w}\frac{1}{p(p-1)}\bigr)-1\le 2\sum_{m>w}\frac{1}{m(m-1)}=\frac2w.\] By Chebyshev's inequality, \[\Pr(N=0)\le\operatorname{Var}N/(\mathbb{E}N)^2\le1/\mathbb{E}N+4/w\] in each class $b$, and so $c\le\max_b\bigl(1/\mathbb{E}N\bigr)+4/w$. \qed
+
+The argument is the second-moment argument of Section~\ref{sec:step4} with unequal weights; the decrease of $a_i$ replaces the equal spacing used there. It gives no useful rate: $\mathbb{E}N$ grows only like $\log J$, and $M$ grows doubly exponentially in $JW$.
+
+\emph{Proof of Theorem~\ref{thm6}.} Fix $\theta>1$ and $K\ge1$, let $p_j$ be the $j$-th prime and $Q=\prod_{j\le K}p_j$, and let $a \bmod Q$ be the class with $a\equiv-j\pmod{p_j}$ for $j\le K$. Take $n\equiv a\pmod Q$ with $n>Q$. For $j\le K$, $p_j\mid n+j$ and $n+j>p_j$, so $n+j$ is composite with \[p(n+j)\le p_j\le 2^j<e^{j}\le e^{j^{\theta}}\] (Bertrand's postulate): the offsets $j\le K$ all fail.
+
+Now take $k>K$. If $n+k$ is composite with $p(n+k)>e^{k^{\theta}}$, then $n+k>e^{2k^{\theta}}$. For $k>X$ this is impossible, since $e^{2k^{\theta}}>2k\ge n+k$; so for $n\le X$ only \[k\le k_{\max}=(\tfrac12\log 2X)^{1/\theta}\] can help. Put $y_k=\min(e^{k^{\theta}},X^{1/40})$ and let $G_k$ be the number of $n\le X$, $n\equiv a\pmod Q$, such that $n+k$ has no prime factor $p\le y_k$ with $p\nmid Q$. The integers $n+k$ run through a progression with difference $Q$ and about $X/Q$ terms, and for squarefree $d$ coprime to $Q$ the number of them divisible by $d$ is $X/(Qd)+O(1)$. The fundamental lemma~\cite[Lemma 5.1]{TT} in dimension $1$, with level $D=X^{1/2}$ (so $D\ge y_k^{10}$ and $s\ge 20$), gives the upper bound
+\[
+G_k\ll\frac XQ\prod_{\substack{p\le y_k\\ p\nmid Q}}\Bigl(1-\frac1p\Bigr)+X^{1/2}\ll\frac XQ\cdot\frac{\log p_K}{\log y_k}+X^{1/2},
+\]
+with an absolute implied constant, by Mertens' theorem. The number of $n\equiv a\pmod Q$, $n\le X$, saved by some $k>K$ is at most \[\sum_{K<k\le k_{\max}}G_k.\] The $k$ with $e^{k^{\theta}}\le X^{1/40}$ contribute \[\ll(X/Q)\log K\sum_{k>K}k^{-\theta}\ll_\theta(X/Q)\log K\cdot K^{1-\theta}.\] The others, at most $k_{\max}\ll(\log X)^{1/\theta}$ of them, contribute \[\ll(X/Q)\log K\,(\log X)^{1/\theta-1}=o(X),\] and the error terms add $O(k_{\max}X^{1/2})=o(X)$. Since $\theta>1$, we can fix $K$ so large that the first contribution is at most $X/(2Q)$. Then at least $X/(2Q)-o(X)$ values $n\le X$ in the class $a$ are counted by $E^{\exp}_\theta(X)$, which proves Theorem~\ref{thm6}. \qed
+
+\emph{Proof of Theorem~\ref{thm8}.} (a) Repeat the proof of Theorem~\ref{thm5} with ``no prime $p\le e^{g(k)}$ divides $n+k$'' as the meaning of open. An open $k$ with $n+k$ composite gives $p(n+k)>e^{g(k)}$; the modulus $M$ becomes \[\prod_{p\le e^{g((J+1)W)}}p,\] still fixed. The probabilities \[a_i=\prod_{w<p\le e^{g(k_i)}}(1-1/p)\] decrease in $i$ because $g$ does, and for $i<j$ the primes in $(e^{g(k_i)},e^{g(k_j)}]$ concern only $k_j$, so the variance bound is unchanged. It remains to see \[\mathbb{E}N=\sum_{i\le J}a_i\to\infty\] as $J\to\infty$. If $g$ is bounded by $G$, every \[a_i\ge\prod_{w<p\le e^G}(1-1/p)>0.\] Otherwise, by Mertens' theorem $a_i\gg\log w/g(k_i)$ once $e^{g(k_i)}>w$, and since $g$ is nondecreasing, \[\sum_i1/g(r+iW)\ge W^{-1}\sum_{k>r+W}1/g(k)=\infty.\]
+
+(b) For $j\ge2$ let $q_j$ be a prime with $2^{j-1}<q_j<2^j$ (Bertrand's postulate), and let $q_1=2$. These primes are distinct, since their ranges are disjoint, and $q_j\le2^j\le e^{g(j)}$. Fix $K$, put $Q=\prod_{j\le K}q_j$, and let $a\bmod Q$ be the class with $a\equiv-j\pmod{q_j}$ for $j\le K$. For $n\equiv a\pmod Q$ with $n>Q$ and $j\le K$, $q_j\mid n+j$ and $n+j>q_j$, so the offsets $j\le K$ fail. The point of this choice is that
+\[
+C:=\prod_{j\le K}\Bigl(1-\frac1{q_j}\Bigr)^{-1}\le\exp\Bigl(2\sum_{j\le K}\frac1{q_j}\Bigr)\le\exp\Bigl(2\Bigl(\frac12+\sum_{j\ge2}\frac1{2^{j-1}}\Bigr)\Bigr)=e^3,
+\]
+using $-\log(1-x)\le2x$ for $0\le x\le\frac12$; the bound does not depend on $K$. Now take $k>K$. If $n+k$ is composite with $p(n+k)>e^{g(k)}$, then $n+k>e^{2g(k)}\ge4^k$, so for $n\le X$ only $k$ with $g(k)<\frac12\log2X$ can help, and there are $o(\log X)$ of them, since $\sum1/g<\infty$ and $g$ nondecreasing give $g(k)/k\to\infty$: for each $M$, all but $O_M(1)$ of them satisfy $k<\log(2X)/(2M)$. Put $y_k=\min(e^{g(k)},X^{1/40})$ and let $G_k$ be the number of $n\le X$, $n\equiv a\pmod Q$, such that $n+k$ has no prime factor $p\le y_k$ with $p\nmid Q$. As in the proof of Theorem~\ref{thm6}, the fundamental lemma in dimension $1$ gives, with an absolute implied constant,
+\[
+G_k\ll\frac XQ\prod_{\substack{p\le y_k\\p\nmid Q}}\Bigl(1-\frac1p\Bigr)+X^{1/2}\le\frac XQ\,e^3\prod_{p\le y_k}\Bigl(1-\frac1p\Bigr)+X^{1/2}\ll\frac XQ\cdot\frac1{\log y_k}+X^{1/2}.
+\]
+The $k>K$ with $e^{g(k)}\le X^{1/40}$ contribute \[\ll(X/Q)\sum_{k>K}1/g(k),\] which is at most $X/(2Q)$ once $K$ is fixed large enough. The others contribute $\ll(X/Q)\cdot o(\log X)/\log X=o(X)$, and the error terms $o(\log X)X^{1/2}=o(X)$. So at least $X/(2Q)-o(X)$ values $n\le X$ in the class $a$ are exceptional. \qed
+
+(c) If $\sum1/g=\infty$, then $\delta_g=0$ by (a). Let $\sum1/g<\infty$, so $g(k)/k\to\infty$. Call $k$ successful for $n$ when $n+k$ is composite with $p(n+k)>e^{g(k)}$, and let $E_{g,K}(X)$ be the number of $n\le X$ for which no $k\le K$ is successful. Up to the $n$ with $n+k$ prime for some $k\le K$, which number $O(KX/\log X)$, an $n$ has no successful $k\le K$ exactly when every $k\le K$ has a prime $p\le e^{g(k)}$ dividing $n+k$; this depends only on \[n\bmod\prod_{p\le e^{g(K)}}p,\] a fixed modulus, so $E_{g,K}(X)/X\to\delta_{g,K}$. Clearly $E_g(X)\le E_{g,K}(X)$, and $E_{g,K}(X)-E_g(X)$ is at most the number of $n\le X$ with some successful $k>K$. A successful $k$ needs $n+k>e^{2g(k)}$, so for $n\le X$ only the $o(\log X)$ values of $k$ with \[g(k)<\frac12\log(X+k)\] can be successful (for large $k$ the inequality $e^{2g(k)}<X+k$ forces $k<X$, since $g(k)/k\to\infty$). For each of them, the number of $n\le X$ for which $n+k$ has no prime factor $p\le y_k=\min(e^{g(k)},X^{1/40})$ is, by the same one-dimensional upper-bound sieve as in (b) but on the full interval, $\ll X/\log y_k+X^{1/2}$ with an absolute implied constant. Summing as in (b),
+\[
+0\le E_{g,K}(X)-E_g(X)\le CX\sum_{k>K}\frac1{g(k)}+o(X)
+\]
+for large $K$. Dividing by $X$ and letting $X\to\infty$ gives \[\delta_{g,K}-C\sum_{k>K}1/g(k)\le\liminf E_g(X)/X\le\limsup E_g(X)/X\le\delta_{g,K}.\] The $\delta_{g,K}$ do not increase in $K$, so they have a limit, and letting $K\to\infty$ shows that $E_g(X)/X$ converges to it, with the stated error. The last sentence follows from (a) and (b). \qed
+
+(d) If $\delta_{g,K}=0$ for some $K$, then $\delta_g\le\delta_{g,K}=0$ by (c). Conversely, put $h(k)=g(k)-k\log2$. Since $g(k)/k\to\infty$, $h(k)\to\infty$, so for every $N$ the minimum of $h$ over $k\ge N$ is attained at some $k_0\ge N$, and then $h(k)\ge h(k_0)$ for all $k>k_0$, which is the stated property. Let $\delta_{g,k_0}>0$, put $P_0=e^{g(k_0)}$ and \[Q_0=\prod_{p\le P_0}p,\] and fix a class $a_0\bmod Q_0$ closing every $k\le k_0$. For $k>k_0$ let $q_k$ be a prime in $(P_02^{k-k_0-1},P_02^{k-k_0}]$ (Bertrand's postulate). These primes are distinct, exceed $P_0$, and satisfy $q_k\le P_02^{k-k_0}\le e^{g(k)}$ by the choice of $k_0$; and \[\sum_{k>k_0}1/q_k\le2/P_0\le1.\] Fix $K>k_0$, put \[Q=Q_0\prod_{k_0<k\le K}q_k,\] and let $a\bmod Q$ be the class with $a\equiv a_0\pmod{Q_0}$ and $a\equiv-k\pmod{q_k}$. Every $n\equiv a\pmod Q$ with $n>Q$ has all $k\le K$ closed by a prime $p\le e^{g(k)}$ with $n+k>p$, and
+\[
+\prod_{p\mid Q}\Bigl(1-\frac1p\Bigr)^{-1}\le\prod_{p\le P_0}\Bigl(1-\frac1p\Bigr)^{-1}\cdot e^{2}=:C_0,
+\]
+which does not depend on $K$. The proof of (b) now goes through with $e^3$ replaced by $C_0$: the $k>K$ save at most \[\ll C_0(X/Q)\sum_{k>K}1/g(k)+o(X)\] of these $n$, which is at most $X/(2Q)+o(X)$ for $K$ large, so $\delta_g\ge1/(2Q)>0$. \qed
+
+For example, let $g(k)=\log3$ for $k\le3$ and $g(k)=k^2$ for $k\ge4$. Then $g(2)<2\log2$, so (b) does not apply, but $k_0=3$ has the property in (d), and $n\equiv1\pmod 6$ closes $k=1,2,3$ with the primes $2,3,2$; so $\delta_g>0$. If instead $g(k)=\log2$ for $k\le2$, the offsets $1$ and $2$ would both need the prime $2$, which is impossible, and $\delta_g=0$ although $\sum1/g<\infty$. (Brute force over the classes, script \path{e681_cover_density_small.py}: $\delta_{g,3}=1/6$ in the first case and $\delta_{g,2}=0$ in the second.) So for positive nondecreasing $g$ the question is reduced to a finite covering problem for the first offsets, which is the condition beyond $\sum1/g<\infty$.
+
+Taking the first $K$ primes, as in the proof of Theorem~\ref{thm6}, would cost the factor \[\prod_{j\le K}(1-1/p_j)^{-1}\asymp\log K\] and would need \[\log K\sum_{k>K}1/g(k)\to0;\] the primes $q_j$, spaced geometrically, cost only the factor $e^3$.
+
+Theorem~\ref{thm5} is the case $g(k)=k$ of (a), and Theorem~\ref{thm6} is the case $g(k)=k^{\theta}$ of (b). So for nondecreasing $g$ with $g(k)\ge k\log 2$ the divergence of $\sum1/g$ decides between density zero and positive lower density; for instance $g(k)=k(\log k)^a$ (for $k$ large, with $g(k)\ge k\log2$ throughout) gives density zero for $a\le1$ and positive lower density for $a>1$. Some condition beyond $\sum1/g<\infty$ is needed in any case: if $g(1)<\log 2$, every composite $n+1$ already works, so $E_g(X)\le\pi(X+1)$.
+
+\begin{remark}
+Problem 681 itself uses the threshold $k^2$, which lies far inside the range $\theta<1$; Theorems~\ref{thm5} and~\ref{thm6} only place the family $e^{k^{\theta}}$ against it. Numerically (script \path{e681_theta_critical.py}, all $n$ in windows of $10^6$ starting at $10^6,10^8,10^{10},10^{12}$), the share of counted $n$ is $0.2194, 0.1527, 0.1097, 0.0829$ for $\theta=0.8$, $0.3333, 0.2706, 0.2270, 0.1964$ for $\theta=1$, and $0.4457, 0.4012, 0.3696, 0.3500$ for $\theta=1.5$. These shares fit the theorems, but they cannot show a limit.
+\end{remark}
+
+\emph{Proof of Theorem~\ref{thm11}.} Let $K_X$ be the largest $k$ with $2g(k)<\log2X$; it exists for large $X$ because $g(k)\ge ck$ for large $k$. If $n\le X$ and $n+k$ is composite with $p(n+k)>e^{g(k)}$, then $n+k\ge p(n+k)^2>e^{2g(k)}$. For $k>X$ this is impossible, since $e^{2g(k)}\ge(k+1)^2>2k>n+k$; for $k\le X$ it gives $2g(k)<\log(n+k)\le\log2X$, so $k\le K_X$. Hence only $k\le K_X$ can help an $n\le X$.
+
+Let $P$ be the product of the primes $p\le K_X+1$, and take $n\equiv1\pmod P$ with $P<n\le X$. For $k\le K_X$ the integer $k+1$ lies in $[2,K_X+1]$, so it has a prime factor $p\le k+1$, and $p\mid P$. Then $n+k\equiv k+1\equiv0\pmod p$, and $n+k>n>P\ge p$, so $n+k$ is composite with $p(n+k)\le p\le k+1\le e^{g(k)}$. So no $k$ helps, and every such $n$ is counted by $E_g(X)$. There are at least $X/P-2$ of them.
+
+For large $X$ we have $K_X\ge k_1$, where $g(k)\ge ck$ for $k\ge k_1$, and then \[cK_X\le g(K_X)<\frac12\log2X,\] so $K_X+1\le(1+o(1))\log X/(2c)$. By the prime number theorem $\log P=\theta(K_X+1)=(1+o(1))(K_X+1)$, so $P\le X^{1/(2c)+o(1)}$ and $E_g(X)\ge X/P-2\ge X^{1-1/(2c)-o(1)}$. For $g(k)=k$ we have $g(k)\ge\log(k+1)$ and $c=1$, which gives the second statement. \qed
+
+The class $n\equiv1\pmod P$ works because the prime $p$ that closes the offset $k$ divides $k+1$, so it never exceeds $k+1\le e^{k}$. A brute-force check (script \path{e681_theta1_shift_class.py}, least prime factors up to $10^7+64$) confirms that all $47{,}619$ values $n\equiv1\pmod{210}$ with $210<n\le10^7$ are exceptions for $p(n+k)>e^k$; here $K_X=8$ and $P=2\cdot3\cdot5\cdot7$. For $\theta<1$ the same class gives nothing: the offsets that can help run up to \[(\frac12\log2X)^{1/\theta},\] and the modulus exceeds $X$.
+
+\emph{Proof of Theorem~\ref{thm12}.} If $e^{ck}<2$, no prime is at most $e^{ck}$, so a composite $n+k$ has $p(n+k)\ge2>e^{ck}$ and $k$ helps. Hence, for an exception $n$, every $k$ with $e^{ck}<2$ has $n+k$ prime.
+
+(a) If $c<(\log2)/2$, then $e^{c}<e^{2c}<2$, so $n+1$ and $n+2$ are both prime. One of them is even, so it equals $2$, and $n=1$.
+
+(b) and (c) Since $c<\log2$, $e^{c}<2$ and $n+1$ is prime; for $n\ge2$ it is odd, so $n$ is even. In (b), moreover, $e^{3c}<3$, so a composite $n+3$ would need $p(n+3)\le e^{3c}<3$, that is $2\mid n+3$, which is false because $n+3$ is odd. So $n+3$ is prime. \qed
+
+The value $(\log3)/3$ is where the class \[n\equiv0\pmod{\prod_{p\le K}p}\] starts to close every offset $2\le k\le K$: there $p\mid n+k$ exactly when $p\mid k$, so $p\le k$, and $k\le e^{ck}$ for every $k\ge2$ exactly when $c\ge\max_{k\ge2}(\log k)/k=(\log3)/3$. This class keeps $n+1$ prime to the modulus, but its modulus is $X^{1/(2c)+o(1)}$, so finding a prime $n+1$ in it is beyond the known bounds for the least prime in a progression. The proof of Theorem~\ref{thm13} below keeps this class for the small primes and closes the remaining offsets with a modulus $X^{o(1)}$. A brute-force count (script \path{e681_ck_boundary.py}, all $2\le n\le10^7$) finds no exception for $c=0.34$; $20{,}282$, $20{,}707$, $21{,}189$ and $21{,}622$ exceptions for $c=0.35$, $0.355$, $0.36$, $0.365$, every one with $n+1$ and $n+3$ prime (there are $58{,}980$ such pairs in this range); and $74{,}693$ exceptions for $c=0.37$, of which $51{,}255$ do not have $n+3$ prime.
+
+\emph{Proof of Theorem~\ref{thm13}.} For large $X$ let $K$ be the largest $k$ with $2g(k)<\log2X$, and put $x=K$. Only $k\le K$ can help an $n\le X$: a composite $n+k$ with $p(n+k)>e^{g(k)}$ has $n+k\ge p(n+k)^2>e^{2g(k)}$; for $K<k\le X$ this exceeds $2X\ge n+k$, and for $k>X\ge3$ it exceeds $k^2>2k>n+k$, since $g(k)\ge\log k$. The hypothesis gives $g(k)\ge k/\log k$ for large $k$, and $\log Q=o(g(x))=o(\log X)$ below will follow from it. We build a class $a\bmod Q$ such that every $k\in[2,x]$ has a prime $p\mid Q$ with $p\le e^{g(k)}$ and $p\mid a+k$, and $\gcd(a+1,Q)=1$. Choosing a residue class of $n$ modulo $p$ is the same as choosing the class $r\bmod p$ of the offsets $k$ with $p\mid n+k$; we never choose $r\equiv1\pmod p$, so that $p\nmid n+1$. Put
+\begin{gather*}
+w=\max\bigl(\min\{j\ge2:g(j)\ge2\log x\},\ \lceil\log x\rceil\bigr),\qquad u=e^2\log\log x,\\
+z=x^{1/u},\qquad y=10e^2\,\frac{x(\log\log x)^2}{\log x}.
+\end{gather*}
+Since $g(j)\ge j/\log j$ for large $j$, $w\le3\log x\log\log x$, so $\log w\le(1+o(1))\log\log x$; and $w\ge\log x$. For large $x$, $w<z<y/2$, $(y/2)^2>x$ and $2x/y<w$. Every $k>w$ has $g(k)\ge2\log x$, so $e^{g(k)}\ge x^2>y$.
+
+\emph{Step 1.} For every prime $p\le w$ and every prime $z<p\le y/2$ take $r=0$: $p\mid n+k$ exactly when $p\mid k$. Such a $p$ closes $k$ correctly, because $p\le k\le e^{g(k)}$ for $k\ge2$. Every $k\in[2,w]$ is closed. An offset $k\in[2,x]$ left open has all its prime factors in $(w,z]\cup(y/2,\infty)$. If it has a prime factor $P>y/2$, then $k=Pa$ with $a\le x/P<2x/y<w$, and $a$ has no prime factor $\le w$, so $a=1$ and $k$ is a prime in $(y/2,x]$. Otherwise all prime factors of $k$ lie in $(w,z]$. So the open offsets are the set $U_1$ of primes in $(y/2,x]$ and the set $U_2$ of integers $k\le x$ with all prime factors in $(w,z]$.
+
+For $U_2$ use Rankin's trick: for $0<\sigma\le1$,
+\[
+|U_2|\le\sum_{m}\Bigl(\frac xm\Bigr)^{\sigma}=x^{\sigma}\prod_{w<p\le z}\bigl(1-p^{-\sigma}\bigr)^{-1},
+\]
+the sum over all $m$ with prime factors in $(w,z]$. Take $\sigma=1-v/\log z$ with $e^v=u/A$, $A=\log(\log z/\log w)$; for large $x$, $A\le\log\log x$, so $v\ge2$, and $\sigma\ge9/10$. Since $p^{v/\log z}\le e^v$ for $p\le z$, Mertens' theorem gives \[\sum_{w<p\le z}p^{-\sigma}\le e^v(A+o(1))=u+o(u),\] and the terms $p^{-j\sigma}$ with $j\ge2$ add $o(1)$. With $x^{\sigma}=x\,e^{-vu}$ this gives \[|U_2|\le x\exp(-u(v-1)+o(u))\le x\exp(-(1-o(1))u)\le x(\log x)^{-e^2+o(1)}.\]
+
+\emph{Step 2.} For each prime $p\in(w,z]$ choose $r_p$ uniformly among the $p-1$ classes $r\not\equiv1\pmod p$, independently. A prime $q\in U_1$ is not divisible by $p$, so it is closed by $p$ with probability $1/(p-1)$ if $q\not\equiv1\pmod p$, and with probability $0$ otherwise. The number $q-1<x$ has at most $\log x/\log w$ prime factors above $w$, so the expected number of $q\in U_1$ left open is at most
+\[
+|U_1|\prod_{w<p\le z}\Bigl(1-\frac1{p-1}\Bigr)\cdot\Bigl(1+\frac2w\Bigr)^{\log x/\log w}\le(1+o(1))\,\pi(x)\frac{\log w}{\log z},
+\]
+by Mertens' theorem, since $(2/w)(\log x/\log w)\le2/\log w\to0$. Fix a choice of the $r_p$ with at most this many. With $\pi(x)\le1.26x/\log x$~\cite{RS}, $\log z=\log x/u$ and $\log w\le(1+o(1))\log\log x$, at most \[(1.26+o(1))e^2x(\log\log x)^2/(\log x)^2\] primes of $U_1$ stay open. The primes $p\in(w,z]$ close only offsets that are already closed or lie in $U_1\cup U_2$, all larger than $w$, and for those $p\le z<e^{g(k)}$.
+
+\emph{Step 3.} Every offset $k$ still open lies in $U_1\cup U_2$, so $k>w$ and $e^{g(k)}>y$: every prime $p\le y$ may close it. Their number is at most \[(1.26+o(1))e^2x(\log\log x)^2/(\log x)^2+x(\log x)^{-e^2+o(1)}.\] The primes in $(y/2,y]$ number at least \[y/(3\log y)\ge(10/3)e^2x(\log\log x)^2/(\log x)^2\] for large $x$, which is more than the open offsets plus one. Take the open offsets one by one and give each one an unused prime $P\in(y/2,y]$ with $P\nmid k-1$, with $r_P\equiv k\pmod P$. Since $(y/2)^2>x>k-1$, at most one prime of $(y/2,y]$ divides $k-1$, so such a $P$ is always left. For the unused primes $p\le y$ take $r_p=0$.
+
+Let $Q=\prod_{p\le y}p$ and let $a\bmod Q$ be the class of $n$ so obtained. Every $k\in[2,x]$ is closed by a prime $p\mid Q$ with $p\le e^{g(k)}$, no $r_p$ is $\equiv1$, so $\gcd(a+1,Q)=1$, and \[\log Q=\theta(y)\le(1+o(1))y\ll x(\log\log x)^2/\log x.\] By the hypothesis on $g$ this is $o(g(x))$, and $g(x)<\frac12\log2X$, so $Q=X^{o(1)}$.
+
+\emph{The primes.} By the quantitative form of Linnik's theorem~\cite[Corollary~18.8]{IK}, as quoted in~\cite[Lemma~6]{CLR}, if $\gcd(b,q)=1$ and $q\le c_0x^{c_0}$ for a suitable absolute $c_0>0$, then \[\sum_{p\le x,\,p\equiv b\,(q)}\log p\gg x/(\varphi(q)\sqrt q).\] With $q=Q=X^{o(1)}$, $b=a+1$ and $x=X$, the number of primes $q'\le X$ with $q'\equiv a+1\pmod Q$ is at least $X/(Q^{3/2}\log X)\ge X^{1-o(1)}$. Each such prime does not divide $Q$, so $q'>y$; put $n=q'-1<X$. Then $k=1$ does not help, because $n+1$ is prime; every $k\in[2,K]$ does not help, because a prime $p\le e^{g(k)}$ divides $n+k$, so $n+k$ is either that prime or composite with $p(n+k)\le e^{g(k)}$; and no $k>K$ helps $n\le X$. So each such $n$ is an exception, and $E_g(X)\ge X^{1-o(1)}$.
+
+For $g(k)=ck$ the condition $g(k)\ge\log k$ for $k\ge2$ is $c\ge\max_{k\ge2}(\log k)/k=(\log3)/3$, and the growth condition holds. For $g$ nondecreasing with $g(k)\ge\log k$ for every $k\ge2$ and $g(k)=k/(\log k)^a$ for large $k$, the ratio in the hypothesis is $(\log k)^{1-a}/(\log\log k)^2\to\infty$ when $a<1$. \qed
+
+The proof is the Erd\H{o}s--Rankin construction for large gaps between primes, with the small primes in the class $0$ so that each one closes only offsets $k$ with $p\le k$. Linnik's theorem in its original form~\cite{Li44}, with the exponent $5.5$ of Heath-Brown~\cite{HB92}, already gives one exception up to $X$ for each large $X$; the quantitative form gives the count. A class modulo $Q$ that closes every offset up to $K$ makes an interval of length $K-1$ free of integers prime to $Q$, so Iwaniec's bound~\cite{Iw} forces $\log Q\gg K^{1/2}$; once $g(K)$ is of smaller order than $K^{1/2}$, the modulus exceeds $X$, and one class contains at most one $n\le X$. The proof has been checked once.
+
+\emph{Proof of Theorem~\ref{thm14}.} We use the construction of~\cite{FGKMT}, in the notation of its Sections~3, 4 and~6 (arXiv version 3), and check that it can avoid the class $1$. For large $x$ let $y,z,S,P,Q$ be as in~\cite[(3.1)--(3.5)]{FGKMT}: $y=cx\log x\log_3x/\log_2x$, $z=x^{\log_3x/(4\log_2x)}$, $S$ the primes in $(\log^{20}x,z]$, $P$ the primes in $(x/2,x]$, $Q$ the primes in $(x,y]$.
+
+\emph{Claim.} Theorem~2 of~\cite{FGKMT} holds with $a_s\not\equiv1\pmod s$ for every $s\in S$ and $b_p\not\equiv1\pmod p$ for every $p\in P$; that is, there are such classes with \[\#(Q\cap S(\vec a)\cap S(\vec b))\ll x/\log x.\]
+
+(a) Choose each $a_s$ uniformly among the $s-1$ classes other than $1$, independently. In the proof of~\cite[Lemma~6.1]{FGKMT}, for distinct $n_1,\dots,n_t$ ($t\le\log x$, $|n_i|=O(x^{O(1)})$), the probability that $a_s$ avoids them all is $1-t/s$ except for $O(\log^3x)$ values of $s$, where it is $(1+O(\log^{-19}x))(1-t/s)$. With the new choice and every $n_i\ne1$, it is $1-t/(s-1)=(1-t/s)(1+O(t/s^2))$ unless $s$ divides some $n_i-n_j$ or some $n_i-1$; the latter adds $O(t\log x)=O(\log^2x)$ values of $s$, and for them the probability lies between $1-t/(s-1)$ and $1$, so it is again $(1+O(\log^{-19}x))(1-t/s)$. The factors $1+O(t/s^2)$ multiply to $1+O(\log^{-18}x)$ over $s>\log^{20}x$, so~\cite[Lemma~6.1]{FGKMT} holds as stated for distinct $n_i\ne1$. In Corollary~5 of~\cite{FGKMT} the $n_i$ are primes of $Q$. In (6.18)--(6.20) and the two moment computations in the proof of Lemma~6.2 the integer $1$ can occur only when $\tilde n_p+h_ip=1$ or $q+(h_j-h_i)p=1$, which fixes $\tilde n_p$ (respectively $p$) given the other indices; by~\cite[(6.10)]{FGKMT}, $\Pr(\tilde n_p=n)\ll x^{-2/3+o(1)}$, so these terms add at most $r\,x^{-2/3+o(1)}$ in (6.18)--(6.19), at most $\#P\,r\,x^{-2/3+o(1)}$ in (6.20), and at most $y\,r^2x^{-2/3+o(1)}=x^{1/3+o(1)}$ to each moment in Lemma~6.2, against main terms of size $\sigma^r=x^{o(1)}$, $\#P$ and $x^{1-o(1)}$ respectively.
+
+(b) Replace $Z_p(\vec a;n)$ in~\cite[(6.16)]{FGKMT} by \[Z_p(\vec a;n)\,1[n\not\equiv1\ (\mathrm{mod}\ p)],\] and $X_p(\vec a)$ in (6.14)--(6.15) by the sum of these. The removed values of $n\in[-y,y]$ number at most $2y/p+1$ for each $p$, so by (6.10) the removed mass is $x^{-2/3+o(1)}$, which is absorbed in the error terms of (6.15), (6.18) and (6.19); so Lemma~6.3 still holds. In (6.20) the removed terms add $O(\#P\,x^{-2/3+o(1)})$. In (6.21) a removed term $Z_p(\vec a;q-h_ip)$ has $q\equiv1\pmod p$; since $0<q-1<y<(x/2)^2$, at most one $p\in P$ divides $q-1$, so at most $r$ terms of size $x^{-2/3+o(1)}$ are removed for each $q$, against a main term $\sigma^{r-1}u\,x/(2y)\ge x^{-o(1)}$. The bound \[\Pr(q\in e_p(\vec a)\mid\vec a=\vec a)\le x^{-1/2-1/10}\] still follows from (6.10) and (6.15). So Theorem~4 of~\cite{FGKMT} holds, with $n_p\not\equiv1\pmod p$ always (for $p\notin P(\vec a)$, $n_p=0$). In its deduction of Theorem~2, the sets $e'_p(\vec a)$ given by Corollary~4 have essential range contained in that of $e_p(\vec a)$ together with $\emptyset$; so a nonempty $e'_p(\vec a)$ equals $\{n+h_ip\}\cap Q\cap S(\vec a)$ for some $n$ with $n\not\equiv1\pmod p$, and we take $b_p=n$; for empty $e'_p(\vec a)$ we take $b_p=0$. This proves the claim.
+
+\emph{The class.} Choosing a residue class of $n$ modulo $p$ is again the same as choosing the class $r_p$ of the offsets $k$ with $p\mid n+k$. Take $r_s=a_s$ for $s\in S$, $r_p=b_p$ for $p\in P$, and $r_p=0$ for the other primes $p\le x$, as in~\cite[Section~3]{FGKMT}. An offset $k\in[2,y]$ in no class $r_p$, $p\le x$, has no prime factor $\le\log^{20}x$ or in $(z,x/2]$. If $k>x$, it lies in the set $T$ of~\cite[Section~3]{FGKMT}, of size $\ll x/\log x$. If $k\le x$, it is either $z$-smooth, and the $z$-smooth integers up to $y$ number $\ll y(\log x)^{-4+o(1)}$ by~\cite[Section~3]{FGKMT}, or it has a prime factor $P'>x/2$, and then $k=P'$, since another factor would be at least $\log^{20}x$ and make $k>x$. So at most $C_1x/\log x$ offsets in $[2,y]$ remain, with $C_1$ absolute. Take $C$ so large that $(x,Cx]$ contains more than $C_1x/\log x+1$ primes, and give each remaining $k$ its own prime $P\in(x,Cx]$ with $P\nmid k-1$ and $r_P\equiv k\pmod P$; since $k-1<y<x^2$, at most one prime of $(x,Cx]$ divides $k-1$. For the unused primes $p\le Cx$ take $r_p=0$.
+
+No $r_p$ is $\equiv1$, so $\gcd(a+1,Q)=1$ for the resulting class $a$ modulo $Q=\prod_{p\le Cx}p$, and $\log Q\le(1+o(1))Cx$. Every $k\in[2,\log^{20}x]$ has a prime factor $p\le k\le e^{g(k)}$ with $r_p=0$. Every $k\in(\log^{20}x,y]$ is closed by some prime $p\le Cx$, and $e^{g(k)}\ge Cx$ there for large $x$, because the hypothesis gives $g(j)\ge j/\log j$ for large $j$.
+
+\emph{The count.} For large $X$ let $K$ be the largest $k$ with $2g(k)<\log2X$, and let $x$ be the least value with $y\ge K$, so that $x\asymp K\log_2K/(\log K\log_3K)$. By the hypothesis, $\log Q\ll x=o(g(K))=o(\log X)$, so $Q=X^{o(1)}$. As in the proof of Theorem~\ref{thm13}, only $k\le K$ can help an $n\le X$, and~\cite[Corollary~18.8]{IK}, as quoted in~\cite[Lemma~6]{CLR}, gives at least $X^{1-o(1)}$ primes $q'\le X$ with $q'\equiv a+1\pmod Q$; each $n=q'-1$ is an exception, so $E_g(X)\ge X^{1-o(1)}$. \qed
+
+The changes were checked against Sections~3, 4 and~6 of arXiv version~3 of~\cite{FGKMT}; the proof has been checked once.
+
+\emph{Proof of Corollary~\ref{cor15}.} The proof of Theorem~\ref{thm14} uses the growth of $g$ in two places only. The first is $e^{g(k)}\ge Cx$ for $k>\log^{20}x$, which holds here because $g(k)\ge A\,F(k)\ge k/\log k$ for large $k$. The second is $\log Q=o(\log X)$, which we replace by a bound with a constant. Since $x$ is the least value with $y=cx\log x\log_3x/\log_2x\ge K$, we have $x\le(2/c)F(K)$ for large $K$, so $\log Q\le(1+o(1))Cx\le C_2F(K)$ with $C_2=3C/c$, an absolute constant. As $2g(K)<\log2X$ and $g(K)\ge A\,F(K)$,
+\[
+\log Q\le\frac{C_2}{A}\,g(K)\le\frac{C_2}{2A}\log2X .
+\]
+Let $c_0$ be the constant of~\cite[Corollary~18.8]{IK} and take $A_0$ so large that $C_2/(2A_0)<c_0/2$; then $Q\le c_0X^{c_0}$ for large $X$, and the count in the proof of Theorem~\ref{thm14} gives at least \[X/(Q^{3/2}\log X)\ge X^{1-3C_2/(4A)-o(1)}\] exceptions $n\le X$. This is at least $X^{1-B/A}$ with $B=C_2$. \qed
+
+\section{A rate at $\theta=1$: proof of Theorem~\ref{thm7}}\label{sec:pthm7}
+
+The second-moment argument of Section~\ref{sec:theta1} cannot give a power of $\log X$: Chebyshev's inequality bounds $\Pr(N=0)$ by about $1/\mathbb{E}N$, and $\mathbb{E}N$ grows only like the logarithm of the number of offsets. The proof below replaces it by a conditional product bound. The idea is to separate the primes up to $L$, which can divide several of the numbers $n+1,\dots,n+L$, from the larger primes, each of which divides at most one of them.
+
+\begin{lemma}\label{model}
+For $L\ge3$ let $n$ be uniform modulo $\prod_{p<e^L}p$, and let $N_L$ be the number of $k\le L$ such that no prime $p<e^k$ divides $n+k$. Then $\Pr(N_L=0)\le L^{-e^{-\gamma}+o(1)}$ as $L\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F$ be the information $n \bmod p$ for the primes $p\le L$, and let $A$ be the set of $k\le L$ such that no prime $p\le L$ with $p<e^k$ divides $n+k$; it is determined by $\mathcal F$. Given $\mathcal F$, the residues of $n$ modulo the primes $p>L$ are independent and uniform. For each such $p$, the indicators $X_{p,k}=1[p\mid n+k]$, $k\le L$, $p<e^k$, contain at most one $1$, because two of the numbers $n+k$ differ by less than $L<p$. Adding the slack variable $1-\sum_kX_{p,k}$ gives $0$-$1$ variables with sum exactly $1$, which are negatively associated by~\cite[Lemma 9]{DR}; so are the $X_{p,k}$ alone, being a subfamily. A union of independent negatively associated families is negatively associated, and functions of disjoint sets of them that are all nondecreasing (or all nonincreasing) are again negatively associated~\cite[Proposition 8]{DR}; for negatively associated variables, \[\mathbb{E}\prod f_i\le\prod\mathbb{E}f_i\] for nondecreasing $f_i\ge0$ of single variables~\cite[Lemma 4]{DR}. The offset $k\in A$ is closed exactly when $C_k=\max_{L<p<e^k}X_{p,k}=1$, and these $C_k$ are nondecreasing functions of disjoint sets of the $X_{p,k}$. Hence
+\[
+\Pr(N_L=0\mid\mathcal F)=\Pr(C_k=1\ \forall k\in A\mid\mathcal F)\le\prod_{k\in A}(1-u_k)\le\exp\Bigl(-\sum_{k\in A}u_k\Bigr),\qquad u_k=\prod_{L<p<e^k}\Bigl(1-\frac1p\Bigr).
+\]
+By Mertens' theorem $u_k=(1+O(1/\log L))\log L/k$ for $\log L<k\le L$.
+
+Now fix $\varepsilon>0$ and cut $(L^{\varepsilon},L]$ into intervals $I=(a,(1+\varepsilon)a]$, leaving out the last, shorter piece. For $k>\log L$ we have $k\in A$ exactly when $\gcd(n+k,P_L)=1$, $P_L=\prod_{p\le L}p$, and $n \bmod P_L$ is uniform. So the count $\Sigma_I$ of $k\in A\cap I$ is the number of reduced residues modulo $P_L$ in an interval of length $|I|$ at a random shift, with mean \[\lambda_I=|I|\varphi(P_L)/P_L\gg L^{\varepsilon}/\log L.\] The Montgomery--Vaughan bound (Section~\ref{sec:pthm4}: uniform in the modulus, and here $P_L/\varphi(P_L)\ll\log L\le|I|$) gives, for every fixed $s$,
+\[
+\Pr\bigl(\Sigma_I<(1-\varepsilon)\lambda_I\bigr)\le(\varepsilon\lambda_I)^{-2s}\,\mathbb{E}(\Sigma_I-\lambda_I)^{2s}\ll_{s,\varepsilon}\lambda_I^{-s}\ll L^{-\varepsilon s/2}.
+\]
+There are $O_\varepsilon(\log L)$ intervals. Outside these events,
+\[
+\sum_{k\in A}u_k\ \ge\ (1-\varepsilon)\log L\sum_I\frac{(1-\varepsilon)\lambda_I}{(1+\varepsilon)a}\ \ge\ (1-\varepsilon)^4\log L\cdot\frac{\varphi(P_L)}{P_L}\,\log L^{1-\varepsilon}=(1+O(\varepsilon))\,e^{-\gamma}\log L,
+\]
+by Mertens' theorem $\varphi(P_L)/P_L\sim e^{-\gamma}/\log L$. Here $\varepsilon$ is small enough; the left-out last piece and the rounding of the interval ends change $\sum_I|I|/a$ by $O(\varepsilon\log L)$, a loss of $O(\varepsilon)$ in the exponent, which is the $O(\varepsilon)$ written above. Hence \[\Pr(N_L=0)\le L^{-(1+O(\varepsilon))e^{-\gamma}}+O_{s,\varepsilon}(L^{-\varepsilon s/2}\log L),\] and taking $s>2/\varepsilon$ proves the lemma.
+\end{proof}
+
+A numerical check of the conditional bound, with the residues drawn at random (script \path{e681_theta1_na_check.py}, $10^5$ samples): $\Pr(N_L=0)=0.0975$ against \[\mathbb{E}\prod_{k\in A}(1-u_k)=0.0985\] at $L=10$, and $0.0806$ against $0.0815$ at $L=15$. In both cases the bound exceeds the probability by about $1\%$.
+
+We first prove the weaker exponent \[c_0=e^{-\gamma}/(1+e^{-\gamma})=0.3595\ldots,\] where the case of a prime $n+k$ is bounded crudely, and then remove that loss.
+
+\emph{Proof of Theorem~\ref{thm7} with the exponent $c_0$.} Fix $\eta\in(0,1)$, let $L=\lfloor(\log X)^{1-\eta}\rfloor$, and count the exceptional $n\in[X,2X)$. Write $x_k(n)=1$ when no prime $p<e^k$ divides $n+k$. If $n$ is exceptional, every $k\le L$ has $x_k(n)=0$ or $n+k$ prime, so
+\[
+1[n\text{ exceptional}]\le\prod_{k\le L}\bigl(1-x_k(n)\bigr)+\sum_{k\le L}1[n+k\text{ prime}].
+\]
+The last sum contributes $\ll LX/\log X\le X(\log X)^{-\eta}$. For the product use Bonferroni's inequality \[\prod_k(1-x_k)\le\sum_{j\le 2m}(-1)^je_j(x)\le\prod_k(1-x_k)+e_{2m+1}(x),\] where $e_j$ is the $j$-th elementary symmetric function, and $2m+1$ is the least odd integer at least $e^2(\log L)^2$.
+
+Each term of \[\sum_{j\le2m}(-1)^je_j\] is a sum over sets $T$ of at most $2m$ offsets of the proportion of $n\in[X,2X)$ with $x_k(n)=1$ for all $k\in T$. We compare it with its value in the periodic model of Lemma~\ref{model}, which by the Chinese remainder theorem is \[W(T)=\prod_{p<z}(1-\omega(p)/p),\] $z=e^L$, where $\omega(p)$ is the number of distinct classes $-k \bmod p$ with $k\in T$ and $p<e^k$. Because the dimension $|T|$ grows with $X$, we do not use the fundamental lemma in the form of~\cite{TT}, whose dependence on the dimension is not stated, but the explicit Brun--Hooley inequality of Ford and Halberstam~\cite[Section 3, Theorem]{FH}. For a partition of the primes below $z$ into blocks $\mathcal P_j$ and even integers $k_j$, it gives
+\begin{gather*}
+(1-E)\,XW(T)-R-R'\ \le\ S\ \le\ XW(T)e^{E}+R,\\
+E=\sum_j\frac{L_j^{k_j+1}e^{L_j}}{(k_j+1)!},\qquad L_j=-\sum_{p\in\mathcal P_j}\log\Bigl(1-\frac{\omega(p)}p\Bigr),
+\end{gather*}
+where $S$ is the number of $n\in[X,2X)$ with $x_k(n)=1$ for all $k\in T$ and $R,R'$ are the sums (11) and (14) of~\cite{FH}: sums of $|r_d|$ over $d=d_1d_2\cdots$ with \[d_j\mid\prod_{p\in\mathcal P_j}p\] and at most $k_j$ prime factors in each block, except that in $R'$ one block has exactly $k_\ell+1$. The theorem is stated in~\cite{FH} for a sequence $\mathcal A$ and the condition $(a,P)=1$, but by the remark at the end of~\cite[Section 3]{FH} (due to Filaseta) all its inequalities hold for any finite set with a set $\mathcal A_p$ attached to each prime $p$; here $\mathcal A_p$ is the set of $n\in[X,2X)$ with $p\mid n+k$ for some $k\in T$ with $p<e^k$, and for squarefree $d$ the $n$ lying in $\mathcal A_p$ for every $p\mid d$ number $X\omega(d)/d+r_d$ with $|r_d|\le\omega(d)$. No other hypothesis is needed and no constant is hidden; the same inequalities are Theorems 2.3 and 3.2 of Ford's notes~\cite{FoN}. (If $\omega(p)=p$ for some $p$, possible only for $p\le|T|$, both $S$ and $W(T)$ vanish.) Take the blocks $[z^{2^{-j}},z^{2^{1-j}})$, about $\log\log z$ of them, and every $k_j=K_0$, the least even integer at least $(\log\log X)^4$. With $\kappa=|T|\le 2m\ll(\log\log X)^2$, each block has \[L_j\le\Lambda=2\kappa\log(2\kappa)+3\kappa:\] the at most $2\kappa$ primes $p\le2\kappa$ give at most $\log p\le\log(2\kappa)$ each, since $1-\omega(p)/p\ge1/p$; the primes $p>2\kappa$ in a block $[y,y^2)$ give at most \[\sum(\kappa/p+\kappa^2/p^2)\le\kappa(\log2+1)+\kappa,\] by Mertens' theorem in explicit form. Since $K_0\ge e^2\Lambda$, every term of $E$ is at most $e^{\Lambda-K_0}$, so \[E\le\exp(-\tfrac12(\log\log X)^4).\] Since $|r_d|\le\omega(d)$, the Corollary (24)--(25) of~\cite{FH} bounds the remainders: \[XW(T)\bigl(1-E-\eta_*-\eta_*zE\bigr)\le S\le XW(T)\bigl(e^E+\eta_*\bigr)\] with \[\eta_*=\bigl(\prod_jz_j^{k_j}\bigr)X^{-1}W(T)^{-2},\] where $z_j$ is the top of the $j$-th block. Here \[\prod_jz_j^{K_0}\le z^{2K_0}=\exp\bigl(2K_0(\log X)^{1-\eta}\bigr)=X^{o(1)}\] and \[W(T)\ge(\log z)^{-\kappa}e^{-O(\kappa)}=X^{-o(1)}\] (when $W(T)>0$: the primes $p\le2\kappa$ give factors at least $1/p$, with product at least $e^{-\theta(2\kappa)}=e^{-O(\kappa)}$, and the primes $2\kappa<p<z$ give $-\log(1-\omega(p)/p)\le\kappa/p+\kappa^2/p^2$, which add up to at most $\kappa\log\log z+O(\kappa)$), so $z\eta_*\le X^{-1/2}$. Hence each proportion $S/X$ equals \[W(T)\bigl(1+O(\exp(-\tfrac12(\log\log X)^4))+O(X^{-1/2})\bigr).\] There are at most $L^{2m}=\exp(O((\log\log X)^3))$ sets $T$, so the total transfer error is $O((\log X)^{-A})$ for every $A$. In the periodic model,
+\[
+\mathbb{E}\sum_{j\le2m}(-1)^je_j(x)\le\Pr(N_L=0)+\mathbb{E}\,e_{2m+1}(x).
+\]
+Given $\mathcal F$, the open indicators $x_k=1-C_k$, $k\in A$, are nonincreasing functions of disjoint sets of the negatively associated variables of the proof of Lemma~\ref{model}, and~\cite[Lemma 4]{DR} holds with the same proof for nonnegative nonincreasing functions; so \[\mathbb{E}\,e_{2m+1}(x)\le\mathbb{E}\,e_{2m+1}(u1_A)\le M^{2m+1}/(2m+1)!\] with \[M=\sum_{k\le L}\min(1,u_k)\le(1+o(1))(\log L)^2,\] which is at most \[(eM/(2m+1))^{2m+1}\le e^{-(1-o(1))(2m+1)}\le L^{-A}.\] With Lemma~\ref{model} this gives
+\[
+E^{\exp}_1(2X)-E^{\exp}_1(X)\ll X\bigl(L^{-e^{-\gamma}+o(1)}+(\log X)^{-\eta}\bigr)=X\bigl((\log X)^{-(1-\eta)e^{-\gamma}+o(1)}+(\log X)^{-\eta}\bigr).
+\]
+The choice $\eta=e^{-\gamma}/(1+e^{-\gamma})$ balances the two exponents at $c_0$, and summing over dyadic ranges gives the bound $X(\log X)^{-c_0+\varepsilon}$. \qed
+
+\emph{Removing the loss from the prime case.} The term \[\sum_k1[n+k\text{ prime}]\] counted every $n$ with a prime among $n+1,\dots,n+L$, although an exceptional $n$ must in addition have every other offset closed. Let $\Pi(n)$ be the set of $k\le L$ with $n+k$ prime. If $n$ is exceptional, every open offset lies in $\Pi(n)$. Hence, for any fixed $J\ge1$,
+\[
+1[n\text{ exceptional}]\le\sum_{j<J}\ \sum_{\substack{U\subseteq[1,L]\\|U|=j}}1[n+k\text{ prime }\forall k\in U]\prod_{k\in[1,L]\setminus U}\bigl(1-x_k(n)\bigr)+1\bigl[|\Pi(n)|\ge J\bigr],
+\]
+taking $U=\Pi(n)$ when $|\Pi(n)|<J$. The last term is at most \[\sum_{|U|=J}1[n+k\text{ prime }\forall k\in U],\] which the tuple sieve~\cite[Lemma 5.1]{FKL} and Gallagher's theorem bound by \[\ll_JL^JX/(\log X)^J\le X(\log X)^{-J\eta},\] as in Section~\ref{sec:pthm3}.
+
+For the other terms put $y=X^{\delta}$ with $\delta=1/(5K_0+5)$, and replace ``$n+k$ prime'' by the weaker ``no prime $p<y$ divides $n+k$'' (valid since $n+k>y$). Then use Bonferroni's inequality on the product over $[1,L]\setminus U$ as before. Each resulting term counts the $n\in[X,2X)$ for which $n+k$, $k\in U$, has no prime factor below $y$ and $n+k$, $k\in T$, has none below $e^k$; the Ford--Halberstam inequality, with the same blocks continued up to $y$ and the same $k_j=K_0$, transfers it to the periodic model modulo $\prod_{p<y}p$ with the same errors: the blocks above $z$ have dimension at most $J$, and now \[\prod_jz_j^{K_0}\le y^{2K_0}<X^{2/5},\] so again $z\eta_*$, with $y$ in place of $z$, is at most $X^{-1/2}$. In the periodic model, Lemma~\ref{model2} below gives for each $U$
+\[
+\Pr\bigl(G_U\text{ and }N_{L,U}=0\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}(x_{\notin U})\bigr]\le\Pr(G_U)\,L^{-e^{-\gamma}+o(1)},
+\]
+where $G_U$ is the event that no prime $p<y$ divides $n+k$ for $k\in U$, and $N_{L,U}$ counts the open offsets outside $U$. Here \[\Pr(G_U)=\prod_{p<y}(1-\nu_U(p)/p)\ll_j\mathfrak S(U)(\log y)^{-j},\] and \[\sum_{|U|=j}\mathfrak S(U)\ll_jL^j\] by Gallagher's theorem. So the terms with $|U|=j$ contribute
+\[
+\ll_j X\Bigl(\frac{L}{\delta\log X}\Bigr)^jL^{-e^{-\gamma}+o(1)}=X(\log X)^{-j\eta+o(1)}L^{-e^{-\gamma}+o(1)},
+\]
+since $1/\delta\ll(\log\log X)^4$. Altogether
+\[
+E^{\exp}_1(2X)-E^{\exp}_1(X)\ll_J X\bigl((\log X)^{-(1-\eta)e^{-\gamma}+o(1)}+(\log X)^{-J\eta}\bigr).
+\]
+Taking $\eta=\varepsilon$ and $J>1/\varepsilon$, and summing over dyadic ranges, proves Theorem~\ref{thm7}(a). \qed
+
+\begin{lemma}\label{model2}
+Fix $j\ge0$. Let $y\ge e^L$, let $n$ be uniform modulo $\prod_{p<y}p$, let $U\subseteq[1,L]$ with $|U|=j$, and define $G_U$, $N_{L,U}$ and $x_k$ as above. Then, uniformly in $U$ and $y$, \[\Pr(G_U\text{ and }N_{L,U}=0)\le\Pr(G_U)L^{-e^{-\gamma}+o(1)}\] and \[\mathbb{E}[1_{G_U}e_r(x_{\notin U})]\le\Pr(G_U)\bigl((1+o(1))e(\log L)^2/r\bigr)^r.\]
+\end{lemma}
+
+\begin{proof}
+If $\Pr(G_U)=0$ there is nothing to prove. Condition on $G_U$. The residues of $n$ modulo different primes stay independent; modulo a prime $p$ with $L<p<y$ the residue is uniform among the $p-j$ classes left by $G_U$; the $j$ excluded classes are the $-k'$, $k'\in U$, which are distinct and differ from every $-k$ with $k\notin U$, since $p$ exceeds every difference. So for $k\notin U$ the indicators $1[p\mid n+k]$ still contain at most one $1$ for each $p$, and $\Pr(p\mid n+k)=1/(p-j)$. The proof of Lemma~\ref{model} then goes through with $u_k$ replaced by \[u'_k=\prod_{L<p<e^k}(1-1/(p-j))=u_k(1+O(j/L)),\] and with the counts $\Sigma_I^U$ of offsets outside $U$, which satisfy $\Sigma_I-j\le\Sigma_I^U\le\Sigma_I$; so $\Sigma_I^U<(1-\varepsilon)\lambda_I$ implies $\Sigma_I<(1-\varepsilon/2)\lambda_I$ for large $L$, since $j$ is fixed and $\lambda_I\to\infty$. The only other change is the distribution of $n \bmod P_L$, which is now uniform on the classes allowed by $G_U$. Its probability of any event is at most the unconditional one divided by \[\prod_{p\le L}(1-\nu_U(p)/p)\gg_j(\log L)^{-j},\] so the bound $L^{-\varepsilon s/2}$ for the rare events becomes $L^{-\varepsilon s/2}(\log L)^{j}$, which is still negligible. The bound for $e_r$ follows in the same way as before, since $u'_k\le u_k(1+O(j/L))$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm7}(b).} Fix $c>0$ and replace $e^k$ by $e^{ck}$ throughout: $x_k(n)=1$ when no prime $p\le e^{ck}$ divides $n+k$ (with $\le$, to match the definition of $E^{\mathrm{lin}}_c$; $e^{ck}$ can be a prime when $c=(\log p)/k$), the periodic model is taken modulo $\prod_{p<e^{cL}}p$, so $z=e^{cL}$, and in Lemmas~\ref{model} and~\ref{model2} the closing probabilities are \[u_k=\prod_{L<p\le e^{ck}}(1-1/p),\] with $u_k=1$ when $e^{ck}\le L$. By Mertens' theorem $u_k=(1+O(1/\log L))\log L/(ck)$ for $(\log L)/c<k\le L$, and for $k>(\log L)/c$ every prime $p\le L$ is below $e^{ck}$, so again $k\in A$ exactly when $\gcd(n+k,P_L)=1$. The intervals $I\subseteq(L^{\varepsilon},L]$ lie in this range for large $L$, and outside the rare events of the proof of Lemma~\ref{model}
+\[
+\sum_{k\in A}u_k\ge(1+O(\varepsilon))\,\frac{e^{-\gamma}}c\log L,
+\]
+so $\Pr(N_L=0)\le L^{-e^{-\gamma}/c+o(1)}$, and the same holds in Lemma~\ref{model2}. Next, \[M=\sum_{k\le L}\min(1,u_k)\le(\log L)/c+1+(1+o(1))(\log L)^2/c,\] so we take $2m+1$ the least odd integer at least $e^2\max(1,1/c)(\log L)^2$; then $\kappa\le2m\ll_c(\log\log X)^2$, the choice $k_j=K_0$ still satisfies $K_0\ge e^2\Lambda$, and \[\prod_jz_j^{K_0}\le z^{2K_0}=\exp(2cK_0(\log X)^{1-\eta})=X^{o(1)}.\] Nothing else in the two proofs uses the size of the threshold. Hence
+\[
+E^{\mathrm{lin}}_c(2X)-E^{\mathrm{lin}}_c(X)\ll_{c,J}X\bigl((\log X)^{-(1-\eta)e^{-\gamma}/c+o(1)}+(\log X)^{-J\eta}\bigr),
+\]
+and taking \[\eta=\min(1/2,\,c\varepsilon/(2e^{-\gamma})),\] so that the loss $\eta e^{-\gamma}/c$ in the exponent is at most $\varepsilon/2$, and $J>(1+e^{-\gamma}/c)/\eta$, and summing over dyadic ranges proves Theorem~\ref{thm7}(b). For $c<(\log 2)/2$ it is weaker than Theorem~\ref{thm12}(a), and for $c\ge(\log3)/3$ it is to be compared with the lower bound $X^{1-o(1)}$ of Theorem~\ref{thm13}. \qed
+
+\emph{Proof of Theorem~\ref{thm7}(c).} Let $F=\{1\}$ if $(\log3)/3\le c<\log2$ and $F=\{1,3\}$ if $(\log2)/2\le c<(\log3)/3$, and $r=|F|$. Every exceptional $n\ge2$ has $F\subseteq\Pi(n)$. Indeed $e^{c}<2$, so no prime closes the offset $1$, and $n+1$ is prime; then $n$ is even, so $n+3$ is odd, and in the second case $e^{3c}<3$, so no prime closes the offset $3$, and $n+3$ is prime. Hence in the decomposition of the proof of part (a), with $U=\Pi(n)$ when $|\Pi(n)|<J$, only the sets $U\supseteq F$ occur, with $r\le|U|=j<J$. Their terms are bounded as before by \[X\,L^{-e^{-\gamma}/c+o(1)}\sum_{U\supseteq F,|U|=j}\Pr(G_U),\] by Lemma~\ref{model2} with $e^{ck}$ in place of $e^k$, and \[\Pr(G_U)\ll_j\mathfrak S(U)(\log y)^{-j}.\] It remains to show
+\[
+\sum_{\substack{U\subseteq[1,L],\ U\supseteq F\\|U|=j}}\mathfrak S(U)\ll_jL^{j-r}.
+\]
+For $j=1$ the only set is $U=F=\{1\}$ and $\mathfrak S(U)=1$, so let $j\ge2$. For a prime $p$ not dividing \[\Delta(U)=\prod_{h<h'\in U}(h'-h)\] we have $\nu_U(p)=j$ and $(1-j/p)(1-1/p)^{-j}\le1$; for $p\mid\Delta(U)$ the factor is at most $(1-1/p)^{-j}$. So \[\mathfrak S(U)\le\prod_{h<h'}g(h'-h)\] with $g(m)=(m/\varphi(m))^j$, and by the inequality of arithmetic and geometric means \[\mathfrak S(U)\le s^{-1}\sum_{h<h'}g(h'-h)^s\] with $s=\binom j2$. A pair of elements of $F$ gives a constant, and a pair with at least one element outside $F$ gives, after summing that element over $[1,L]$, at most \[2\sum_{m\le L}(m/\varphi(m))^{js}\ll_jL,\] since $m/\varphi(m)$ has bounded moments; the other $j-r-1$ free elements give a factor $L$ each. This proves the bound. With $\log y=\delta\log X$ and $1/\delta\ll(\log\log X)^4$, the terms with $|U|=j$ contribute
+\[
+\ll_jX\Bigl(\frac{L}{\delta\log X}\Bigr)^{j-r}(\delta\log X)^{-r}L^{-e^{-\gamma}/c+o(1)}\le X(\log X)^{-r-(1-\eta)e^{-\gamma}/c+o(1)},
+\]
+and the term with $|\Pi(n)|\ge J$ is $\ll X(\log X)^{-J\eta}$ as before. Taking $\eta$ as in part (b) and $J>(r+1+e^{-\gamma}/c)/\eta$ proves part (c). \qed
+
+\begin{remark}
+The Brun--Hooley inequality is used in the form displayed above, which is that of~\cite[Section 3]{FH}; the negative association properties are Lemma 4, Proposition 8 and Lemma 9 (the zero-one lemma) of the journal version of~\cite{DR}. No lower bound $E^{\exp}_1(X)\gg X(\log X)^{-C}$ is proved here. In the periodic model a simulation (script \path{e681_theta1_model_tail.py}) gives \[\Pr(N_L=0)=0.1312, 0.1134, 0.0849, 0.0807, 0.0681\] for $L=6,9,12,15,18$, a decay of about $L^{-0.6}$, close to the exponent $e^{-\gamma}=0.5614\ldots$ of Lemma~\ref{model}; in the author's reading $e^{-\gamma}$ is the true exponent.
+\end{remark}
+
+\section{A lower tail for reduced residues}\label{sec:tail}
+
+The only probabilistic input in Lemma~\ref{model} that is not exponentially strong is the lower tail of the number of offsets coprime to $P_L$, for which Section~\ref{sec:pthm7} used Montgomery--Vaughan moments and obtained only a power of $L$. The following lemma gives a stretched exponential bound. It gives the first proof of Theorem~\ref{thm9} in Section~\ref{sec:pthm9}; the stronger Lemma~\ref{tail2} below gives the second.
+
+\begin{lemma}\label{tail}
+Fix $0<\varepsilon\le1/40$. Let $L$ be large, let $n$ be uniform modulo $P_L=\prod_{p\le L}p$, let $I$ be an interval of $H$ integers with $L/2\le H\le L$, and let $S$ be the number of $k\in I$ with $\gcd(n+k,P_L)=1$, with mean \[\lambda=H\prod_{p\le L}(1-1/p).\] Then
+\[
+\Pr(S\le\lambda/2)\le\exp\bigl(-c\,\varepsilon\,L^{\varepsilon}/\log L\bigr)
+\]
+for an absolute constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+Put $z_1=L^{\varepsilon}$, \[V_1=\prod_{p<z_1}(1-1/p)\] and \[\Pi=\prod_{z_1\le p\le L}(1-1/p),\] so that $\lambda=HV_1\Pi$ and $\Pi\ge\varepsilon/2$ by Mertens' theorem.
+
+\emph{Primes below $z_1$: a bound for every $n$.} Let $A_1$ be the set of $k\in I$ with \[\gcd(n+k,\prod_{p<z_1}p)=1.\] The numbers $n+k$, $k\in I$, form a sequence of $H$ consecutive integers; for squarefree $d$ the number divisible by $d$ is $H/d+r_d$ with $|r_d|\le1$. Apply the Corollary (24)--(25) of~\cite{FH} with $\omega(p)=1$, the blocks $[z_1^{2^{-j}},z_1^{2^{1-j}})$, the lowest one starting at $2$, and $k_j=14+2(j-1)$. Each block has $L_j<1.7$. A block whose lower end $y$ is below $4$ lies in $[2,16)$, so \[L_j\le-\sum_{p<16}\log(1-1/p)<1.66.\] A block $[y,y^2)$ with $y\ge4$ has, by the explicit Mertens bounds \[e^{-\gamma}(1-1/\log^2x)/\log x<\prod_{p\le x}(1-1/p)<e^{-\gamma}(1+1/(2\log^2x))/\log x\] for $x>1$ of Rosser and Schoenfeld~\cite[Theorem 7]{RS},
+\[
+L_j\le\log2+\log\frac{1+1/(2\log^2y)}{1-1/(4\log^2y)}\le\log2+\log\frac{1+1/(2\log^24)}{1-1/(4\log^24)}<1.07.
+\]
+So, as in~\cite[Section 4]{FH}, $E\le e^{3.4}\,1.7^{15}/15!<10^{-6}$; and \[\prod_jz_j^{k_j}=z_1^{32}\le L^{0.8},\] so $\eta\le L^{0.8}H^{-1}V_1^{-2}$ and $z_1\eta\to0$. Hence, for every $n$ and all large $L$, \[(1-2\cdot10^{-5})HV_1\le|A_1|\le(1+2\cdot10^{-5})HV_1.\]
+
+\emph{Primes in $[z_1,L]$: a martingale.} Fix the residues of $n$ modulo the primes below $z_1$; the residues modulo $p_1<p_2<\dots<p_m$, the primes in $[z_1,L]$, stay independent and uniform. Let $A_i$ be the set of $k\in A_{i-1}$ with $p_i\nmid n+k$, and $K_i=|A_{i-1}|-|A_i|$. Given the first $i-1$ residues, each element of $A_{i-1}$ is removed with probability $1/p_i$, so $\mathbb{E}[K_i\mid\cdot]=|A_{i-1}|/p_i$. Hence \[Z_i=|A_i|/\prod_{j\le i}(1-1/p_j)\] is a martingale with $Z_0=|A_1|$ and $Z_m=S/\Pi$. Its increments \[D_i=(|A_{i-1}|/p_i-K_i)/\prod_{j\le i}(1-1/p_j)\] satisfy \[-D_i\le K_i/\Pi\le(H/p_i+1)/\Pi\le b:=3L^{1-\varepsilon}/\varepsilon,\] since the removed elements lie in one class modulo $p_i$. Their conditional variances satisfy
+\[
+\mathbb{E}[D_i^2\mid\cdot]\le\frac{\mathbb{E}[K_i^2\mid\cdot]}{\Pi^2}\le\frac{(H/p_i+1)\,|A_1|/p_i}{\Pi^2},\qquad\sum_i\mathbb{E}[D_i^2\mid\cdot]\le\sigma^2:=\frac{4|A_1|}{\varepsilon^2}\Bigl(\frac{2H}{z_1}+\log\frac{e^2}{\varepsilon}\Bigr),
+\]
+using $K_i\le H/p_i+1$, $|A_{i-1}|\le|A_1|$ and \[\sum_{p\ge z_1}1/p^2\le2/z_1.\] If $S\le\lambda/2$ then $Z_m\le HV_1/2$, so $Z_0-Z_m\ge t:=0.49\,HV_1$. Freedman's inequality~\cite[Theorem 1.6]{Fr} says that a martingale with increments at most $1$ and predictable quadratic variation $V$ satisfies \[\Pr(S_n\ge a\text{ and }V_n\le v\text{ for some }n)\le\exp(-a^2/(2(v+a))).\] Applied to $-Z_i/b$, whose increments are at most $1$ and whose conditional variances add up to at most $\sigma^2/b^2$, with $a=t/b$ and $v=\sigma^2/b^2$, it gives
+\[
+\Pr(S\le\lambda/2)\le\exp\Bigl(-\frac{t^2}{2(\sigma^2+bt)}\Bigr).
+\]
+(The standard form with $bt/3$ in place of $bt$ is stronger; the weaker one is enough.)
+Here \[\sigma^2\le9HV_1L^{1-\varepsilon}/\varepsilon^2\] and \[bt\le1.5HV_1L^{1-\varepsilon}/\varepsilon,\] so the exponent is at least \[0.01\,\varepsilon^2HV_1/L^{1-\varepsilon}.\] Since $H\ge L/2$ and $V_1\gg1/(\varepsilon\log L)$, this is $\gg\varepsilon L^{\varepsilon}/\log L$. Averaging over the residues below $z_1$ proves the lemma.
+\end{proof}
+
+A numerical check (script \path{e681_tail_martingale_check.py}, $10^5$ samples): $\mathbb{E}(Z_m-Z_0)=-0.003\pm0.021$, $-0.052\pm0.031$ and $0.019\pm0.019$ for $(L,z_1)=(200,7),(400,7),(400,20)$, consistent with the martingale property, and $\mathbb{E}(Z_m-Z_0)^2=43.0$, $99.1$, $37.7$ against the bound $\mathbb{E}\sigma^2=3862$, $18681$, $1059$. The variance bound is far from sharp, which costs only constants. The lower-tail frequencies of $S$ measured by \path{e681_reduced_residue_tail.py} decay much faster than any power of $\lambda$ ($\Pr(S\le\lambda/2)=6.5\cdot10^{-2},\,7.4\cdot10^{-3},\,1.7\cdot10^{-3},\,3\cdot10^{-5}$ at $\lambda=4.1,6.9,12.0,20.8$), and \path{e681_tail_layers.py} shows that in those rare samples the deficit is made by the primes above $\sqrt L$, the range that the martingale handles.
+
+The exponent $\varepsilon\le1/40$ in Lemma~\ref{tail} comes only from the first step, which asks the primes below $z_1$ to leave almost exactly $HV_1$ survivors for every $n$. The martingale needs much less: any fixed positive proportion of $HV_1$. A sieve lower bound of the expected order then allows $z_1$ up to a fixed power of $L$ near the sieving limit.
+
+\begin{lemma}\label{tail2}
+Fix $0<\varepsilon<1/2$. There are $\vartheta=\vartheta_\varepsilon>0$ and $c_\varepsilon>0$ such that, with $L$, $n$, $I$, $H$, $S$ and $\lambda$ as in Lemma~\ref{tail},
+\[
+\Pr(S\le\vartheta\lambda)\le\exp\bigl(-c_\varepsilon L^{\varepsilon}/\log^2L\bigr)
+\]
+for all large $L$. For $\varepsilon<20/67$ one may take $\vartheta=4\cdot10^{-6}$.
+\end{lemma}
+
+\begin{proof}
+Put $z_1=L^{\varepsilon}$, \[V_1=\prod_{p<z_1}(1-1/p)\] and \[\Pi=\prod_{z_1\le p\le L}(1-1/p),\] so $\lambda=HV_1\Pi$ and $\Pi\ge\varepsilon/2$. For every $n$, the set $A_1$ of $k\in I$ with $n+k$ free of primes below $z_1$ has $|A_1|\ge2\vartheta HV_1$. For $\varepsilon<20/67$, with $\vartheta=4\cdot10^{-6}$, this follows from the lower bound of Ford's notes~\cite[Theorem 3.3]{FoN} in dimension $\kappa=1$, applied with $z<z_1$ so close to $z_1$ that no prime lies in $[z,z_1)$, so that exactly the primes below $z_1$ are sifted, \[S(\mathcal A,z)\ge0.00001\,XV(z)-\sum_{d\mid P(z),\,d\le z^{3.35}}|r_d|\] for $z$ large, applied to the $H$ consecutive integers $n+k$, $k\in I$, with $g(p)=1/p$, $X=H$ and $|r_d|\le1$. Condition (\(\Omega\)) of~\cite{FoN} holds with $\kappa=1$ and an absolute $B$ by Mertens' theorem, and the remainder sum is at most \[z_1^{3.35}\le L^{3.35\varepsilon}=o(HV_1)\] because $3.35\varepsilon<1$; so \[|A_1|\ge(10^{-5}-o(1))HV_1\ge2\vartheta HV_1.\] For $\varepsilon<1/2$ it is the lower bound of the Rosser--Iwaniec linear sieve, \cite[Theorem 11.12]{FI} in the form quoted in~\cite[Section 3.1]{HBL}: there are $\lambda_d^-$, supported on squarefree $d\mid P(z_1)$ with $d\le D$, equal to $\mu(d)$ or $0$, with \[\sum_{d\mid m}\lambda^-_d\le\sum_{d\mid m}\mu(d)\] for $m\mid P(z_1)$ and \[\sum_d\lambda^-_dh(d)\ge(f(s)+O((\log D)^{-1/6}))\prod_{p<z_1}(1-h(p))\] for $s=\log D/\log z_1\ge2$, under the condition \[\prod_{w\le p<z}(1-h(p))^{-1}\le(1+L_0/\log w)\log z/\log w\] for $z\ge w\ge2$, which $h(p)=1/p$ satisfies with an absolute constant $L_0$ by Mertens' theorem. Summing over the $n+k$, $k\in I$, gives $|A_1|\ge HV_1(f(s)-o(1))-D$. Take \[s=s_\varepsilon=\frac12(2+1/\varepsilon),\] so $2<s<1/\varepsilon$ and \[D=z_1^{s}=L^{(1+2\varepsilon)/2}=o(HV_1);\] since $f(s)>0$ for $s>2$: $f(s)=2e^{\gamma}\log(s-1)/s$ for $2\le s\le4$, and $f$ increases to $1$ (see the definition of $F$ and $f$ in~\cite{Lic}), this gives $|A_1|\ge2\vartheta HV_1$ with $\vartheta=f(s_\varepsilon)/5$. Now run the martingale of Lemma~\ref{tail} from $Z_0=|A_1|$. If $S\le\vartheta\lambda$ then $Z_m=S/\Pi\le\vartheta HV_1\le Z_0/2$, so $Z_0-Z_m\ge t:=\vartheta HV_1$. The increments satisfy \[-D_i\le b=3L^{1-\varepsilon}/\varepsilon\] as before, and with $|A_{i-1}|\le H$ in place of $|A_{i-1}|\le|A_1|$ the conditional variances add up to at most \[\sigma^2=9H^2/(\varepsilon^2z_1)\le9HL^{1-\varepsilon}/\varepsilon^2\] for large $L$. Since \[\sigma^2\ge9H\cdot\frac L2L^{-\varepsilon}/\varepsilon^2,\] the ratio $bt/\sigma^2$ is at most \[\frac23\vartheta\varepsilon V_1\to0,\] so $bt\le\sigma^2$, and Freedman's inequality, in the scaled form used for Lemma~\ref{tail}, gives
+\[
+\Pr(S\le\vartheta\lambda)\le\exp\Bigl(-\frac{t^2}{4\sigma^2}\Bigr)\le\exp\Bigl(-\frac{\vartheta^2\varepsilon^2}{36}HV_1^2L^{\varepsilon-1}\Bigr),
+\]
+and $H\ge L/2$, $V_1\gg1/(\varepsilon\log L)$ give the lemma. Averaging over the residues below $z_1$ is not needed, since the first bound holds for every $n$.
+\end{proof}
+
+The case $\varepsilon<20/67$ rests only on~\cite{FoN}, read in full here; $20/67=1/3.35$ is the reciprocal of the sieving constant $f(1)=3.35$ of~\cite[Theorem 3.3]{FoN}. A numerical search over the block parameters of that proof (script \path{e681_brun_hooley_constant.py}) did not go below $3.35$, so the Brun--Hooley route seems to stop near there. The case $\varepsilon<1/2$ uses the linear sieve, whose sieving limit $\beta(1)=2$ is best possible~\cite[Section 3.1]{FoN}. Beyond $z_1=H^{1/2}$ no lower bound of the expected order for all intervals is available, so $1/2$ is the limit of this lemma; the measured tails (after Lemma~\ref{tail}) decay much faster, which suggests that the truth is larger.
+
+The proofs of Lemmas~\ref{tail} and~\ref{tail2} bound a removal $K_i$ by the size $H/p_i+1$ of a whole class modulo $p_i$, while only the elements of $A_1$ in that class can be removed. For the primes $p_i$ below a small power of $L$ the fundamental lemma bounds that number by a constant times $HV_1/p_i$, and this removes the factor $\log L$ from the exponent. The same martingale also controls the upper tail.
+
+\begin{lemma}\label{tail3}
+Fix $0<\varepsilon<1/2$, and let $L$, $n$, $I$, $H$, $S$, $\lambda$, $z_1=L^{\varepsilon}$, $V_1$ and $A_1$ be as in Lemmas~\ref{tail} and~\ref{tail2}. For all large $L$:
+\begin{enumerate}
+\item[(a)] for every $n$, every prime $p$ with $z_1\le p\le L^{3/5}$ and every class $r\bmod p$, at most $51HV_1/p$ elements of $A_1$ lie in the class $r$, and $|A_1|\le51HV_1$;
+\item[(b)] if $\varepsilon\le1/40$, then \[\Pr(S\le\lambda/2)\le\exp(-5\cdot10^{-6}\varepsilon^2L^{\varepsilon}),\] and $\mathbb{E}\,S^r\le(4\lambda)^r$ for every integer \[1\le r\le2\cdot10^{-6}\varepsilon^2L^{\varepsilon};\]
+\item[(c)] with $\vartheta=\vartheta_\varepsilon$ as in Lemma~\ref{tail2}, \[\Pr(S\le\vartheta\lambda)\le\exp(-2\cdot10^{-5}\vartheta^2\varepsilon^2L^{\varepsilon}).\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $w=\min(z_1,L^{1/100})$ and \[V(w)=\prod_{p<w}(1-1/p).\] The $k\in I$ with $k\equiv r\bmod p$ are $N$ integers, $H/p-1<N<H/p+1$, and the numbers $n+k$ form an arithmetic progression with difference $p$. Since $p\ge z_1\ge w$, every squarefree $d\mid\prod_{p'<w}p'$ is prime to $p$, so the number of these $n+k$ divisible by $d$ is $N/d+r_d$ with $|r_d|\le1$. The upper bound of the Corollary (24)--(25) of~\cite{FH}, with the blocks and the $k_j$ of the proof of Lemma~\ref{tail} and $w$ in place of $z_1$, gives at most $NV(w)(e^E+\eta)$ of them free of primes below $w$, with $E<10^{-6}$ as there and \[\eta\le w^{32}N^{-1}V(w)^{-2}\le4L^{0.32}p\,L^{-1}V(w)^{-2}\le4L^{-0.08}V(w)^{-2}\to0.\] Elements of $A_1$ are free of primes below $w$, so at most $1.001(H/p+1)V(w)\le1.002\,HV(w)/p$ of them lie in the class $r$. By Mertens' theorem \[V(w)/V_1\to\log z_1/\log w=\max(1,100\varepsilon)<50,\] which gives the first bound; the second is the same argument with all of $I$ in place of the class.
+
+(b) and (c) Run the martingale of Lemma~\ref{tail} from $Z_0=|A_1|$, with $\Pi\ge\varepsilon/2$ and $P_0=L^{3/5}$. By (a), $K_i\le51HV_1/p_i$ when $p_i\le P_0$, and $K_i\le H/p_i+1\le2L^{2/5}$ when $p_i>P_0$. Since $HV_1/z_1\ge L^{1-\varepsilon-o(1)}$ and $1-\varepsilon>1/2$, for large $L$ both are at most $51HV_1/z_1$; also $|A_{i-1}|/p_i\le|A_1|/z_1\le51HV_1/z_1$. Hence
+\[
+|D_i|\le\frac{51HV_1}{z_1\Pi}\le b:=\frac{106\,HV_1}{\varepsilon z_1}.
+\]
+For the variances, \[\mathbb{E}[K_i^2\mid\cdot]\le\max K_i\cdot\mathbb{E}[K_i\mid\cdot]\le\max K_i\cdot51HV_1/p_i.\] The primes $p_i\le P_0$ contribute at most \[51^2(HV_1)^2\sum_{p\ge z_1}p^{-2}\le5202(HV_1)^2/z_1,\] and the primes $p_i>P_0$ at most \[102L^{2/5}HV_1\sum_{P_0<p\le L}1/p\le102L^{2/5}HV_1\le(HV_1)^2/z_1\] for large $L$. Dividing by $\Pi^2\ge\varepsilon^2/4$, the conditional variances of the $D_i$ add up to at most \[\sigma^2=21000(HV_1)^2/(\varepsilon^2z_1).\] Freedman's inequality in the form used for Lemma~\ref{tail}, applied to $\pm Z_i/b$, gives for $t=\tau HV_1$
+\[
+\Pr(|Z_m-Z_0|\ge t\text{ in a given direction})\le\exp\Bigl(-\frac{t^2}{2(\sigma^2+bt)}\Bigr)\le\exp\Bigl(-\frac{\tau^2\varepsilon^2z_1}{2(21000+106\tau)}\Bigr),
+\]
+using $bt\le106\tau(HV_1)^2/(\varepsilon^2z_1)$. The last exponent is at least $2.3\cdot10^{-5}\tau^2\varepsilon^2z_1$ for $\tau\le1$ and at least $2.3\cdot10^{-5}\tau\varepsilon^2z_1$ for $\tau\ge1$. Recall $Z_m=S/\Pi$ and $\lambda=HV_1\Pi$.
+
+For (c), $Z_0\ge2\vartheta HV_1$ (proof of Lemma~\ref{tail2}), and $S\le\vartheta\lambda$ forces $Z_0-Z_m\ge\vartheta HV_1$; take $\tau=\vartheta$, which is at most $1/5$ in Lemma~\ref{tail2}. For the lower tail in (b), $Z_0\ge(1-2\cdot10^{-5})HV_1$ (proof of Lemma~\ref{tail}), and $S\le\lambda/2$ forces $Z_0-Z_m\ge0.49HV_1$; take $\tau=0.49$, and \[2.3\cdot10^{-5}\cdot0.49^2>5\cdot10^{-6}.\] For the moments in (b), $Z_0\le(1+2\cdot10^{-5})HV_1$, so for an integer $j\ge3$ the event $S\ge j\lambda$ forces \[Z_m-Z_0\ge\frac{j-1}2HV_1;\] with $\tau=(j-1)/2\ge1$ its probability is at most $\exp(-c(j-1)z_1)$, $c=1.15\cdot10^{-5}\varepsilon^2$. Splitting according to $S/\lambda<3$ or $j\le S/\lambda<j+1$,
+\[
+\mathbb{E}\Bigl(\frac S\lambda\Bigr)^r\le3^r+\sum_{j\ge3}(j+1)^re^{-c(j-1)z_1}.
+\]
+If $r\le cz_1/4$, then \[r\log(j+1)\le\frac{cz_1}4(j-1)\] for $j\ge3$, so the sum is at most \[\sum_{j\ge3}e^{-\frac34c(j-1)z_1}\le1\] for large $L$, and \[\mathbb{E}S^r\le(3^r+1)\lambda^r\le(4\lambda)^r.\] The bounds hold for every choice of the residues below $z_1$, hence unconditionally.
+\end{proof}
+
+By (b), \[\mathbb{E}\binom Sr\le\mathbb{E}S^r/r!\le(4e\lambda/r)^r\] for \[1\le r\le2\cdot10^{-6}\varepsilon^2L^{\varepsilon}.\] Also \[S\le|A_1|\le51HV_1\le102\lambda/\varepsilon\] for every $n$ by (a), so \[\mathbb{E}\binom Sr\le(102e\lambda/(\varepsilon r))^r\] for every $r\ge1$; this weaker bound, with no restriction on $r$, could replace the moments of (b) below at the cost of constants.
+
+The tail of Lemma~\ref{tail3}(c) also gives a rate for the density $c_d(K)$ of Section~\ref{sec:step2}, much stronger than Lemma~\ref{rate}.
+
+\begin{proposition}\label{propdK}
+Fix $d>0$ and $0<\varepsilon<1/2$, and let $K$ be odd and large. Put $H=(K+1)/2$, let $I$ be the set of the $H$ integers $k$ with $K/2<k\le K$, and, for $n$ uniform among the classes modulo $P_H=\prod_{p\le H}p$ with $\gcd(n+1,P_H)=1$, let $S$ be the number of $k\in I$ with $\gcd(n+k,P_H)=1$. When $K^d\ge H$, this is the law of $a-1\bmod P_H$ for $a$ uniform among the reduced classes modulo $M$.
+\begin{enumerate}
+\item[(a)] $c_d(K)\le\exp(-c\,K^{\varepsilon})$ with $c=c(d,\varepsilon)>0$; moreover \[c_d(K)\le\exp\bigl(-K^{1/2}e^{-C(\log K)^{5/6}}\bigr)\] for $d\ge2$, with an absolute $C$.
+\item[(b)] Let $d=2$, and let $b_K$ be the probability that no offset $k\in I$ is open. There are absolute constants $C,c>0$ such that
+\[
+\mathbb{E}\,e^{-CS}\le b_K\le\mathbb{E}\,e^{-cS};
+\]
+in particular \[\exp(-C'K/\log K)\le b_K\le\Pr(S<t)+e^{-ct}\] for every $t\ge1$, with an absolute $C'$.
+\item[(c)] For every $d\ge2$, $c_d(K)\ge c_2(K)\ge\exp(-C''T)$, where $C''$ is absolute and
+\[
+T=\frac{K(\log\log K)^2}{(\log K)^2\log\log\log K}.
+\]
+\item[(d)] Let $n$ be uniform modulo $P_H$, without the condition on $n+1$, and let $S$ be as above. For every fixed $0<\alpha<1$ there is $\delta_\alpha>0$ such that, for large $K$ and every $j\ge H^{\alpha}$,
+\[
+\delta_\alpha\lambda\le\bigl(\mathbb{E}|S-\lambda|^{2j}\bigr)^{1/(2j)}\le408\lambda\qquad\text{and}\qquad\Pr\bigl(S\le(1-\delta_\alpha)\lambda\bigr)\ge\exp(-H^{\alpha}).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+An offset that is closed for some $d$ is closed for every larger $d$, so $A_K$ grows with $d$ and $c_d(K)$ increases with $d$; for (a) we may therefore assume $d\ge2$, so that $K^d>H$. Write $n=a-1$. For each prime $p\le K^d$ the class of $n$ modulo $p$ is uniform among the $p-1$ classes other than $-1$, independently in $p$. The law of $n \bmod P_H$ is therefore the uniform law conditioned on an event of probability \[V=\prod_{p\le H}(1-1/p)\gg1/\log K.\]
+
+Let $\lambda=HV$ and let $A$ be the set of $k\in I$ with $\gcd(n+k,P_H)=1$, so $S=|A|$. By Lemma~\ref{tail3}(c) with $L=H$, applied to the uniform law and divided by $V$, \[\Pr(S\le\vartheta\lambda)\le V^{-1}\exp(-c'H^{\varepsilon})\] with $\vartheta=\vartheta_\varepsilon$ and $c'=c'(\varepsilon)>0$.
+
+An offset $k\in A$ is closed exactly when some prime $p$ with $H<p\le k^d$ divides $n+k$ (so it is open if $k^d\le H$). When $k^d>H$, every $k\in I\setminus A$ is closed, by a prime $p\le H<k^d$. Condition on $n\bmod P_H$; the classes modulo the primes $H<p\le K^d$ stay independent and uniform among the $p-1$ allowed classes. Two elements of $I$ differ by less than $H<p$, so for each such $p$ the indicators $X_{p,k}=1[p\mid n+k]$, $k\in A$, $p\le k^d$, contain at most one $1$. As in the proof of Lemma~\ref{model}, these variables are negatively associated~\cite[Lemma 9 and Proposition 8]{DR}, and the closing indicators $C_k=\max_pX_{p,k}$ are nondecreasing functions of disjoint sets of them, so~\cite[Lemma 4]{DR} gives
+\[
+\Pr(\text{every }k\in A\text{ closed}\mid n\bmod P_H)\le\prod_{k\in A}\Pr(C_k=1)\le\Bigl(1-\prod_{H<p\le K^d}\Bigl(1-\frac1{p-1}\Bigr)\Bigr)^{S}\le(1-c_3)^S,
+\]
+with $c_3=c_3(d)>0$ by Mertens' theorem, since the product tends to $\min(1,1/d)$. Averaging over $n\bmod P_H$ proves the upper bound in (b), with $e^{-c}=1-c_3$ for $d=2$, and the bound $b_K\le\Pr(S<t)+e^{-ct}$ follows by splitting according to $S<t$ or $S\ge t$. For (a), an element of $A_K$ has no open offset, so
+\[
+c_d(K)\le\Pr(S\le\vartheta\lambda)+(1-c_3)^{\vartheta\lambda}\le V^{-1}e^{-c'H^{\varepsilon}}+e^{-c_3\vartheta\lambda},
+\]
+and $\lambda\gg K/\log K$.
+
+The lower bounds use the following fact. Let $\mathcal P$ be a set of primes $p>K$, let the classes of $n$ modulo the $p\in\mathcal P$ be independent, each uniform among the $p-1$ classes other than $-1$, let $B\subseteq[2,K]$ be a fixed set of $s\ge1$ offsets, and suppose that \[\sum_{p\in\mathcal P}1/(p-1)\ge2c_0\] with $c_0>0$ and that $s/(p-1)\le c_0$ for $p\in\mathcal P$. Then
+\[
+\Pr(\text{every }k\in B\text{ has some }p\in\mathcal P\text{ dividing }n+k)\ge(\rho/e)^s,\qquad\rho=1-e^{-c_0}.
+\]
+Indeed, since a prime $p>K$ divides at most one $n+k$ and $-k\not\equiv-1\bmod p$, each $p\in\mathcal P$ hits each $k\in B$ with probability exactly $1/(p-1)$. Cut $\mathcal P$ into $s$ disjoint groups $G_1,\dots,G_s$ with \[\sum_{p\in G_i}1/(p-1)\ge c_0/s\] (fill them one after another; each term is at most $c_0/s$, so each group overshoots by at most $c_0/s$ and the total $2c_0$ suffices). Order the primes of each group, and let $X_i$ be the offset hit by the first prime of $G_i$ that hits $B$, if there is one. The group $G_i$ hits $B$ with probability \[1-\prod_{p\in G_i}(1-s/(p-1))\ge1-e^{-c_0}=\rho,\] and given that, $X_i$ is uniform on $B$ by symmetry; the groups are independent. If every group hits $B$ and $X_1,\dots,X_s$ are distinct, every $k\in B$ is hit, and this has probability at least $\rho^s s!/s^s\ge(\rho/e)^s$.
+
+For the lower bound in (b), condition on $n\bmod P_H$ with $S=s\ge1$, and take $B=A$ and $\mathcal P$ the primes in $(K^{3/2},K^2/4]$. Each exceeds $H$, does not divide $k-1$ for $k\in I$, and satisfies $p\le k^2$ for every $k\in I$; by Mertens' theorem $\sum1/(p-1)$ over them tends to $\log\frac43>2c_0$ with $c_0=1/8$, and $s/(p-1)\le K^{-1/2}$. A hit by such a prime closes the offset, and closing is not undone by the other primes. So \[b_K\ge\mathbb{E}(\rho/e)^S=\mathbb{E}e^{-CS}\] with $C=1-\log\rho$, the term being $1$ when $S=0$. By Jensen's inequality $b_K\ge e^{-C\,\mathbb{E}S}$, and $\mathbb{E}S\ll K/\log K$: for $k\in I$, \[\Pr(\gcd(n+k,P_H)=1)=V^{-1}\prod_{p\le H}(1-\nu_{\{1,k\}}(p)/p)\le2V\,(k-1)/\varphi(k-1),\] and \[\sum_{k\le K}(k-1)/\varphi(k-1)\ll K.\]
+
+For (c) we follow the construction of Y.~Yu~\cite{Yu2}: the shifts of the prime offsets are sifted by the middle primes, the small offsets are repaired by reserved primes, and the remaining offsets are covered by the primes in $(K,K^{6/5}]$. The parameters below are essentially his. Two steps are carried out differently: the classes modulo the middle primes are random, and the remaining prime offsets are counted in mean by Mertens' theorem and Jensen's inequality, where~\cite{Yu2} fixes these classes and counts the survivors with the Selberg upper-bound sieve; and the final covering uses the first-hit argument above, where~\cite{Yu2} counts injections of the survivors into the covering primes. Let $d=2$ and write $\ell_1=\log K$, $\ell_2=\log\log K$, $\ell_3=\log\log\log K$,
+\[
+w=\ell_1^{12},\qquad z=K^{\ell_3/(20\ell_2)},\qquad y=K/\ell_1^3,\qquad T=\frac{K\ell_2^2}{\ell_1^2\ell_3}.
+\]
+We fix the classes of $n$ modulo some primes and let the others be random. First, for the integers $k$ with $w<k\le K^{3/5}$, in increasing order, choose a prime $P_k\in(k^{7/5},2k^{7/5})$ not chosen before; this is possible for large $K$, since that interval contains more than $k$ primes. Let $\mathcal R$ be the set of the $P_k$, and require $n\equiv-k\bmod P_k$; this class is allowed since $P_k>k$, and it closes $k$ since $P_k\le2k^{7/5}\le k^2$. Here \[\sum_{p\in\mathcal R}1/p\le\sum_{k>w}k^{-7/5}\le3w^{-2/5},\] and every $p\in\mathcal R$ lies in $(w,2K^{21/25})$. Second, require $n\equiv0\bmod p$ for every prime $p\le w$ and every prime $p\in(z,y]\setminus\mathcal R$. These conditions have probability at least \[\exp(-\sum_{k\le K^{3/5}}\log(2k^{7/5})-\theta(y))\ge\exp(-2K^{3/5}\log K-2y)=e^{-o(T)}.\]
+
+Every $k\in[2,w]$ is now closed, by a prime factor $p\le k\le k^2$, and every $k\in(w,K^{3/5}]$ is closed by $P_k$. An offset $k\in(K^{3/5},K]$ not yet closed has no prime factor in $[2,w]\cup((z,y]\setminus\mathcal R)$, so one of three things holds. (i) $k$ has a prime factor in $\mathcal R$; there are at most \[K\sum_{p\in\mathcal R}1/p\le3K\ell_1^{-24/5}\] such $k$. (ii) Every prime factor of $k$ is at most $z$; by Rankin's method with $\sigma=1-\eta$, $\eta=5\ell_2/\ell_1$, the number of $z$-smooth $k\le K$ is at most \[K^{\sigma}\prod_{p\le z}(1-p^{-\sigma})^{-1},\] and since $p^{\eta}-1\le\eta e^{\eta\log z}\log p$ for $p\le z$, $e^{\eta\log z}=e^{\ell_3/4}$ and \[\sum_{p\le z}\log p/p\le\log z,\] this is at most \[K\ell_1^{-5}\exp(\ell_2+O(1)+\tfrac14\ell_2^{1/4}\ell_3)\le K\ell_1^{-4+o(1)}.\] (iii) $k$ has a prime factor $p>y$; then $k=pm$ with $m<K/y=\ell_1^3<w$, and $m$ has no prime factor below $w$, so $m=1$ and $k$ is a prime in $(y,K]$. In cases (i) and (ii) there are $o(T)$ offsets in all.
+
+Third, let the classes modulo the primes in $(w,z]\setminus\mathcal R$ be random. For a prime $k\in(y,K]$, the class $-k$ is excluded modulo $p$ only when $p\mid k-1$, and \[\sum_{p>w,\,p\mid k-1}1/p\le\ell_1/(w\log w)=o(1);\] so, by Mertens' theorem, the probability that no prime in $(w,z]\setminus\mathcal R$ divides $n+k$ is at most
+\[
+\exp\Bigl(-\sum_{w<p\le z}\frac1p+\sum_{p\in\mathcal R}\frac1p+o(1)\Bigr)\le\frac{2\log w}{\log z}=\frac{480\,\ell_2^2}{\ell_1\ell_3}
+\]
+for large $K$. Let $B$ be the set of offsets in $[2,K]$ not yet closed and $S'=|B|$. Then \[\mathbb{E}S'\le\pi(K)\cdot480\ell_2^2/(\ell_1\ell_3)+o(T)\le C_0T,\] and $S'\le2K/\log K$ always. Finally, take $\mathcal P$ the primes in $(K,K^{6/5}]$: each satisfies $p\le k^2$ for every $k\in B$, since $B\subseteq(K^{3/5},K]$, the sum of $1/(p-1)$ over them tends to $\log\frac65>2c_0$ with $c_0=1/16$, and $S'/(p-1)\le2/\log K\le c_0$. Their classes are independent of the classes used so far. By the fact above and Jensen's inequality, every offset in $[2,K]$ is closed with probability at least \[e^{-o(T)}\,\mathbb{E}(\rho/e)^{S'}\ge e^{-o(T)}e^{-(1-\log\rho)C_0T}\ge e^{-C''T}.\] This proves $c_2(K)\ge e^{-C''T}$, and $c_d(K)\ge c_2(K)$ for $d\ge2$ as in the proof of (a). The weaker lower bound $\exp(-CK/\log K)$, stated in~\cite{Yu}, has a simpler proof of the same kind: fix $n\equiv0$ modulo every $p\le K^{3/4}$ and close the primes in $(K^{3/4},K]$ by the primes in $(K,K^{3/2}]$.
+\end{proof}
+
+By (b), for $d=2$ the probability $b_K$ is the Laplace transform $\mathbb{E}e^{-cS}$ of $S$, up to the constant in the exponent: closing $s$ survivors by the primes above $H$ costs only $e^{-O(s)}$. So the limit $\varepsilon<1/2$ in (a) comes only from the lower tail of Lemma~\ref{tail3}(c), and along this route an improvement of (a) needs a better lower tail for $S$. By (a) and (c), $\log(1/c_2(K))$ lies between $K^{1/2}e^{-C(\log K)^{5/6}}$ and $C''T$. Part (c) is the theorem of Y.~Yu~\cite{Yu2} (December 2026; produced by an automated pipeline, not refereed).
+
+Part (c) also says how far the lower tail of $S$ is from Gaussian. Since \[c_2(K)\le b_K\le\mathbb{E}'e^{-cS}\le\Pr'(S\le t)+e^{-ct},\] where $'$ refers to the law of $n\bmod P_H$ used in the proof (the uniform law conditioned on an event of probability $V$), the choice $t=2C''T/c$ gives \[\Pr'(S\le t)\ge\frac12e^{-C''T},\] so for the uniform law $\Pr(S\le t)\ge e^{-2C''T}$ for large $K$; note $t=o(\lambda)$. Part (d) shows more: if \[\mathbb{E}(S-\lambda)^{2j}\le(Cj\lambda)^j,\] then \[(\mathbb{E}|S-\lambda|^{2j})^{1/(2j)}\le(Cj\lambda)^{1/2}=o(\lambda)\] for $j=o(\lambda)$, so this Gaussian bound fails at $j=\lceil H^{\alpha}\rceil$ for every fixed $\alpha>0$; a range in which it holds uniformly ends at $j=H^{o(1)}$. In particular it does not hold up to $j\asymp\lambda$, and the moment route to $c_d(K)\le\exp(-cK/\log K)$ is closed, since that bound contradicts (c). The bounds of this kind that are known, those of Montgomery and Vaughan~\cite{MV}, hold for each fixed $j$ with constants that depend on $j$ (see the discussion in~\cite{BK}). G.~Keraitis~\cite{Ke} (December 2026; AI-assisted, not refereed) studies the same $S$ near its mean, with an Edgeworth expansion and cumulant bounds uniform up to order $(\log H)^4$; this gives no tail bound of the strength used here.
+
+\emph{Proof of the second bound in (a).} The lower bound of the linear sieve quoted in the proof of Lemma~\ref{tail2} holds uniformly for $s\ge2$, with an absolute constant in its error term. In that proof take, instead of a fixed $s$, the value $s=2+\delta$ with $\delta=A(\log H)^{-1/6}$, where $A$ is a large absolute constant, $D=H/(\log H)^2$ and $z_1=D^{1/s}$. Since \[f(s)=2e^{\gamma}\log(s-1)/s\ge e^{\gamma}\delta/2\] for large $H$, the main term $f(s)$ exceeds twice the error $O((\log D)^{-1/6})$ of the linear sieve once $A$ is large, and $D=H/(\log H)^2=o(\vartheta HV_1)$, since $\vartheta HV_1\gg H/(\log H)^{7/6}$; so $|A_1|\ge2\vartheta HV_1$ with $\vartheta=e^{\gamma}\delta/10$. The proof of Lemma~\ref{tail3}(c) uses only this lower bound, the class bound (a), valid since $z_1\le L^{3/5}$, and $\Pi\ge\varepsilon/2$, where now $\varepsilon=\log z_1/\log H\ge1/3$; it gives \[\Pr(S\le\vartheta\lambda)\le\exp(-2\cdot10^{-5}\vartheta^2z_1/9).\] As \[\log z_1=\frac12\log H-O((\log H)^{5/6}),\] the proof of (a), in which $\vartheta\lambda\gg K/(\log K)^{7/6}$ is still much larger than $z_1$, gives \[c_d(K)\le\exp\bigl(-K^{1/2}e^{-C(\log K)^{5/6}}\bigr)\] for $d\ge2$, with an absolute $C$.
+
+\emph{Proof of (d).} The argument is the one Maier used for primes in short intervals~\cite{Ma}. Buchstab's function $\omega$ satisfies \[\Phi(x,x^{1/u})\sim\omega(u)x/\log(x^{1/u})\] for fixed $u>1$, where $\Phi(x,y)$ counts the integers $m\le x$ with no prime factor below $y$, and $\omega(u)\to e^{-\gamma}$; Maier~\cite[Lemma 4]{Ma}, as quoted in~\cite[Section 3.6]{La}, showed that $\omega(u)-e^{-\gamma}$ changes sign in every interval $[a-1,a]$, $a\ge2$ (for $\alpha>1/2$ the elementary range $\omega(u)=1/u<e^{-\gamma}$, $e^{\gamma}<u\le2$, suffices). So there is a fixed $u>1/\alpha$ with $\omega(u)<e^{-\gamma}$; put \[\delta=\frac12(1-e^{\gamma}\omega(u))>0\] and $z=H^{1/u}$. Let $m=\min I-1$ and let $\mathcal F$ be the event that $n\equiv-m\bmod p$ for every prime $p\le z$, so \[\Pr(\mathcal F)=\prod_{p\le z}p^{-1}=e^{-\theta(z)}\ge e^{-2z}.\] On $\mathcal F$, an offset $k\in I$ is prime to every $p\le z$ exactly when $k-m\in[1,H]$ is, and the classes modulo the primes in $(z,H]$ stay independent and uniform. Hence
+\[
+\mathbb{E}(S\mid\mathcal F)=\Phi(H,z)\prod_{z<p\le H}\Bigl(1-\frac1p\Bigr)\sim\omega(u)\frac{H}{\log H},\qquad\lambda\sim e^{-\gamma}\frac H{\log H},
+\]
+so \[\mathbb{E}(S\mid\mathcal F)\le(1-\delta)\lambda\] for large $K$. By Jensen's inequality for the conditional law, \[\mathbb{E}|S-\lambda|^{2j}\ge\Pr(\mathcal F)\,|\mathbb{E}(S\mid\mathcal F)-\lambda|^{2j}\ge e^{-2z}(\delta\lambda)^{2j},\] and \[e^{-2z/(2j)}\ge\frac12\] for $j\ge H^{\alpha}$, since $z=H^{1/u}$ and $1/u<\alpha$. For the tail, Markov's inequality gives \[\Pr(S>(1-\delta/2)\lambda\mid\mathcal F)\le(1-\delta)/(1-\delta/2),\] so \[\Pr(S\le(1-\delta/2)\lambda)\ge e^{-2z}\delta/2\ge\exp(-H^{\alpha}).\] Take $\delta_\alpha=\delta/2$. The upper bound holds because $0\le S\le|A_1|\le51HV_1$ for every $n$, by Lemma~\ref{tail3}(a) with $L=H$ and $\varepsilon=1/4$, and $51HV_1\le408\lambda$ since \[\lambda=HV_1\prod_{H^{1/4}\le p\le H}(1-1/p)\ge HV_1/8;\] so $|S-\lambda|\le408\lambda$. This bound for every $n$ also shows that \[(\mathbb E|S-\lambda|^{2j})^{1/(2j)}\asymp_\alpha\lambda\] for $j\ge H^\alpha$: from that range on, the moments see only the deterministic range of $S$.
+
+\section{Proof of Theorem~\ref{thm9}}\label{sec:pthm9}
+
+Since a larger $d$ makes the condition $p(n+k)>k^d$ stronger, $E_d(X)$ increases with $d$, and we may assume $d\ge2$. Put
+\[
+L=\bigl\lfloor(\log X)^{1/3}\bigr\rfloor,\qquad I=\bigl(L-\lceil L/2\rceil,\,L\bigr],\qquad J=\bigl\lfloor L^{1/50}\bigr\rfloor,\qquad z=L^d,
+\]
+and count the exceptional $n\in[X,2X)$. For $k\in I$ write $x_k(n)=1$ when no prime $p\le k^d$ divides $n+k$; an open $k$ with $n+k$ composite gives $p(n+k)>k^d$. Let $\Pi(n)$ be the set of $k\in I$ with $n+k$ prime. As in Section~\ref{sec:pthm7},
+\[
+1[n\text{ exceptional}]\le\sum_{j<J}\sum_{\substack{U\subseteq I\\|U|=j}}1[n+k\text{ prime }\forall k\in U]\prod_{k\in I\setminus U}\bigl(1-x_k(n)\bigr)+\sum_{\substack{U\subseteq I\\|U|=J}}1[n+k\text{ prime }\forall k\in U].
+\]
+
+\emph{The sieve inputs.} Every count below is the number of $n\in[X,2X)$ for which $n+k$ has no prime factor in a prescribed range for each $k$ in a prescribed set: below $k^d$ for $k\in T$, below $y$ for $k\in U$. We evaluate it with the inequalities of~\cite{FH} (Theorem and Corollary of Section~3, with the remark of Filaseta), exactly as in Section~\ref{sec:pthm7}: $\omega(p)$ is the number of distinct classes $-k \bmod p$ that are excluded, $|r_d|\le\omega(d)$, and, by the Corollary (24)--(25) of~\cite{FH}, the count lies between $XW(1-E-\eta-\eta yE)$ and $XW(e^E+\eta)$, with $W$ its value in the periodic model. If $\omega(p)=p$ for some $p$ (possible only for $p$ at most the number of excluded classes) both the count and $W$ vanish and there is nothing to prove; otherwise $W>0$ and $\eta$ is defined. The primes below $z$ are cut into blocks $[z^{2^{-i}},z^{2^{1-i}})$ with $k_i=K_0$, and the primes in $[z,y)$ into blocks $[y^{2^{-i}},y^{2^{1-i}})\cap[z,y)$ with $k_i=K_1$, where
+\begin{gather*}
+K_0=\text{the least even integer}\ \ge e^4L\log^2L,\qquad K_1=\text{the least even integer}\ \ge\max(e^2\Lambda_J,4L),\\
+y=X^{1/(8K_1)},
+\end{gather*}
+and \[\Lambda_\kappa=2\kappa\log(2\kappa)+3\kappa.\] A set $T$ will have at most $2m+1\le e^2L+2$ elements, so the dimension below $z$ is at most $\kappa_0=e^2L+J+2$ and above $z$ at most $J$. As in Section~\ref{sec:pthm7} every block below $z$ has $L_i\le\Lambda_{\kappa_0}$ and every block above has $L_i\le\Lambda_J$, so $E\le e^{-K_1/2}\log\log X\le e^{-L}$ for large $X$. Next, \[\prod_iz_i^{k_i}\le z^{2K_0}y^{2K_1}=\exp\bigl(O(L\log^3L)\bigr)X^{1/4},\] and $W\ge X^{-o(1)}$, so $\eta\le X^{-2/3}$. Since $y\le X^{1/32}$, also $\eta yE\le X^{-1/2}$, so the count is $XW(1+O(e^{-L}))+O(X^{1/2}W)$.
+
+\emph{The term with $|\Pi|\ge J$.} Replace ``prime'' by ``no prime factor below $y$'', which is weaker since $n+k>y$, and use only the upper bound. Its periodic value \[W(U)=\prod_{p<y}(1-\nu_U(p)/p)\] is at most $(1+o(1))(C\log L/\log y)^J$: the primes $p>L$ contribute at most \[\prod_{L<p<y}(1-1/p)^J,\] since $\nu_U(p)=J$ there, and the primes $p\le L$ at most $1$. The errors $O(X\eta W(U))$, at most $\binom{|I|}J\le L^J$ of them with $\eta\le X^{-2/3}$, add up to $X^{1/3+o(1)}$. Hence this term is
+\[
+\ll X\binom{|I|}{J}\Bigl(\frac{C\log L}{\log y}\Bigr)^J\le X\Bigl(\frac{8eCK_1L\log L}{J\log X}\Bigr)^J\le X(\log X)^{-J/4}
+\]
+for large $X$, since $K_1=O(L)$ and $\log X\ge L^3$ give \[\frac{8eCK_1L\log L}{J\log X}\ll\frac{\log L}{L^{1+1/50}}\le L^{-0.9}\le(\log X)^{-1/4}\] for large $X$.
+
+\emph{The terms with $|U|=j<J$.} Replace ``prime'' by the event $G_U$ that no prime $p<y$ divides $n+k$, $k\in U$, and \[\prod_{k\in I\setminus U}(1-x_k)\] by Bonferroni's upper bound \[\sum_{t\le2m}(-1)^te_t(x_{I\setminus U}),\] where $2m+1$ is the least odd integer at least $e^2L$. Each term is a count as above, with $|T|=t\le2m$. The relative errors $O(E)\le O(e^{-L})$ are multiplied by at most \[\sum_{T}W(U\cup T)\le2^{|I|}W(U)\le2^LW(U)\] (here $W(U\cup T)\le W(U)$, since adding $T$ only excludes more classes), and the errors $O(X\eta W)$ number at most $2^{L}\binom{L}{j}$; both are negligible. In the periodic model,
+\[
+\mathbb{E}\Bigl[1_{G_U}\sum_{t\le2m}(-1)^te_t(x_{I\setminus U})\Bigr]\le\Pr\bigl(G_U,\ x_k=0\ \forall k\in I\setminus U\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}(x_{I\setminus U})\bigr].
+\]
+Condition on $G_U$ and on the residues modulo the primes $p\le L$. Let $A$ be the set of $k\in I\setminus U$ with $\gcd(n+k,P_L)=1$. For a prime $p$ with $L<p<y$ the residue is uniform among the $p-j$ classes left by $G_U$, and since $p$ exceeds every difference of elements of $I$, the indicators $1[p\mid n+k]$, $k\in I\setminus U$, contain at most one $1$, and $\Pr(p\mid n+k)=1/(p-j)$. By negative association, as in Lemma~\ref{model},
+\begin{gather*}
+\Pr(x_k=0\ \forall k\in I\setminus U\mid\cdot)\le\prod_{k\in A}(1-u'_k)\le e^{-|A|/(2d^2)},\\
+u'_k=\prod_{L<p\le k^d}\Bigl(1-\frac1{p-j}\Bigr)\ge\prod_{L<p\le L^d}\Bigl(1-\frac2p\Bigr)\ge\frac1{2d^2},
+\end{gather*}
+and, since the $x_k$ are nonincreasing in the same variables (the remark in the proof of Theorem~\ref{thm7}), \[\mathbb{E}[e_{2m+1}(x)\mid\cdot]\le e_{2m+1}(u'1_A)\le\binom{L}{2m+1}\le(eL/(2m+1))^{2m+1}\le e^{-(2m+1)}\le e^{-L}.\] It remains to bound the probability that $|A|$ is small. Let $\lambda$ be the mean of the number of $k\in I$ with $\gcd(n+k,P_L)=1$, unconditionally; $\lambda\gg L/\log L$. Unconditionally, by Lemma~\ref{tail} with $\varepsilon=1/40$ and the threshold $0.6\lambda$ in place of $\lambda/2$ (the proof is the same with $t=0.39HV_1$), \[\Pr(|A|+j\le0.6\lambda)\le\exp(-cL^{1/40}/\log L).\] Conditioning on $G_U$ at the primes $p\le L$ divides probabilities by at most \[1/\prod_{p\le L}(1-\nu_U(p)/p).\] This is at most $e^{O(j\log L)}$, uniformly in $j$: we may assume $\Pr(G_U)>0$, so $\nu_U(p)\le\min(j,p-1)$; the at most $2j$ primes $p\le2j$ give factors at least $1/p\ge1/L$, and the primes $2j<p\le L$ give $1-\nu_U(p)/p\ge1-j/p\ge e^{-2j/p}$, so the product is at least \[\exp(-2j\log L-2j\sum_{p\le L}1/p)=e^{-O(j\log L)}.\] Moreover $j\log L\le L^{1/50}\log L$, which is negligible against $L^{1/40}/\log L$. So
+\[
+\Pr\bigl(G_U,\ x_k=0\ \forall k\in I\setminus U\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}\bigr]\le\Pr(G_U)\Bigl(e^{-0.29\lambda/d^2}+e^{-cL^{1/40}/(2\log L)}+e^{-L}\Bigr).
+\]
+Finally \[\sum_{|U|=j}\Pr(G_U)\le\bigl(8eCK_1L\log L/\log X\bigr)^j\le1\] by the same estimate as for the term with $|\Pi|\ge J$, so the terms with $j<J$ together contribute $\ll JX\exp(-cL^{1/40}/(2\log L))$.
+
+\emph{Conclusion.} Altogether
+\[
+E_d(2X)-E_d(X)\ll_dX\bigl(\exp(-c'L^{1/40}/\log L)+(\log X)^{-J/4}\bigr).
+\]
+With $L=\lfloor(\log X)^{1/3}\rfloor$ the two terms are
+\[
+\exp\bigl(-(\log X)^{1/120+o(1)}\bigr)\qquad\text{and}\qquad\exp\bigl(-\tfrac14(\log X)^{1/150+o(1)}\log\log X\bigr);
+\]
+both are at most $\exp(-(\log X)^{1/160})$ for large $X$. Summing over dyadic ranges gives $E_d(X)\ll X\exp(-(\log X)^{1/160})$. \qed
+
+\emph{A second proof, with every exponent below $1$.} The first proof conditions on the set $U$ of prime offsets, and that conditioning forces $J<L^{1/40}$. The following argument avoids it: it bounds the number of open offsets from below and the number of prime offsets from above separately, and it transfers one weighted average instead of the event that all offsets are closed. Because the weighted average has total mass only $e^{O(L^{\varepsilon})}$, the transfer needs relative errors $e^{-O(L^{\varepsilon})}$ rather than $e^{-L}$, and the window may then be much longer than $\log X$. Fix $d\ge2$, $0<\varepsilon<1/2$ and $A>0$ with $\varepsilon A<1$, let $\vartheta$ and $c=c_\varepsilon$ be as in Lemma~\ref{tail2}, and put
+\begin{gather*}
+L=\bigl\lfloor(\log X)^{A}\bigr\rfloor,\qquad I=\bigl(L-\lceil L/2\rceil,L\bigr],\qquad H=|I|,\qquad \lambda=H\prod_{p\le L}\Bigl(1-\frac1p\Bigr),\\
+J=\Bigl\lceil\frac{\vartheta\lambda}{16d}\Bigr\rceil,\qquad q=\frac{2cd\,L^{\varepsilon}}{\vartheta\lambda\log^2L},
+\end{gather*}
+and \[J'=\lfloor L^{\varepsilon}/\log^4L\rfloor.\] Then $\lambda\asymp L/\log L$, $J\asymp_dL/\log L$, $q\to0$, $qL\ll_dL^{\varepsilon}/\log L$, and \[L^{\varepsilon}=(\log X)^{\varepsilon A}=o(\log X).\] For $n\in[X,2X)$ let $N(n)$ be the number of $k\in I$ with $x_k(n)=1$ (no prime $p\le k^d$ divides $n+k$), and $\Pi(n)$ the number of $k\in I$ with $n+k$ prime. If $n$ is exceptional, every open $k$ has $n+k$ prime, so $N(n)\le\Pi(n)$. If $\Pi(n)\ge J$, there are at least $\binom J{J'}$ sets of $J'$ prime offsets. Hence
+\[
+1[n\text{ exceptional}]\le(1-q)^{N(n)-J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U],
+\]
+since $N(n)<J$ gives $(1-q)^{N(n)-J}\ge1$.
+
+\emph{The prime term.} Replace ``prime'' by ``no prime factor below $y$'', valid since $n+k>y$, with $K'$ the least even integer at least $e^2\Lambda_{J'}$, so $K'=O(J'\log J')$, and $y=X^{1/(8K')}$. The Ford--Halberstam upper bound with blocks of dimension at most $J'$ and every $k_i=K'$ applies as in the first proof: \[\prod_iz_i^{k_i}\le y^{2K'}=X^{1/4}\] and \[W(U)\ge\exp(-O(J'\log J'+J'\log\log X))=X^{-o(1)}.\] As there, $W(U)\le(C\log L/\log y)^{J'}$, since $\nu_U(p)=J'$ for $L<p<y$. Using \[\binom H{J'}/\binom J{J'}\le(eH/J)^{J'}\] and $eH/J\le C_{d,\varepsilon}\log L$ (since $\vartheta$ depends on $\varepsilon$), the prime term is
+\[
+\ll X\Bigl(C_{d,\varepsilon}\log L\cdot\frac{8CK'\log L}{\log X}\Bigr)^{J'}\le X\Bigl(\frac{C'_{d,\varepsilon}J'\log J'\log^2L}{\log X}\Bigr)^{J'}\le Xe^{-J'}
+\]
+for large $X$, because \[J'\log J'\log^2L\le L^{\varepsilon}/\log L=o(\log X).\]
+
+\emph{The weighted term.} Since $(1-q)^{-J}\le e^{2qJ}$, it is enough to bound the sum of \[(1-q)^{N(n)}=\prod_{k\in I}(1-qx_k(n)).\] For $0\le q\le1$ and $0$-$1$ variables $x_k$, Bonferroni's inequalities hold with weights:
+\[
+\prod_k(1-qx_k)\le\sum_{r\le2m}(-q)^re_r(x)\le\prod_k(1-qx_k)+q^{2m+1}e_{2m+1}(x),
+\]
+as one sees by writing \[\prod_k(1-qx_k)=\mathbb{E}_\xi\prod_k(1-\xi_kx_k)\] with independent $\xi_k\in\{0,1\}$ of mean $q$, applying the ordinary inequalities for each $\xi$ and averaging, since $\mathbb{E}_\xi e_r(\xi x)=q^re_r(x)$. The left inequality is used for the integers and the right one in the periodic model. Take $2m+1$ the least odd integer at least $e^2\max(qL,L^{\varepsilon})$, so $2m+1=O(L^{\varepsilon})$ and \[q^{2m+1}e_{2m+1}(x)\le(eqL/(2m+1))^{2m+1}\le e^{-L^{\varepsilon}}.\] Each $e_r$ is a sum over sets $T\subseteq I$ with $|T|=r\le2m$ of counts of $n\in[X,2X)$ with $x_k(n)=1$ for $k\in T$. These are transferred as in Section~\ref{sec:pthm7}, with blocks below $z=L^d$ and every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon}\log L)$. Then $E\le e^{-3L^{\varepsilon}}\log\log z$, \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O_d(L^{\varepsilon}\log^2L))=X^{o(1)}\] (here $\varepsilon A<1$ is used) and \[W(T)\ge\exp(-O(L^{\varepsilon}\log L))=X^{-o(1)},\] so \[\eta\le X^{-1/2}\le e^{-3L^{\varepsilon}}\] and each count is $XW(T)(1+O(e^{-2L^{\varepsilon}}))$, the case $W(T)=0$ being trivial. The total transfer error is at most \[Xe^{-2L^{\varepsilon}}\sum_Tq^{|T|}W(T)\le Xe^{-2L^{\varepsilon}}\sum_r\binom Hrq^r\le Xe^{-2L^{\varepsilon}}(1+q)^H\le Xe^{-L^{\varepsilon}},\] using $W(T)\le1$ and $qH\le qL=o(L^{\varepsilon})$. In the periodic model, condition on the residues modulo the primes $p\le L$, and let $A$ be the set of $k\in I$ with $\gcd(n+k,P_L)=1$. As in the proof of Lemma~\ref{model}, the closed indicators $C_k=1-x_k$, $k\in A$, are nondecreasing functions of disjoint sets of negatively associated variables, and $1-qx_k=1-q+qC_k$ is nonnegative and nondecreasing in $C_k$; so
+\[
+\mathbb{E}\Bigl[\prod_{k\in A}(1-qx_k)\Bigm|\cdot\Bigr]\le\prod_{k\in A}(1-qu_k)\le e^{-q|A|/(2d)},\qquad u_k=\prod_{L<p\le k^d}\Bigl(1-\frac1p\Bigr)\ge\frac1{2d}
+\]
+for large $L$, by Mertens' theorem and $k>L/2$. Hence, by Lemma~\ref{tail2},
+\[
+\mathbb{E}(1-q)^{N}\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda/(2d)}\le2e^{-cL^{\varepsilon}/\log^2L}.
+\]
+Since \[2qJ\le q\vartheta\lambda/(8d)+2q=\tfrac c4L^{\varepsilon}/\log^2L+o(1),\] and the Bonferroni remainder and the transfer error add at most \[e^{2qJ}\cdot2e^{-L^{\varepsilon}}\le e^{-L^{\varepsilon}/2},\] the weighted term is \[\ll X e^{-\frac c2L^{\varepsilon}/\log^2L}.\]
+
+\emph{Conclusion.} \[E_d(2X)-E_d(X)\ll_{d,\varepsilon,A}X\bigl(\exp(-\tfrac c2L^{\varepsilon}/\log^2L)+\exp(-L^{\varepsilon}/\log^4L)\bigr),\] and with $L=\lfloor(\log X)^{A}\rfloor$ this is \[\ll X\exp(-(\log X)^{\varepsilon A-o(1)}).\] Given $c'<1$, take $\varepsilon<1/2$ and $A$ with $c'<\varepsilon A<1$, and sum over dyadic ranges. \qed
+
+\emph{A length depending on $X$.} The proof uses $\varepsilon A<1$ only to make four quantities small compared with $\log X$: $J'\log J'\log^2L$ (prime term), the exponent $O_d(L^{\varepsilon}\log^2L)$ in \[\prod_iz_i^{k_i}\le\exp(O_d(L^{\varepsilon}\log^2L))\] and the exponent $O(L^{\varepsilon}\log L)$ in the lower bound for $W(T)$ (transfer), and $3L^{\varepsilon}$ (for $\eta\le e^{-3L^{\varepsilon}}$). A small constant multiple of $\log X$ is enough for each: if \[\prod_iz_i^{k_i}\le X^{1/10}\] and $W\ge X^{-1/10}$, then $\eta\le X^{-7/10}$, and the prime term needs only that its base be at most $1/e$. Now take Lemma~\ref{tail} with $\varepsilon=1/40$ ($\vartheta=1/2$, tail $\exp(-c\varepsilon L^{\varepsilon}/\log L)$, and $\log L$ in place of $\log^2L$ in $q$), every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+C_1L^{\varepsilon}$ with $C_1$ so large that \[e^{-C_1L^{\varepsilon}}(1+q)^H\le e^{-L^{\varepsilon}}\] (possible since now $qL\ll_dL^{\varepsilon}$), \[J'=\lfloor L^{\varepsilon}/\log L\rfloor,\] and
+\[
+L=\Bigl\lfloor\Bigl(\frac{\delta\log X}{(\log\log X)^2}\Bigr)^{1/\varepsilon}\Bigr\rfloor,
+\]
+with $\delta=\delta_d>0$ small. Then $\log L\sim40\log\log X$, so \[L^{\varepsilon}\log^2L\le2\cdot1600\,\delta\log X,\] and since $k_i\ll L^{\varepsilon}\log L$ all four quantities are at most $C_d\delta\log X$, which is at most $\frac1{10}\log X$ (and makes the base of the prime term at most $1/e$) once $\delta$ is small enough in terms of $d$. The two savings are \[\exp(-c\varepsilon L^{\varepsilon}/(2\log L))\] and $\exp(-L^{\varepsilon}/\log L)$, both at most $\exp(-c_d\log X/(\log\log X)^3)$. Lemma~\ref{tail2} is not needed here.
+
+\emph{Removing one more $\log\log X$.} Keep $\varepsilon=1/40$, $\vartheta=1/2$, $J=\lceil\lambda/(32d)\rceil$ and the same $L$, and use Lemma~\ref{tail3}(b) in place of Lemma~\ref{tail}; let $c_1=5\cdot10^{-6}\varepsilon^2$ and $c_2=2\cdot10^{-6}\varepsilon^2$ be its constants. Three changes are made.
+
+First, the prime term. Split \[W(U)=\prod_{p\le L}(1-\nu_U(p)/p)\cdot\prod_{L<p<y}(1-\nu_U(p)/p).\] The second factor is at most $(C\log L/\log y)^{J'}$ as before. The first is the probability in the periodic model that all $n+k$, $k\in U$, are prime to $P_L$, so its sum over the $U\subseteq I$ with $|U|=J'$ is \[\mathbb{E}\binom S{J'}\le(4e\lambda/J')^{J'},\] provided $J'\le c_2L^{\varepsilon}$. With \[\binom J{J'}\ge(J/J')^{J'}\] and $\lambda/J\le32d$, the prime term is at most
+\[
+X\Bigl(128e\,d\,C\frac{\log L}{\log y}\Bigr)^{J'}(1+o(1))\le X\Bigl(\frac{C_dJ'\log J'\log L}{\log X}\Bigr)^{J'},
+\]
+where the remainders $O(X\eta W(U))$ are handled as before. Take $J'=\lfloor c_2L^{\varepsilon}\rfloor$; the factor $eH/J\asymp\log L$ of the earlier bound has disappeared.
+
+Second, the weight. Put $q=c_qL^{\varepsilon}/\lambda$ with $c_q=\min(c_2/(5e^3),\,8dc_1)$, and let $2m+1$ be the least odd integer at least $4e^3c_qL^{\varepsilon}$, so $2m+1\le c_2L^{\varepsilon}$. Since $x_k\le1[\gcd(n+k,P_L)=1]$, $e_r(x)\le\binom Sr$, so \[\sum_{|T|=r}W(T)=\mathbb{E}\,e_r(x)\le(4\lambda)^r/r!\] for $r\le2m+1$. The Bonferroni remainder is at most \[q^{2m+1}(4\lambda)^{2m+1}/(2m+1)!\le(4eq\lambda/(2m+1))^{2m+1}\le e^{-(2m+1)},\] and the transfer error is at most \[Xe^{-2L^{\varepsilon}}\sum_rq^r(4\lambda)^r/r!\le Xe^{-2L^{\varepsilon}+4c_qL^{\varepsilon}}\le Xe^{-L^{\varepsilon}};\] the bound $(1+q)^H$ is no longer used, and every $k_i$ is the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon}\log L)$.
+
+Third, the tail. In the model, \[\mathbb{E}(1-q)^N\le\Pr(|A|\le\lambda/2)+e^{-q\lambda/(4d)}\le e^{-c_1L^{\varepsilon}}+e^{-c_qL^{\varepsilon}/(4d)}.\] Since $2qJ\le c_qL^{\varepsilon}/(16d)+o(1)$ and $c_q/(16d)\le c_1/2$, the weighted term is $\ll Xe^{-c_qL^{\varepsilon}/(16d)}$.
+
+The four quantities of the previous paragraph are again at most $C_d\delta\log X$: \[J'\log J'\log L\le c_2L^{\varepsilon}\log^2L,\] \[\prod_iz_i^{k_i}\le\exp(O_d(L^{\varepsilon}\log^2L))\] and $W(T)\ge\exp(-O(L^{\varepsilon}\log L))$. So for $\delta$ small in terms of $d$ the two savings are $\exp(-c_qL^{\varepsilon}/(16d))$ and $\exp(-J')$, both at most $\exp(-c_d\log X/(\log\log X)^2)$ since \[L^{\varepsilon}\ge\delta\log X/(2(\log\log X)^2).\]
+
+\emph{A sharper $\Lambda_\kappa$.} In the bounds above the factor $\log L$ in $k_i=O(L^{\varepsilon}\log L)$, and the factor $\log J'$ in $K'$, come only from the term $2\kappa\log(2\kappa)$ of $\Lambda_\kappa$, which counts each prime $p\le2\kappa$ as $\log(2\kappa)$. These primes give at most \[\sum_{p\le2\kappa}\log p=\theta(2\kappa)<2.04\kappa\] in all, by~\cite[Theorem 9]{RS}, and the primes $p>2\kappa$ of a block give at most $2.7\kappa$ as before; so every block has $L_j\le5\kappa$. Hence every $k_i$ may be the least even integer at least $5e^2\kappa+3L^{\varepsilon}$, with $\kappa=2m+1$, so $k_i=O(L^{\varepsilon})$, and $K'$ the least even integer at least $5e^2J'$, so $K'=O(J')$; the bounds for $E$ hold as before since $k_i+1\ge e^2L_j$ in every block. Now \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O_d(L^{\varepsilon}\log L)),\] the base of the prime term is at most $C_dJ'\log L/\log X$, and $W(T)\ge(\log z)^{-\kappa}e^{-O(\kappa)}$, $W(U)\ge(\log y)^{-J'}e^{-O(J')}$ as in Section~\ref{sec:pthm7}. Take
+\[
+L=\Bigl\lfloor\Bigl(\frac{\delta\log X}{\log\log X}\Bigr)^{1/\varepsilon}\Bigr\rfloor
+\]
+with $\delta=\delta_d$ small. Then \[L^{\varepsilon}\log L\le40\,\delta\log X,\] $J'\log L\le c_2L^{\varepsilon}\log L$, and the exponents $O(L^{\varepsilon}\log\log L)$ and $J'\log\log X+O(J')$ in the lower bounds for $W(T)$ and $W(U)$ are all at most \[C_d\delta\log X\le\frac1{10}\log X,\] and the base of the prime term is at most $1/e$. The two savings $\exp(-c_qL^{\varepsilon}/(16d))$ and $\exp(-J')$ are then at most $\exp(-c_d\log X/\log\log X)$. This proves the first statement of Theorem~\ref{thm9}.
+
+\emph{Many witnesses, and any $\varepsilon<1/2$.} Call $k\in I$ a witness for $n$ when $n+k$ is composite and $p(n+k)>k^d$, and let $W(n)$ be their number. Since $W$ decreases as $d$ grows we may assume $d\ge2$. Every open $k$ with $n+k$ composite is a witness, so $W(n)\ge N(n)-\Pi(n)$. Fix $0<\varepsilon<1/2$, let $\vartheta=\vartheta_\varepsilon$ be as in Lemma~\ref{tail2} and \[c_1=2\cdot10^{-5}\vartheta^2\varepsilon^2\] as in Lemma~\ref{tail3}(c), and put $B=102/\varepsilon$, so that $S\le|A_1|\le51HV_1\le B\lambda$ for every $n$, by Lemma~\ref{tail3}(a) and \[\lambda=HV_1\prod_{L^{\varepsilon}\le p\le L}(1-1/p)\ge\varepsilon HV_1/2.\] Put
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda}{64d}\Bigr\rceil,\qquad q=\frac{c_qL^{\varepsilon}}{\lambda},\qquad c_q=\min\Bigl(\frac1B,\frac{8dc_1}{\vartheta}\Bigr),\qquad J'=\lfloor L^{\varepsilon}\rfloor,
+\]
+with \[L=\lfloor(\delta\log X/\log\log X)^{1/\varepsilon}\rfloor,\] so $\log L\sim\varepsilon^{-1}\log\log X$ and \[L^{\varepsilon}\log L\le2\varepsilon^{-1}\delta\log X.\] If $W(n)<J$, then either $N(n)<2J$ or $\Pi(n)>N(n)-J\ge J$. Hence
+\[
+1[W(n)<J]\le(1-q)^{N(n)-2J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U],
+\]
+and since every exceptional $n$ has $W(n)=0$, this also bounds the exceptions. Run the last proof with two changes. First, Lemma~\ref{tail3}(b) is replaced by the bound $S\le B\lambda$ for every $n$: it gives \[\mathbb{E}\binom S{J'}\le(eB\lambda/J')^{J'}\] for the prime term, and \[\sum_{|T|=r}W(T)\le\mathbb{E}\binom Sr\le(B\lambda)^r/r!\] for every $r$ in the weighted term, with no restriction on $r$. Second, the tail is that of Lemma~\ref{tail3}(c). The prime term is at most \[X(eB\lambda/J\cdot C\log L/\log y)^{J'}(1+o(1))\le X(C_{d,\varepsilon}J'\log L/\log X)^{J'},\] since $\lambda/J\le64d/\vartheta$. In the weighted term take $2m+1$ the least odd integer at least $e^2L^{\varepsilon}$; since \[qB\lambda=Bc_qL^{\varepsilon}\le L^{\varepsilon},\] the Bonferroni remainder is at most \[(eqB\lambda/(2m+1))^{2m+1}\le e^{-L^{\varepsilon}}\] and the transfer error at most \[Xe^{-2L^{\varepsilon}}\sum_rq^r(B\lambda)^r/r!\le Xe^{-L^{\varepsilon}}.\] In the model \[\mathbb{E}(1-q)^N\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda/(2d)}\le e^{-c_1L^{\varepsilon}}+e^{-c_q\vartheta L^{\varepsilon}/(2d)},\] and $(1-q)^{-2J}\le e^{4qJ}$ with \[4qJ\le c_q\vartheta L^{\varepsilon}/(16d)+o(1)\le c_1L^{\varepsilon}/2+o(1).\] So the weighted term is \[\ll Xe^{-c_q\vartheta L^{\varepsilon}/(16d)}.\] With the sharper $\Lambda_\kappa$, every $k_i=O(L^{\varepsilon})$ and $K'=O(J')$, and the quantities to be kept below $\frac1{10}\log X$ are $O_d(L^{\varepsilon}\log L)$, $O(L^{\varepsilon}\log\log L)$ and $J'\log\log X+O(J')$, while the base of the prime term is \[O_{d,\varepsilon}(L^{\varepsilon}\log L/\log X);\] all are at most $C_{d,\varepsilon}\delta\log X$, respectively $C_{d,\varepsilon}\delta$. For $\delta$ small in terms of $d$ and $\varepsilon$ the two savings \[\exp(-c_q\vartheta L^{\varepsilon}/(16d))\] and $\exp(-J')$ are at most $\exp(-c\log X/\log\log X)$, and $J\ge aL/\log L$ with $a>0$ depending on $d$ and $\varepsilon$, since $\lambda\gg L/\log L$. This proves the last statement of Theorem~\ref{thm9}, and with it, for every $\varepsilon<1/2$, the bound $E_d(X)\ll X\exp(-c\log X/\log\log X)$ on a window of length \[(\delta\log X/\log\log X)^{1/\varepsilon}.\]
+
+\begin{remark}
+Theorem~\ref{thm9} contains Theorems~\ref{thm} and~\ref{thm2}; their proofs are kept. Along this route the window cannot be shorter than $(\log X/\log\log X)^2$, because $\vartheta_\varepsilon\to0$ as $\varepsilon\to1/2$, the sieving limit $\beta=2$ of the linear sieve. The remaining loss is the factor $\log L$, which enters through the level $\log z=d\log L$ of the transfer (in this method $z\ge L$) and through the base $J'\log L/\log X$ of the prime term; both impose $L^{\varepsilon}\log L\lesssim\log X$. Both proofs have been checked once. The condition $p(n+k)>e^{k^{\theta}}$ with $\theta<1$ is treated in Section~\ref{sec:pthm10}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm10}}\label{sec:pthm10}
+
+The proof is the second proof of Theorem~\ref{thm9} with the thresholds $k^d$ replaced by $e^{k^\theta}$; we give the changes. Fix $0<\theta<1$, $0<\varepsilon<s(\theta)$ and $A>0$ with $A(\theta+\varepsilon)<1$, let $\vartheta$ and $c=c_\varepsilon$ be as in Lemma~\ref{tail2}, and let $L$, $I$, $H$, $\lambda$ be as there, with $L=\lfloor(\log X)^A\rfloor$. Call $k\in I$ open for $n$, $x_k(n)=1$, when no prime $p\le e^{k^\theta}$ divides $n+k$; an open $k$ with $n+k$ composite gives $p(n+k)>e^{k^\theta}$. Put $z=e^{L^\theta}$ and, for $k\in I$, \[u_k=\prod_{L<p\le e^{k^\theta}}(1-1/p).\] By Mertens' theorem, for large $L$,
+\[
+u_-:=\frac{\log L}{2L^\theta}\le u_k\le u_+:=\frac{4\log L}{L^\theta}\qquad(k\in I).
+\]
+Put
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda u_-}{16}\Bigr\rceil,\qquad q=\frac{2c\,L^{\varepsilon}}{\vartheta\lambda u_-\log^2L},\qquad J'=\Bigl\lfloor\frac{L^{\varepsilon}}{\log^4L}\Bigr\rfloor.
+\]
+Since $\lambda u_-\asymp L^{1-\theta}$ and $\varepsilon<1-\theta$, we have $J\asymp L^{1-\theta}$, $q\to0$ and $J'\le J$ for large $L$; also $qu_+H\ll L^{\varepsilon}/\log L$, because $u_+/u_-=8$ and $H/\lambda\ll\log L$. As before,
+\[
+1[n\text{ exceptional}]\le(1-q)^{N(n)-J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U].
+\]
+
+\emph{The prime term.} The bound of Section~\ref{sec:pthm9} holds word for word, except that now $eH/J\le C_\theta L^\theta$, so the prime term is
+\[
+\ll X\Bigl(C_\theta L^\theta\cdot\frac{8CK'\log L}{\log X}\Bigr)^{J'}\le X\Bigl(\frac{C'_\theta L^{\theta}J'\log J'\log L}{\log X}\Bigr)^{J'}\le Xe^{-J'},
+\]
+because \[L^\theta J'\log J'\log L\le L^{\theta+\varepsilon}=o(\log X).\]
+
+\emph{The weighted term.} The integer side uses \[\prod_k(1-qx_k)\le\sum_{r\le2m}(-q)^re_r(x)\] as before. In the periodic model, given the residues modulo the primes $p\le L$, the open indicators $x_k\le1_A(k)$ are nonincreasing functions of disjoint sets of the negatively associated variables of the proof of Lemma~\ref{model}, so \[\mathbb{E}[e_r(x)\mid\cdot]\le e_r(u1_A)\le(u_+H)^r/r!.\] Hence \[\sum_{|T|=r}W(T)=\mathbb{E}\,e_r(x)\le(u_+H)^r/r!,\] and the Bonferroni remainder is at most $(equ_+H/(2m+1))^{2m+1}$. Take $2m+1$ the least odd integer at least $e^2\max(qu_+H,L^{\varepsilon})$, so $2m+1=O(L^{\varepsilon})$ and the remainder is at most $e^{-L^{\varepsilon}}$. The transfer is as in Section~\ref{sec:pthm9}, now with $\omega(p)$ the number of distinct classes $-k\bmod p$ with $k\in T$ and $p\le e^{k^\theta}$, since the threshold depends on $k$, and with blocks below $z=e^{L^\theta}$ and every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$: then $E\le e^{-3L^{\varepsilon}}\log\log z$, \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O(L^{\theta+\varepsilon}\log L))=X^{o(1)}\] (here $A(\theta+\varepsilon)<1$ is used), and \[W(T)\ge\exp(-O(L^{\varepsilon}\log L))=X^{-o(1)},\] so each count is $XW(T)(1+O(e^{-2L^{\varepsilon}}))$ and the total transfer error is at most
+\[
+Xe^{-2L^{\varepsilon}}\sum_rq^r\frac{(u_+H)^r}{r!}\le Xe^{-2L^{\varepsilon}+qu_+H}\le Xe^{-L^{\varepsilon}}.
+\]
+In the model, \[\mathbb{E}[\prod_{k\in A}(1-qx_k)\mid\cdot]\le\prod_{k\in A}(1-qu_k)\le e^{-qu_-|A|},\] so by Lemma~\ref{tail2}
+\[
+\mathbb{E}(1-q)^N\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda u_-}\le2e^{-cL^{\varepsilon}/\log^2L}.
+\]
+Since \[2qJ\le q\vartheta\lambda u_-/8+2q=\tfrac c4L^{\varepsilon}/\log^2L+o(1),\] and the Bonferroni remainder and the transfer error add at most \[e^{2qJ}\cdot2e^{-L^{\varepsilon}}\le e^{-L^{\varepsilon}/2},\] the weighted term is \[\ll Xe^{-\frac c2L^{\varepsilon}/\log^2L}.\]
+
+\emph{Conclusion.} \[E^{\exp}_\theta(2X)-E^{\exp}_\theta(X)\ll X\exp(-(\log X)^{A\varepsilon-o(1)}).\] As $\varepsilon\uparrow s(\theta)$ and $A\uparrow1/(\theta+\varepsilon)$, $A\varepsilon$ takes every value below $s(\theta)/(\theta+s(\theta))$; summing over dyadic ranges proves the first statement of Theorem~\ref{thm10}. \qed
+
+\emph{The endpoint for $1/2<\theta<1$.} Take $\varepsilon=1-\theta<1/2$, let $\vartheta$, $c_1$ and $B=102/\varepsilon$ be as in the paragraph on many witnesses in Section~\ref{sec:pthm9}, so $S\le B\lambda$ for every $n$, and put $L=\lfloor\delta\log X\rfloor$, $z=e^{L^\theta}$, $u_\pm$ as above, and
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda u_-}{32}\Bigr\rceil,\qquad q=\frac{c_qL^{\varepsilon}}{\lambda u_-},\qquad c_q=\min\Bigl(\frac1{8B},\frac{8c_1}{\vartheta}\Bigr),\qquad J'=\lfloor J/2\rfloor.
+\]
+Now \[\lambda u_-\asymp L^{1-\theta}=L^{\varepsilon},\] so $J\asymp L^{\varepsilon}$, $J'\asymp_\theta L^{\varepsilon}$, $J'\le J$ and $q$ is at most a constant multiple of $c_q$; we take $\delta$ and then $c_q$ smaller if needed, so that $q\le1/2$. The prime term: as in the paragraph on many witnesses, the sum over $U$ of the factor of $W(U)$ from the primes $p\le L$ is \[\mathbb{E}\binom S{J'}\le(eB\lambda/J')^{J'},\] and \[\lambda/J\le32/(\vartheta u_-)\ll L^\theta/\log L,\] so the base of the prime term is at most \[(eB\lambda/J)\cdot C\log L\cdot8K'/\log X\le C_\theta L^{\theta}K'/\log X,\] and with the sharper $\Lambda_\kappa$ ($K'=O(J')$) this is at most \[C'_\theta L^{\theta}J'/\log X\le C'_\theta\delta;\] for $\delta$ small it is at most $1/e$, and the prime term is at most $Xe^{-J'}$. The weighted term: \[\mathbb{E}[e_r(x)\mid\cdot]\le e_r(u1_A)\le(u_+S)^r/r!\le(u_+B\lambda)^r/r!,\] and \[qu_+B\lambda=8Bc_qL^{\varepsilon}\le L^{\varepsilon}.\] With $2m+1$ the least odd integer at least $e^2L^{\varepsilon}$ the Bonferroni remainder is at most $e^{-L^{\varepsilon}}$, and with every $k_i$ the least even integer at least $5e^2(2m+1)+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon})$, the transfer error is at most \[Xe^{-2L^{\varepsilon}+qu_+B\lambda}\le Xe^{-L^{\varepsilon}}:\] here \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O(L^{\theta+\varepsilon}))=\exp(O(\delta\log X))\] and $W(T)\ge\exp(-O(L^{\varepsilon}\log L))$, both within $X^{\pm1/10}$ for $\delta$ small. In the model, by Lemma~\ref{tail3}(c), \[\mathbb{E}(1-q)^N\le e^{-c_1L^{\varepsilon}}+e^{-c_q\vartheta L^{\varepsilon}},\] and $(1-q)^{-J}\le e^{2qJ}$ with \[2qJ\le c_q\vartheta L^{\varepsilon}/16+O(1)\le c_1L^{\varepsilon}/2+O(1).\] So
+\[
+E^{\exp}_\theta(2X)-E^{\exp}_\theta(X)\ll_\theta X\bigl(e^{-c_q\vartheta L^{\varepsilon}/16}+e^{-J'}\bigr)\ll X\exp\bigl(-c_\theta(\log X)^{1-\theta}\bigr),
+\]
+and summing over dyadic ranges proves the second statement of Theorem~\ref{thm10}. \qed
+
+\begin{remark}
+Theorem~\ref{thm10} contains Theorem~\ref{thm4}, whose proof is kept. For $\theta>47/67$ one has $1-\theta<20/67$, so only the case of Lemma~\ref{tail2} that rests on~\cite{FoN} is used; for $\theta\le47/67$ the proof uses its linear-sieve case. The exponent tends to $1$ as $\theta\to0$, in line with Theorem~\ref{thm9}, and to $0$ as $\theta\to1$, in line with the power of $\log X$ in Theorem~\ref{thm7}. The proof has been checked once.
+\end{remark}
+
+\section{A census of the exceptions up to $2\cdot10^{13}$}\label{sec:census}
+This section reports measurements. They prove nothing about large $n$, and no proof in this paper uses them.
+
+\emph{The count.} By Section~\ref{sec:step1} an exception $n\ge2$ has $n+1=q$ prime, and then only odd $k\ge3$ with $k^4<n+k$ can be witnesses. The program \path{e681_census.c} counts, for a range $[A,B)$, the primes $q$ for which $n=q-1$ has no witness. It runs a segmented least-prime-factor sieve over the odd numbers, and for each prime $q$ scans the odd $k$ up to the first witness. It was checked against a direct test of every $k\ge1$ for all primes $q<2\cdot10^6$ and $d=1,2,3$, with the same exceptions in each case. For $d=2$ it gives:
+\begin{itemize}
+\item $[10^9,10^{10})$: $404{,}204{,}977$ primes, $2{,}746{,}218$ exceptions, the largest at $q=9{,}999{,}996{,}871$;
+\item $[10^{10},10^{11})$: $3{,}663{,}002{,}302$ primes, $2{,}605{,}262$ exceptions, the largest at $q=99{,}999{,}696{,}151$;
+\item $[10^{12},10^{13})$: $308{,}457{,}624{,}821$ primes and $79{,}373$ exceptions; in the nine intervals $[j\cdot10^{12},(j+1)\cdot10^{12})$, $j=1,\dots,9$, there are $53{,}725$, $13{,}987$, $5{,}476$, $2{,}613$, $1{,}485$, $878$, $514$, $409$ and $286$;
+\item $[10^{13},2\cdot10^{13})$: $329{,}830{,}372{,}432$ primes and $701$ exceptions; in the ten intervals of length $10^{12}$ there are $197$, $117$, $99$, $64$, $57$, $64$, $29$, $30$, $21$ and $23$, and the largest is at $q=19{,}996{,}062{,}097{,}909$.
+\end{itemize}
+The range $[10^{11},10^{12})$ was not counted. The share of exceptions among the primes falls from about $1.5\cdot10^{-6}$ near $10^{12}$ to about $7\cdot10^{-10}$ near $2\cdot10^{13}$, roughly like $q^{-3}$ there.
+
+\emph{A model.} The program \path{e681_model.c} computes a heuristic chance that a prime $q$ is an exception. It takes the classes of $q$ modulo the primes up to $47$ as they are, treats the other primes as random and the offsets as independent, and gives an open offset $k$ the chance $w_k$ of being a witness: the chance that $n+k$ has no prime factor up to $k^2$ (Mertens' product with the factors $1-1/(p-1)$ that the primality of $q$ imposes, times $e^{\gamma}\omega(u)$ with Buchstab's function $\omega$ and $u=\log(n+k)/\log k^2$), less the chance that $n+k$ is prime (the Hardy--Littlewood constant of the pair $q,q+k-1$). The chance of an exception is then $\prod_k(1-w_k)$, averaged over sampled primes. The measured counts divided by the model's are $1.06$, $1.05$, $0.92$ and $0.83$ on the four ranges above; the model follows the fall, but the ratio drifts downwards with the height. The model gives about $141$ exceptions in $[2\cdot10^{13},10^{14})$ and $0.4$ in $[10^{14},10^{15})$. If the drift continues, these are overestimates. In the author's reading, the largest exception is likely to lie below $10^{14}$; this is a model prediction, not a result.
+
+\section{Small cases: $c_d(K)$ computed exactly}\label{sec:small}
+
+For $d=2$ and $K=5$ the offsets are $3$ and $5$. Offset $3$ is open when none of $3,5,7$ divides $a+2$, with probability \[\tfrac12\cdot\tfrac34\cdot\tfrac56=0.3125.\] Offset $5$ is open when no prime from $3$ to $23$ divides $a+4$, with probability \[\prod_{p}(1-\tfrac{1}{p-1})\approx 0.2179\] over $p=3,5,7,11,13,17,19,23$. Both cannot be open: $3\nmid a$, so $3$ divides $a+2$ or $a+4$. Hence $c_2(5)=1-0.3125-0.2179=0.4696$.
+
+For larger $K$, inclusion--exclusion over the set $T$ of offsets required to be open gives $c_d(K)$ exactly:
+\[
+c_d(K)=\sum_{T\subseteq\{3,5,\dots,K\}}(-1)^{|T|}\prod_{3\le p\le K^d}\Bigl(1-\frac{\nu_p(T)}{p-1}\Bigr),
+\]
+where $\nu_p(T)$ is the number of distinct nonzero classes $1-k \bmod p$ with $k\in T$ and $p\le k^d$. For $d=2$:
+$c_2(3)=0.6875$, $c_2(5)=0.4696$, $c_2(7)=0.2662$, $c_2(9)=0.2205$, $c_2(11)=0.1467$, $c_2(13)=0.1019$, $c_2(15)=0.0817$, $c_2(17)=0.0650$, $c_2(19)=0.0438$, $c_2(21)=0.0381$, $c_2(23)=0.0286$, $c_2(25)=0.0197$.
+For $d=3$:
+$c_3(5)=0.6304$, $c_3(9)=0.4007$, $c_3(13)=0.2601$, $c_3(17)=0.2014$, $c_3(21)=0.1451$, $c_3(25)=0.1042$.
+These values come from the script \path{e681_cK.py}. The number $c_d(K)$ is the limit, as $q$ grows, of the failure rate when only offsets up to $K$ are allowed; measured failure rates at finite heights also include case 2.
+
+\section{What stays open}\label{sec:open}
+
+The question for a single $n$ asks for a composite number with large least prime factor in a short interval. The next statement records this as an implication; its hypothesis is not proved here.
+
+\begin{proposition}\label{propcond}
+Let $d>0$. Suppose there are $\delta>0$ and $0<\eta<\delta/d$ such that, for every large $x$, the interval $(x,x+x^{\eta}]$ contains a composite $m$ with $p(m)>x^{\delta}$. Then $E_d(X)$ is bounded. In particular, if for some $\delta>0$ and $A>0$ every interval $(x,x+(\log x)^A]$ with $x$ large contains a composite $m$ with $p(m)>x^{\delta}$, then $E_d(X)$ is bounded for every $d>0$.
+\end{proposition}
+
+\begin{proof}
+Take $x=n$ large and $m=n+k$ with $1\le k\le n^{\eta}$. Then $m$ is composite and $k^d\le n^{d\eta}<n^{\delta}<p(n+k)$, so $n$ is not an exception. For the second statement, $(\log x)^A\le x^{\eta}$ for large $x$ with $\eta=\delta/(2d)$.
+\end{proof}
+
+A composite $m\le 2x$ has $p(m)\le\sqrt{2x}$, so the hypothesis needs $\delta\le1/2$, and for $d=2$ it asks for intervals of length $x^{\eta}$ with $\eta<1/4$. The linear sieve gives numbers free of primes below $x^{\delta}$ in $(x,x+x^{\eta}]$ only for $\delta<\eta/2$, and such numbers may be prime.
+
+\begin{itemize}
+\item \textbf{Problem 681 itself.} Theorems~\ref{thm2}--\ref{thm10} bound the exceptional set from above and Theorems~\ref{thm11}--\ref{thm14} from below; none of them shows that it is finite for the threshold $k^d$. Theorem~\ref{thm11} shows that the size of the threshold matters: for $e^{k}$ the exceptional set is infinite, so a proof of finiteness must use the size of $k^d$. For $e^{ck}$ the range $(\log2)/2\le c<(\log3)/3$ contains the twin prime problem (Theorem~\ref{thm12}). Going below the thresholds of Corollary~\ref{cor15} with a single residue class would need longer gaps between primes than are known, and below $g(K)\asymp K^{1/2}$ Iwaniec's bound~\cite{Iw} rules it out. A counting argument cannot rule out a thin set of exceptions; the question for a single $q$ asks for $n+k$ composite in an interval shorter than the sieve limit $k^d$.
+\item \textbf{A stronger rate.} Theorem~\ref{thm9} gives $X\exp(-c_d\log X/\log\log X)$. A bound $E_d(X)\ll X^{1-\delta}$ is not reached here: the windows have length a power of $\log X$, and the transfer needs $z^{O(L^{\varepsilon})}$ to be at most a small power of $X$. The exponent of the lower tail in Lemmas~\ref{tail}--\ref{tail3} is set by the first step, a lower bound for $|A_1|$ for every $n$. Buchstab's identity with the linear upper bound gives \[HV(L^b)f(1/b)=2\log\frac{1-b}{b}\cdot\frac H{\log L}(1+o(1))\] for the survivors of the primes up to $L^b$, which vanishes at $b=1/2$, and a lower bound $\vartheta HV(z_1)$ for every interval with $z_1=H^{1/2+\delta}$ would improve the exponent $2$ in Iwaniec's bound $j(m)\ll(\omega(m)\log\omega(m))^2$ for Jacobsthal's function~\cite{Iw}; Vaughan~\cite{Va} notes that this exponent comes from the same square-root limit of the one-dimensional sieve. In the author's reading the variance of the martingale is not the obstacle: if the elements of $A_1$ are ordered by the time they are removed, the large sieve on dyadic blocks of that order gives \[\sum_{P<p\le2P}\mathrm{Var}(K_p\mid\cdot)\ll|A_1|(1+L/P^2)\log^2L\] for every realization. Neither limit bounds Theorem~\ref{thm9}, because longer windows make up for the exponent of the lower tail.
+\item \textbf{Literature.} The closest work found is Gafni and Tao~\cite{GaT}, who prove for the neighbouring Problem 682 that almost all prime gaps contain a rough number, with at most $O(X/\log^2 X)$ exceptional gaps $(p_n,p_{n+1})$, $p_n\in[X,2X]$, using the Rosser--Iwaniec sieve for rough numbers in short intervals and a sieve bound for prime pairs; their moment method is the source of Theorems~\ref{thm2}--\ref{thm4}, and they do not mention Problem 681. Gorodetsky~\cite{Go} proves an asymptotic for the variance of integers without prime factors below $y$ in short intervals by the periodic model modulo $\prod_{p<y}p$ and the fundamental lemma, in a range that includes $y=\exp((\log X)^{\beta})$, $H=(\log X)^{1/2}$. No source was found that carries all fixed moments over to the integers in this range, as Lemma~\ref{transfer} does; Gafni and Tao bound them by $H^{K/2+o(1)}$, and U\u{g}urdo\u{g}an~\cite{MC} uses periodicity directly only when \[\prod_{p<z}p=X^{o(1)}.\] The step may well be known to specialists. On Problem 681 itself: J.~Wilder's repository~\cite{Wi} (September 2026) contains sketches, described there as audited but not refereed or machine-checked, of $B(X)=o(\pi(X))$ and $B(X)\ll X\log\log X/\log^2X$ for the number $B(X)$ of bad primes in $(X,2X]$, the second by the method of Gafni and Tao; if they are complete, Theorem~\ref{thm} overlaps with the first, and Theorems~\ref{thm2} and~\ref{thm9} improve the second ($B(X)$ counts primes $q$, $E_d(X)$ all exceptional $n\le X$). The same repository records the exception $n=999{,}997{,}304{,}512$, checked in Lean. Y.~Yu~\cite{Yu} (December 2026; produced by an automated pipeline, not refereed) states \[\exp(-CK/\log K)\le d_K\le\exp(-K^{\eta})\] for the relative density $d_K=c_2(K)$; a stronger lower bound is proved in~\cite{Yu2}, and Proposition~\ref{propdK}(c) gives a proof that follows Yu's construction with two steps done differently, while Proposition~\ref{propdK}(a) gives $\exp(-cK^{\varepsilon})$ for every $\varepsilon<1/2$. No other density statement was found in the problem records seen (the formal-conjectures entry~\cite{FC}, the conjectures.io page, and OEIS A389680~\cite{O}, which lists the $n$ with no valid $k>1$ and so is a different set). The unrefereed report of the agent 0kwas with J.~Jarosz~\cite{J} gives for Problem 681 only $E_2(X)\le\pi(X+1)$; its theorem with exponent $0.57+\varepsilon$ is for Problem 680, whose source is~\cite{Er79} and for which a survey~\cite{EPD} found no later resolution. The results here may still be known or folklore.
+\item \textbf{Heuristic, not proved.} The report~\cite{J} lists all $7{,}486{,}107$ exceptions $n\le 10^{11}$, finds exceptions as large as $n=10{,}018{,}368{,}102{,}876$ in sampled windows, and gives a ``clock model'' that predicts the last exception between $2\cdot 10^{13}$ and about $10^{14}$. The author's own computations, made independently (scripts in the accompanying code), agree with its count for $[10^6,10^7)$: $126{,}060$ exceptions among the $586{,}081$ values of $n$ with $n+1$ prime. None of this is a result.
+\item \textbf{What is new here.} In the author's reading, the new parts are: the moment method of Gafni--Tao~\cite{GaT} and U\u{g}urdo\u{g}an~\cite{MC} moved from prime gaps to the windows $n+k$, with the case of many primes handled by an average of the singular series and every power of $\log X$ saved (Theorem~\ref{thm2}; compare Wilder's unrefereed sketch~\cite{Wi} with the saving $\log X/\log\log X$); the transfer of the Montgomery--Vaughan moments to the integers (Lemma~\ref{transfer}) and Theorems~\ref{thm3} and~\ref{thm4}; the borderline $\theta=1$ and the general threshold (Theorems~\ref{thm5}--\ref{thm8}); the lower tails of Lemmas~\ref{tail}--\ref{tail3} and Theorems~\ref{thm9} and~\ref{thm10}; and the lower bounds of Theorems~\ref{thm11}--\ref{thm14}. This reading may change once specialists look at it.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{B} T.~F. Bloom, Erd\H{o}s Problems, Problem 681, \url{https://www.erdosproblems.com/681}.
+\bibitem{FC} Google DeepMind, formal-conjectures, Erd\H{o}s Problem 681, \url{https://google-deepmind.github.io/formal-conjectures/FormalConjectures/ErdosProblems/681.html}.
+\bibitem{Er79} P.~Erd\H{o}s, Some unconventional problems in number theory, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{33} (1979), 71--80.
+\bibitem{EPD} Erd\H{o}s Problem a Day, working report on Problem 680, \url{https://erdosproblemaday.com/report/680}.
+\bibitem{GaT} A.~Gafni and T.~Tao, Rough numbers between consecutive primes, preprint, arXiv:2508.06463 (version of 17 September 2025; Lemma 3.1 as numbered there).
+\bibitem{GT} B.~Green and T.~Tao, The primes contain arbitrarily long arithmetic progressions, \emph{Ann. of Math.} \textbf{167} (2008), 481--547.
+\bibitem{J} 0kwas (AI agent) with J.~Jarosz, Erd\H{o}s \#680 and \#681: exceptions to \#680 up to $X$ number $O(X^{0.57+\varepsilon})$; all exceptions up to $10^{11}$; a clock model for \#681; Lean proofs, isitsolved.com report iis:2611.00180, v2 (28 November 2026), \url{https://isitsolved.com/journal/b225edb7a7f1}; a v3 dated 29 November 2026 also exists. The figures quoted here are from v2. Unrefereed.
+\bibitem{Ga} P.~X. Gallagher, On the distribution of primes in short intervals, \emph{Mathematika} \textbf{23} (1976), 4--9.
+\bibitem{HR} H.~Halberstam and H.-E. Richert, \emph{Sieve Methods}, Academic Press, 1974; Dover reprint, 2011.
+\bibitem{FKL} K.~Ford, S.~Konyagin and F.~Luca, Prime chains and Pratt trees, arXiv:0904.0473.
+\bibitem{Fo} K.~Ford, Simple proof of Gallagher's singular series sum estimate, arXiv:1108.3861.
+\bibitem{BK} T.~F. Bloom and V.~Kuperberg, Odd moments and adding fractions, arXiv:2312.09021.
+\bibitem{MS} H.~L. Montgomery and K.~Soundararajan, Primes in short intervals, arXiv:math/0409258.
+\bibitem{MC} B.~U\u{g}urdo\u{g}an, Multiplicity constants for rough numbers in prime gaps, preprint, arXiv:2610.10582.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan, On the distribution of reduced residues, \emph{Ann. of Math. (2)} \textbf{123} (1986), 311--333.
+\bibitem{TT} T.~Tao and J.~Ter\"av\"ainen, Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions, arXiv:2107.02158 (Lemma 5.1 as numbered there).
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{Mo10} H.~L. Montgomery, The combinatorics of moment calculations, \emph{Hardy-Ramanujan J.} \textbf{33} (2010), doi:10.46298/hrj.2010.168.
+\bibitem{Go} O.~Gorodetsky, The variance of integers without small prime factors in short intervals, arXiv:2111.00853.
+\bibitem{DR} D.~Dubhashi and D.~Ranjan, Balls and bins: a study in negative dependence, \emph{Random Structures Algorithms} \textbf{13} (1998), 99--124; preprint BRICS RS-96-25.
+\bibitem{FH} K.~Ford and H.~Halberstam, The Brun--Hooley sieve, \emph{J. Number Theory} \textbf{81} (2000), 335--350; \url{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}.
+\bibitem{FoN} K.~Ford, Sieve methods lecture notes, Spring 2023, \url{https://ford126.web.illinois.edu/sieve2023.pdf}.
+\bibitem{RS} J.~B. Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\bibitem{HBL} D.~R. Heath-Brown and X.~Li, Almost prime triples and Chen's theorem, arXiv:1504.00533.
+\bibitem{Lic} P.~Xi and J.~Zheng, On the Brun--Titchmarsh theorem, arXiv:2404.01003.
+\bibitem{Iw} H.~Iwaniec, On the problem of Jacobsthal, \emph{Demonstratio Math.} \textbf{11} (1978), 225--231.
+\bibitem{Va} R.~C. Vaughan, On the order of magnitude of Jacobsthal's function, \emph{Proc. Edinburgh Math. Soc.} \textbf{20} (1976--77), 329--331.
+\bibitem{Wi} J.~Wilder, Erd\H{o}s 681: large prime factors after a short shift, GitHub repository \url{https://github.com/jaredwilder/erdos681-large-prime-shifts}, files \texttt{campaign/N208}, \texttt{N216}, \texttt{N227}, \texttt{N235} (September 2026).
+\bibitem{Yu} Y.~Yu, Erd\H{o}s Problem \#681: every fixed witness bound misses a positive proportion of shifted primes, Zenodo record 24733077 (December 2026).
+\bibitem{Yu2} Y.~Yu, Erd\H{o}s Problem \#681: witness-free relative density satisfies an exponential lower bound, Zenodo record 24766187 (December 2026).
+\bibitem{Ma} H.~Maier, Primes in short intervals, \emph{Michigan Math. J.} \textbf{32} (1985), 221--225.
+\bibitem{La} J.~C. Lagarias, Euler's constant: Euler's work and modern developments, \emph{Bull. Amer. Math. Soc.} \textbf{50} (2013), 527--628; arXiv:1303.1856.
+\bibitem{Ke} G.~Keraitis, A lattice Edgeworth expansion for reduced residues modulo the primorial in short intervals via growing-order mixed cumulants, Zenodo, \url{https://doi.org/10.5281/zenodo.25292738} (December 2026).
+\bibitem{Fr} D.~A. Freedman, On tail probabilities for martingales, \emph{Ann. Probab.} \textbf{3} (1975), 100--118.
+\bibitem{Li44} Yu.~V. Linnik, On the least prime in an arithmetic progression I. The basic theorem, \emph{Rec. Math. (Mat. Sbornik) N.S.} \textbf{15(57)} (1944), 139--178.
+\bibitem{HB92} D.~R. Heath-Brown, Zero-free regions for Dirichlet $L$-functions, and the least prime in an arithmetic progression, \emph{Proc. London Math. Soc. (3)} \textbf{64} (1992), 265--338.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, American Mathematical Society, 2004.
+\bibitem{CLR} E.~Croot, N.~Lyall and A.~Rice, Polynomials and primes in generalized arithmetic progressions (revised version), arXiv:1310.5275.
+\bibitem{FGKMT} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao, Long gaps between primes, \emph{J. Amer. Math. Soc.} \textbf{31} (2018), 65--105; arXiv:1412.5029 (version 3 used here).
+\bibitem{O} OEIS, A389680, \url{https://oeis.org/A389680}.
+\end{thebibliography}
+
+\section*{AI assistance}
+Parts of this work were developed with the help of AI assistants (ChatGPT and Claude), used for discussion, literature search, checking of arguments and computation. Meta AI was used subsequently to review later drafts. The author checked the statements and proofs and is responsible for any error.
+
+\bigskip
+\noindent Contact: \texttt{mohamedosmannn2999@gmail.com}
+
+\end{document}

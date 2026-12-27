@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\theoremstyle{plain}
+\emergencystretch=3em
+\title{Erd\H{o}s Problem 681, II: lower tails for reduced residues and the rate at $\theta=1$}
+\author{Mohamed Osman\\Independent Researcher}
+\date{Working draft, 27 December 2026 --- not yet reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We continue Paper~I on Erd\H{o}s Problem 681, which asks whether every large $n$ has some $k$ with $n+k$ composite and $p(n+k)>k^2$, $p(m)$ being the least prime factor of $m$. Let $S$ be the number of reduced residues modulo $\prod_{p\le H}p$ in an interval of $H$ integers at a random shift. We prove a stretched-exponential lower tail for $S$, $\Pr(S\le\vartheta\lambda)\le\exp(-cH^{\varepsilon})$ for every $\varepsilon<1/2$, where $\lambda$ is the mean. For the density $c_d(K)$ of the classes with no witness $k\le K$ this gives $c_d(K)\le\exp(-K^{1/2-o(1)})$, and, following a construction of Yu, $c_2(K)\ge\exp(-CK(\log\log K)^2/((\log K)^2\log\log\log K))$; we also show that the moments of $S$ of order $H^{\alpha}$ are of the order of $\lambda$, so that Gaussian moment bounds fail from that order on. With a periodic model, negative association and the Brun--Hooley sieve of Ford and Halberstam, we prove that the number of $n\le X$ with no $k$ such that $n+k$ is composite and $p(n+k)>e^{ck}$ is $O(X(\log X)^{-e^{-\gamma}/c+\varepsilon})$, with one or two more factors $(\log X)^{-1}$ for $c<\log2$. Paper~III uses the lower tails for Problem 681 itself.
+\end{abstract}
+
+\section{The statement}\label{sec:statementII}
+
+For Erd\H{o}s Problem 681~\cite{B} we keep the notation of Paper~I~\cite{PI}. Let $p(m)$ denote the least prime factor of $m$ and fix $d>0$. Call $n$ \emph{$d$-good} if there is $k\ge1$ with $n+k$ composite and $p(n+k)>k^d$. For a nondecreasing $g:\mathbb N\to[0,\infty)$ let $E_g(X)$ be the number of $n\le X$ for which no $k\ge1$ has $n+k$ composite and $p(n+k)>e^{g(k)}$, and write $E_d$, $E^{\exp}_\theta$ and $E^{\mathrm{lin}}_c$ for $E_g$ with $g(k)=d\log k$, $k^\theta$ and $ck$; so $E_d(X)$ counts the $n\le X$ that are not $d$-good. Paper~I shows that $E_d(X)\ll X/(\log X)^A$ for every $A$ (Theorem~I.2), that the same holds for $E^{\exp}_\theta(X)$ with $\theta<1$ (Theorem~I.4), and that $E^{\exp}_1(X)=o(X)$ (Theorem~I.5). Results of the other papers are cited as Theorem~I.2, Theorem~III.1 and so on, meaning Theorem~2 of Paper~I.
+
+At $\theta=1$ a power of $\log X$ is still saved:
+
+\begin{theorem}\label{thm7}
+(a) For every $\varepsilon>0$, \[E^{\exp}_1(X)\ll_\varepsilon X(\log X)^{-e^{-\gamma}+\varepsilon},\] where $e^{-\gamma}=0.5614\ldots$ (b) More generally, for fixed $c>0$ and every $\varepsilon>0$, \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-e^{-\gamma}/c+\varepsilon}.\] (c) If $(\log3)/3\le c<\log2$, then \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-1-e^{-\gamma}/c+\varepsilon},\] and if $(\log2)/2\le c<(\log3)/3$, then \[E^{\mathrm{lin}}_c(X)\ll_{c,\varepsilon}X(\log X)^{-2-e^{-\gamma}/c+\varepsilon}.\]
+\end{theorem}
+
+Theorem~\ref{thm7} is proved in Section~\ref{sec:pthm7}. Section~\ref{sec:tail} proves the lower tails for reduced residues (Lemmas~\ref{tail}--\ref{tail3}) and Proposition~\ref{propdK} on the density $c_d(K)$ of Paper~I. Paper~III~\cite{PIII} uses these tails for the exceptions of Problem 681 itself, and Paper~IV~\cite{PIV} gives lower bounds for the exponential thresholds. Numerical checks of several statements are in the accompanying code; no proof uses them.
+
+\section{A rate at $\theta=1$: proof of Theorem~\ref{thm7}}\label{sec:pthm7}
+
+The second-moment argument of Section~I.10 cannot give a power of $\log X$: Chebyshev's inequality bounds $\Pr(N=0)$ by about $1/\mathbb{E}N$, and $\mathbb{E}N$ grows only like the logarithm of the number of offsets. The proof below replaces it by a conditional product bound. The idea is to separate the primes up to $L$, which can divide several of the numbers $n+1,\dots,n+L$, from the larger primes, each of which divides at most one of them.
+
+\begin{lemma}\label{model}
+For $L\ge3$ let $n$ be uniform modulo $\prod_{p<e^L}p$, and let $N_L$ be the number of $k\le L$ such that no prime $p<e^k$ divides $n+k$. Then $\Pr(N_L=0)\le L^{-e^{-\gamma}+o(1)}$ as $L\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F$ be the information $n \bmod p$ for the primes $p\le L$, and let $A$ be the set of $k\le L$ such that no prime $p\le L$ with $p<e^k$ divides $n+k$; it is determined by $\mathcal F$. Given $\mathcal F$, the residues of $n$ modulo the primes $p>L$ are independent and uniform. For each such $p$, the indicators $X_{p,k}=1[p\mid n+k]$, $k\le L$, $p<e^k$, contain at most one $1$, because two of the numbers $n+k$ differ by less than $L<p$. Adding the slack variable $1-\sum_kX_{p,k}$ gives $0$-$1$ variables with sum exactly $1$, which are negatively associated by~\cite[Lemma 9]{DR}; so are the $X_{p,k}$ alone, being a subfamily. A union of independent negatively associated families is negatively associated, and functions of disjoint sets of them that are all nondecreasing (or all nonincreasing) are again negatively associated~\cite[Proposition 8]{DR}; for negatively associated variables, \[\mathbb{E}\prod f_i\le\prod\mathbb{E}f_i\] for nondecreasing $f_i\ge0$ of single variables~\cite[Lemma 4]{DR}. The offset $k\in A$ is closed exactly when $C_k=\max_{L<p<e^k}X_{p,k}=1$, and these $C_k$ are nondecreasing functions of disjoint sets of the $X_{p,k}$. Hence
+\[
+\Pr(N_L=0\mid\mathcal F)=\Pr(C_k=1\ \forall k\in A\mid\mathcal F)\le\prod_{k\in A}(1-u_k)\le\exp\Bigl(-\sum_{k\in A}u_k\Bigr),\qquad u_k=\prod_{L<p<e^k}\Bigl(1-\frac1p\Bigr).
+\]
+By Mertens' theorem $u_k=(1+O(1/\log L))\log L/k$ for $\log L<k\le L$.
+
+Now fix $\varepsilon>0$ and cut $(L^{\varepsilon},L]$ into intervals $I=(a,(1+\varepsilon)a]$, leaving out the last, shorter piece. For $k>\log L$ we have $k\in A$ exactly when $\gcd(n+k,P_L)=1$, $P_L=\prod_{p\le L}p$, and $n \bmod P_L$ is uniform. So the count $\Sigma_I$ of $k\in A\cap I$ is the number of reduced residues modulo $P_L$ in an interval of length $|I|$ at a random shift, with mean \[\lambda_I=|I|\varphi(P_L)/P_L\gg L^{\varepsilon}/\log L.\] The Montgomery--Vaughan bound (Section~I.9: uniform in the modulus, and here $P_L/\varphi(P_L)\ll\log L\le|I|$) gives, for every fixed $s$,
+\[
+\Pr\bigl(\Sigma_I<(1-\varepsilon)\lambda_I\bigr)\le(\varepsilon\lambda_I)^{-2s}\,\mathbb{E}(\Sigma_I-\lambda_I)^{2s}\ll_{s,\varepsilon}\lambda_I^{-s}\ll L^{-\varepsilon s/2}.
+\]
+There are $O_\varepsilon(\log L)$ intervals. Outside these events,
+\[
+\sum_{k\in A}u_k\ \ge\ (1-\varepsilon)\log L\sum_I\frac{(1-\varepsilon)\lambda_I}{(1+\varepsilon)a}\ \ge\ (1-\varepsilon)^4\log L\cdot\frac{\varphi(P_L)}{P_L}\,\log L^{1-\varepsilon}=(1+O(\varepsilon))\,e^{-\gamma}\log L,
+\]
+by Mertens' theorem $\varphi(P_L)/P_L\sim e^{-\gamma}/\log L$. Here $\varepsilon$ is small enough; the left-out last piece and the rounding of the interval ends change $\sum_I|I|/a$ by $O(\varepsilon\log L)$, a loss of $O(\varepsilon)$ in the exponent, which is the $O(\varepsilon)$ written above. Hence \[\Pr(N_L=0)\le L^{-(1+O(\varepsilon))e^{-\gamma}}+O_{s,\varepsilon}(L^{-\varepsilon s/2}\log L),\] and taking $s>2/\varepsilon$ proves the lemma.
+\end{proof}
+
+
+We first prove the weaker exponent \[c_0=e^{-\gamma}/(1+e^{-\gamma})=0.3595\ldots,\] where the case of a prime $n+k$ is bounded crudely, and then remove that loss.
+
+\emph{Proof of Theorem~\ref{thm7} with the exponent $c_0$.} Fix $\eta\in(0,1)$, let $L=\lfloor(\log X)^{1-\eta}\rfloor$, and count the exceptional $n\in[X,2X)$. Write $x_k(n)=1$ when no prime $p<e^k$ divides $n+k$. If $n$ is exceptional, every $k\le L$ has $x_k(n)=0$ or $n+k$ prime, so
+\[
+1[n\text{ exceptional}]\le\prod_{k\le L}\bigl(1-x_k(n)\bigr)+\sum_{k\le L}1[n+k\text{ prime}].
+\]
+The last sum contributes $\ll LX/\log X\le X(\log X)^{-\eta}$. For the product use Bonferroni's inequality \[\prod_k(1-x_k)\le\sum_{j\le 2m}(-1)^je_j(x)\le\prod_k(1-x_k)+e_{2m+1}(x),\] where $e_j$ is the $j$-th elementary symmetric function, and $2m+1$ is the least odd integer at least $e^2(\log L)^2$.
+
+Each term of \[\sum_{j\le2m}(-1)^je_j\] is a sum over sets $T$ of at most $2m$ offsets of the proportion of $n\in[X,2X)$ with $x_k(n)=1$ for all $k\in T$. We compare it with its value in the periodic model of Lemma~\ref{model}, which by the Chinese remainder theorem is \[W(T)=\prod_{p<z}(1-\omega(p)/p),\] $z=e^L$, where $\omega(p)$ is the number of distinct classes $-k \bmod p$ with $k\in T$ and $p<e^k$. Because the dimension $|T|$ grows with $X$, we do not use the fundamental lemma in the form of~\cite{TT}, whose dependence on the dimension is not stated, but the explicit Brun--Hooley inequality of Ford and Halberstam~\cite[Section 3, Theorem]{FH}. For a partition of the primes below $z$ into blocks $\mathcal P_j$ and even integers $k_j$, it gives
+\begin{gather*}
+(1-E)\,XW(T)-R-R'\ \le\ S\ \le\ XW(T)e^{E}+R,\\
+E=\sum_j\frac{L_j^{k_j+1}e^{L_j}}{(k_j+1)!},\qquad L_j=-\sum_{p\in\mathcal P_j}\log\Bigl(1-\frac{\omega(p)}p\Bigr),
+\end{gather*}
+where $S$ is the number of $n\in[X,2X)$ with $x_k(n)=1$ for all $k\in T$ and $R,R'$ are the sums (11) and (14) of~\cite{FH}: sums of $|r_d|$ over $d=d_1d_2\cdots$ with \[d_j\mid\prod_{p\in\mathcal P_j}p\] and at most $k_j$ prime factors in each block, except that in $R'$ one block has exactly $k_\ell+1$. The theorem is stated in~\cite{FH} for a sequence $\mathcal A$ and the condition $(a,P)=1$, but by the remark at the end of~\cite[Section 3]{FH} (due to Filaseta) all its inequalities hold for any finite set with a set $\mathcal A_p$ attached to each prime $p$; here $\mathcal A_p$ is the set of $n\in[X,2X)$ with $p\mid n+k$ for some $k\in T$ with $p<e^k$, and for squarefree $d$ the $n$ lying in $\mathcal A_p$ for every $p\mid d$ number $X\omega(d)/d+r_d$ with $|r_d|\le\omega(d)$. No other hypothesis is needed and no constant is hidden; the same inequalities are Theorems 2.3 and 3.2 of Ford's notes~\cite{FoN}. (If $\omega(p)=p$ for some $p$, possible only for $p\le|T|$, both $S$ and $W(T)$ vanish.) Take the blocks $[z^{2^{-j}},z^{2^{1-j}})$, about $\log\log z$ of them, and every $k_j=K_0$, the least even integer at least $(\log\log X)^4$. With $\kappa=|T|\le 2m\ll(\log\log X)^2$, each block has \[L_j\le\Lambda=2\kappa\log(2\kappa)+3\kappa:\] the at most $2\kappa$ primes $p\le2\kappa$ give at most $\log p\le\log(2\kappa)$ each, since $1-\omega(p)/p\ge1/p$; the primes $p>2\kappa$ in a block $[y,y^2)$ give at most \[\sum(\kappa/p+\kappa^2/p^2)\le\kappa(\log2+1)+\kappa,\] by Mertens' theorem in explicit form. Since $K_0\ge e^2\Lambda$, every term of $E$ is at most $e^{\Lambda-K_0}$, so \[E\le\exp(-\tfrac12(\log\log X)^4).\] Since $|r_d|\le\omega(d)$, the Corollary (24)--(25) of~\cite{FH} bounds the remainders: \[XW(T)\bigl(1-E-\eta_*-\eta_*zE\bigr)\le S\le XW(T)\bigl(e^E+\eta_*\bigr)\] with \[\eta_*=\bigl(\prod_jz_j^{k_j}\bigr)X^{-1}W(T)^{-2},\] where $z_j$ is the top of the $j$-th block. Here \[\prod_jz_j^{K_0}\le z^{2K_0}=\exp\bigl(2K_0(\log X)^{1-\eta}\bigr)=X^{o(1)}\] and \[W(T)\ge(\log z)^{-\kappa}e^{-O(\kappa)}=X^{-o(1)}\] (when $W(T)>0$: the primes $p\le2\kappa$ give factors at least $1/p$, with product at least $e^{-\theta(2\kappa)}=e^{-O(\kappa)}$, and the primes $2\kappa<p<z$ give $-\log(1-\omega(p)/p)\le\kappa/p+\kappa^2/p^2$, which add up to at most $\kappa\log\log z+O(\kappa)$), so $z\eta_*\le X^{-1/2}$. Hence each proportion $S/X$ equals \[W(T)\bigl(1+O(\exp(-\tfrac12(\log\log X)^4))+O(X^{-1/2})\bigr).\] There are at most $L^{2m}=\exp(O((\log\log X)^3))$ sets $T$, so the total transfer error is $O((\log X)^{-A})$ for every $A$. In the periodic model,
+\[
+\mathbb{E}\sum_{j\le2m}(-1)^je_j(x)\le\Pr(N_L=0)+\mathbb{E}\,e_{2m+1}(x).
+\]
+Given $\mathcal F$, the open indicators $x_k=1-C_k$, $k\in A$, are nonincreasing functions of disjoint sets of the negatively associated variables of the proof of Lemma~\ref{model}, and~\cite[Lemma 4]{DR} holds with the same proof for nonnegative nonincreasing functions; so \[\mathbb{E}\,e_{2m+1}(x)\le\mathbb{E}\,e_{2m+1}(u1_A)\le M^{2m+1}/(2m+1)!\] with \[M=\sum_{k\le L}\min(1,u_k)\le(1+o(1))(\log L)^2,\] which is at most \[(eM/(2m+1))^{2m+1}\le e^{-(1-o(1))(2m+1)}\le L^{-A}.\] With Lemma~\ref{model} this gives
+\[
+E^{\exp}_1(2X)-E^{\exp}_1(X)\ll X\bigl(L^{-e^{-\gamma}+o(1)}+(\log X)^{-\eta}\bigr)=X\bigl((\log X)^{-(1-\eta)e^{-\gamma}+o(1)}+(\log X)^{-\eta}\bigr).
+\]
+The choice $\eta=e^{-\gamma}/(1+e^{-\gamma})$ balances the two exponents at $c_0$, and summing over dyadic ranges gives the bound $X(\log X)^{-c_0+\varepsilon}$. \qed
+
+\emph{Removing the loss from the prime case.} The term \[\sum_k1[n+k\text{ prime}]\] counted every $n$ with a prime among $n+1,\dots,n+L$, although an exceptional $n$ must in addition have every other offset closed. Let $\Pi(n)$ be the set of $k\le L$ with $n+k$ prime. If $n$ is exceptional, every open offset lies in $\Pi(n)$. Hence, for any fixed $J\ge1$,
+\[
+1[n\text{ exceptional}]\le\sum_{j<J}\ \sum_{\substack{U\subseteq[1,L]\\|U|=j}}1[n+k\text{ prime }\forall k\in U]\prod_{k\in[1,L]\setminus U}\bigl(1-x_k(n)\bigr)+1\bigl[|\Pi(n)|\ge J\bigr],
+\]
+taking $U=\Pi(n)$ when $|\Pi(n)|<J$. The last term is at most \[\sum_{|U|=J}1[n+k\text{ prime }\forall k\in U],\] which the tuple sieve~\cite[Lemma 5.1]{FKL} and Gallagher's theorem bound by \[\ll_JL^JX/(\log X)^J\le X(\log X)^{-J\eta},\] as in Section~I.8.
+
+For the other terms put $y=X^{\delta}$ with $\delta=1/(5K_0+5)$, and replace ``$n+k$ prime'' by the weaker ``no prime $p<y$ divides $n+k$'' (valid since $n+k>y$). Then use Bonferroni's inequality on the product over $[1,L]\setminus U$ as before. Each resulting term counts the $n\in[X,2X)$ for which $n+k$, $k\in U$, has no prime factor below $y$ and $n+k$, $k\in T$, has none below $e^k$; the Ford--Halberstam inequality, with the same blocks continued up to $y$ and the same $k_j=K_0$, transfers it to the periodic model modulo $\prod_{p<y}p$ with the same errors: the blocks above $z$ have dimension at most $J$, and now \[\prod_jz_j^{K_0}\le y^{2K_0}<X^{2/5},\] so again $z\eta_*$, with $y$ in place of $z$, is at most $X^{-1/2}$. In the periodic model, Lemma~\ref{model2} below gives for each $U$
+\[
+\Pr\bigl(G_U\text{ and }N_{L,U}=0\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}(x_{\notin U})\bigr]\le\Pr(G_U)\,L^{-e^{-\gamma}+o(1)},
+\]
+where $G_U$ is the event that no prime $p<y$ divides $n+k$ for $k\in U$, and $N_{L,U}$ counts the open offsets outside $U$. Here \[\Pr(G_U)=\prod_{p<y}(1-\nu_U(p)/p)\ll_j\mathfrak S(U)(\log y)^{-j},\] and \[\sum_{|U|=j}\mathfrak S(U)\ll_jL^j\] by Gallagher's theorem. So the terms with $|U|=j$ contribute
+\[
+\ll_j X\Bigl(\frac{L}{\delta\log X}\Bigr)^jL^{-e^{-\gamma}+o(1)}=X(\log X)^{-j\eta+o(1)}L^{-e^{-\gamma}+o(1)},
+\]
+since $1/\delta\ll(\log\log X)^4$. Altogether
+\[
+E^{\exp}_1(2X)-E^{\exp}_1(X)\ll_J X\bigl((\log X)^{-(1-\eta)e^{-\gamma}+o(1)}+(\log X)^{-J\eta}\bigr).
+\]
+Taking $\eta=\varepsilon$ and $J>1/\varepsilon$, and summing over dyadic ranges, proves Theorem~\ref{thm7}(a). \qed
+
+\begin{lemma}\label{model2}
+Fix $j\ge0$. Let $y\ge e^L$, let $n$ be uniform modulo $\prod_{p<y}p$, let $U\subseteq[1,L]$ with $|U|=j$, and define $G_U$, $N_{L,U}$ and $x_k$ as above. Then, uniformly in $U$ and $y$, \[\Pr(G_U\text{ and }N_{L,U}=0)\le\Pr(G_U)L^{-e^{-\gamma}+o(1)}\] and \[\mathbb{E}[1_{G_U}e_r(x_{\notin U})]\le\Pr(G_U)\bigl((1+o(1))e(\log L)^2/r\bigr)^r.\]
+\end{lemma}
+
+\begin{proof}
+If $\Pr(G_U)=0$ there is nothing to prove. Condition on $G_U$. The residues of $n$ modulo different primes stay independent; modulo a prime $p$ with $L<p<y$ the residue is uniform among the $p-j$ classes left by $G_U$; the $j$ excluded classes are the $-k'$, $k'\in U$, which are distinct and differ from every $-k$ with $k\notin U$, since $p$ exceeds every difference. So for $k\notin U$ the indicators $1[p\mid n+k]$ still contain at most one $1$ for each $p$, and $\Pr(p\mid n+k)=1/(p-j)$. The proof of Lemma~\ref{model} then goes through with $u_k$ replaced by \[u'_k=\prod_{L<p<e^k}(1-1/(p-j))=u_k(1+O(j/L)),\] and with the counts $\Sigma_I^U$ of offsets outside $U$, which satisfy $\Sigma_I-j\le\Sigma_I^U\le\Sigma_I$; so $\Sigma_I^U<(1-\varepsilon)\lambda_I$ implies $\Sigma_I<(1-\varepsilon/2)\lambda_I$ for large $L$, since $j$ is fixed and $\lambda_I\to\infty$. The only other change is the distribution of $n \bmod P_L$, which is now uniform on the classes allowed by $G_U$. Its probability of any event is at most the unconditional one divided by \[\prod_{p\le L}(1-\nu_U(p)/p)\gg_j(\log L)^{-j},\] so the bound $L^{-\varepsilon s/2}$ for the rare events becomes $L^{-\varepsilon s/2}(\log L)^{j}$, which is still negligible. The bound for $e_r$ follows in the same way as before, since $u'_k\le u_k(1+O(j/L))$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm7}(b).} Fix $c>0$ and replace $e^k$ by $e^{ck}$ throughout: $x_k(n)=1$ when no prime $p\le e^{ck}$ divides $n+k$ (with $\le$, to match the definition of $E^{\mathrm{lin}}_c$; $e^{ck}$ can be a prime when $c=(\log p)/k$), the periodic model is taken modulo $\prod_{p<e^{cL}}p$, so $z=e^{cL}$, and in Lemmas~\ref{model} and~\ref{model2} the closing probabilities are \[u_k=\prod_{L<p\le e^{ck}}(1-1/p),\] with $u_k=1$ when $e^{ck}\le L$. By Mertens' theorem $u_k=(1+O(1/\log L))\log L/(ck)$ for $(\log L)/c<k\le L$, and for $k>(\log L)/c$ every prime $p\le L$ is below $e^{ck}$, so again $k\in A$ exactly when $\gcd(n+k,P_L)=1$. The intervals $I\subseteq(L^{\varepsilon},L]$ lie in this range for large $L$, and outside the rare events of the proof of Lemma~\ref{model}
+\[
+\sum_{k\in A}u_k\ge(1+O(\varepsilon))\,\frac{e^{-\gamma}}c\log L,
+\]
+so $\Pr(N_L=0)\le L^{-e^{-\gamma}/c+o(1)}$, and the same holds in Lemma~\ref{model2}. Next, \[M=\sum_{k\le L}\min(1,u_k)\le(\log L)/c+1+(1+o(1))(\log L)^2/c,\] so we take $2m+1$ the least odd integer at least $e^2\max(1,1/c)(\log L)^2$; then $\kappa\le2m\ll_c(\log\log X)^2$, the choice $k_j=K_0$ still satisfies $K_0\ge e^2\Lambda$, and \[\prod_jz_j^{K_0}\le z^{2K_0}=\exp(2cK_0(\log X)^{1-\eta})=X^{o(1)}.\] Nothing else in the two proofs uses the size of the threshold. Hence
+\[
+E^{\mathrm{lin}}_c(2X)-E^{\mathrm{lin}}_c(X)\ll_{c,J}X\bigl((\log X)^{-(1-\eta)e^{-\gamma}/c+o(1)}+(\log X)^{-J\eta}\bigr),
+\]
+and taking \[\eta=\min(1/2,\,c\varepsilon/(2e^{-\gamma})),\] so that the loss $\eta e^{-\gamma}/c$ in the exponent is at most $\varepsilon/2$, and $J>(1+e^{-\gamma}/c)/\eta$, and summing over dyadic ranges proves Theorem~\ref{thm7}(b). For $c<(\log 2)/2$ it is weaker than Theorem~IV.2(a), and for $c\ge(\log3)/3$ it is to be compared with the lower bound $X^{1-o(1)}$ of Theorem~IV.3. \qed
+
+\emph{Proof of Theorem~\ref{thm7}(c).} Let $F=\{1\}$ if $(\log3)/3\le c<\log2$ and $F=\{1,3\}$ if $(\log2)/2\le c<(\log3)/3$, and $r=|F|$. Every exceptional $n\ge2$ has $F\subseteq\Pi(n)$. Indeed $e^{c}<2$, so no prime closes the offset $1$, and $n+1$ is prime; then $n$ is even, so $n+3$ is odd, and in the second case $e^{3c}<3$, so no prime closes the offset $3$, and $n+3$ is prime. Hence in the decomposition of the proof of part (a), with $U=\Pi(n)$ when $|\Pi(n)|<J$, only the sets $U\supseteq F$ occur, with $r\le|U|=j<J$. Their terms are bounded as before by \[X\,L^{-e^{-\gamma}/c+o(1)}\sum_{U\supseteq F,|U|=j}\Pr(G_U),\] by Lemma~\ref{model2} with $e^{ck}$ in place of $e^k$, and \[\Pr(G_U)\ll_j\mathfrak S(U)(\log y)^{-j}.\] It remains to show
+\[
+\sum_{\substack{U\subseteq[1,L],\ U\supseteq F\\|U|=j}}\mathfrak S(U)\ll_jL^{j-r}.
+\]
+For $j=1$ the only set is $U=F=\{1\}$ and $\mathfrak S(U)=1$, so let $j\ge2$. For a prime $p$ not dividing \[\Delta(U)=\prod_{h<h'\in U}(h'-h)\] we have $\nu_U(p)=j$ and $(1-j/p)(1-1/p)^{-j}\le1$; for $p\mid\Delta(U)$ the factor is at most $(1-1/p)^{-j}$. So \[\mathfrak S(U)\le\prod_{h<h'}g(h'-h)\] with $g(m)=(m/\varphi(m))^j$, and by the inequality of arithmetic and geometric means \[\mathfrak S(U)\le s^{-1}\sum_{h<h'}g(h'-h)^s\] with $s=\binom j2$. A pair of elements of $F$ gives a constant, and a pair with at least one element outside $F$ gives, after summing that element over $[1,L]$, at most \[2\sum_{m\le L}(m/\varphi(m))^{js}\ll_jL,\] since $m/\varphi(m)$ has bounded moments; the other $j-r-1$ free elements give a factor $L$ each. This proves the bound. With $\log y=\delta\log X$ and $1/\delta\ll(\log\log X)^4$, the terms with $|U|=j$ contribute
+\[
+\ll_jX\Bigl(\frac{L}{\delta\log X}\Bigr)^{j-r}(\delta\log X)^{-r}L^{-e^{-\gamma}/c+o(1)}\le X(\log X)^{-r-(1-\eta)e^{-\gamma}/c+o(1)},
+\]
+and the term with $|\Pi(n)|\ge J$ is $\ll X(\log X)^{-J\eta}$ as before. Taking $\eta$ as in part (b) and $J>(r+1+e^{-\gamma}/c)/\eta$ proves part (c). \qed
+
+\begin{remark}
+The Brun--Hooley inequality is used in the form displayed above, which is that of~\cite[Section 3]{FH}; the negative association properties are Lemma 4, Proposition 8 and Lemma 9 (the zero-one lemma) of the journal version of~\cite{DR}. No lower bound $E^{\exp}_1(X)\gg X(\log X)^{-C}$ is proved here.
+\end{remark}
+
+\section{A lower tail for reduced residues}\label{sec:tail}
+
+The only probabilistic input in Lemma~\ref{model} that is not exponentially strong is the lower tail of the number of offsets coprime to $P_L$, for which Section~\ref{sec:pthm7} used Montgomery--Vaughan moments and obtained only a power of $L$. The following lemma gives a stretched exponential bound. It gives the first proof of Theorem~III.1 in Section~III.2; the stronger Lemma~\ref{tail2} below gives the second.
+
+\begin{lemma}\label{tail}
+Fix $0<\varepsilon\le1/40$. Let $L$ be large, let $n$ be uniform modulo $P_L=\prod_{p\le L}p$, let $I$ be an interval of $H$ integers with $L/2\le H\le L$, and let $S$ be the number of $k\in I$ with $\gcd(n+k,P_L)=1$, with mean \[\lambda=H\prod_{p\le L}(1-1/p).\] Then
+\[
+\Pr(S\le\lambda/2)\le\exp\bigl(-c\,\varepsilon\,L^{\varepsilon}/\log L\bigr)
+\]
+for an absolute constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+Put $z_1=L^{\varepsilon}$, \[V_1=\prod_{p<z_1}(1-1/p)\] and \[\Pi=\prod_{z_1\le p\le L}(1-1/p),\] so that $\lambda=HV_1\Pi$ and $\Pi\ge\varepsilon/2$ by Mertens' theorem.
+
+\emph{Primes below $z_1$: a bound for every $n$.} Let $A_1$ be the set of $k\in I$ with \[\gcd(n+k,\prod_{p<z_1}p)=1.\] The numbers $n+k$, $k\in I$, form a sequence of $H$ consecutive integers; for squarefree $d$ the number divisible by $d$ is $H/d+r_d$ with $|r_d|\le1$. Apply the Corollary (24)--(25) of~\cite{FH} with $\omega(p)=1$, the blocks $[z_1^{2^{-j}},z_1^{2^{1-j}})$, the lowest one starting at $2$, and $k_j=14+2(j-1)$. Each block has $L_j<1.7$. A block whose lower end $y$ is below $4$ lies in $[2,16)$, so \[L_j\le-\sum_{p<16}\log(1-1/p)<1.66.\] A block $[y,y^2)$ with $y\ge4$ has, by the explicit Mertens bounds \[e^{-\gamma}(1-1/\log^2x)/\log x<\prod_{p\le x}(1-1/p)<e^{-\gamma}(1+1/(2\log^2x))/\log x\] for $x>1$ of Rosser and Schoenfeld~\cite[Theorem 7]{RS},
+\[
+L_j\le\log2+\log\frac{1+1/(2\log^2y)}{1-1/(4\log^2y)}\le\log2+\log\frac{1+1/(2\log^24)}{1-1/(4\log^24)}<1.07.
+\]
+So, as in~\cite[Section 4]{FH}, $E\le e^{3.4}\,1.7^{15}/15!<10^{-6}$; and \[\prod_jz_j^{k_j}=z_1^{32}\le L^{0.8},\] so $\eta\le L^{0.8}H^{-1}V_1^{-2}$ and $z_1\eta\to0$. Hence, for every $n$ and all large $L$, \[(1-2\cdot10^{-5})HV_1\le|A_1|\le(1+2\cdot10^{-5})HV_1.\]
+
+\emph{Primes in $[z_1,L]$: a martingale.} Fix the residues of $n$ modulo the primes below $z_1$; the residues modulo $p_1<p_2<\dots<p_m$, the primes in $[z_1,L]$, stay independent and uniform. Let $A_i$ be the set of $k\in A_{i-1}$ with $p_i\nmid n+k$, and $K_i=|A_{i-1}|-|A_i|$. Given the first $i-1$ residues, each element of $A_{i-1}$ is removed with probability $1/p_i$, so $\mathbb{E}[K_i\mid\cdot]=|A_{i-1}|/p_i$. Hence \[Z_i=|A_i|/\prod_{j\le i}(1-1/p_j)\] is a martingale with $Z_0=|A_1|$ and $Z_m=S/\Pi$. Its increments \[D_i=(|A_{i-1}|/p_i-K_i)/\prod_{j\le i}(1-1/p_j)\] satisfy \[-D_i\le K_i/\Pi\le(H/p_i+1)/\Pi\le b:=3L^{1-\varepsilon}/\varepsilon,\] since the removed elements lie in one class modulo $p_i$. Their conditional variances satisfy
+\[
+\mathbb{E}[D_i^2\mid\cdot]\le\frac{\mathbb{E}[K_i^2\mid\cdot]}{\Pi^2}\le\frac{(H/p_i+1)\,|A_1|/p_i}{\Pi^2},\qquad\sum_i\mathbb{E}[D_i^2\mid\cdot]\le\sigma^2:=\frac{4|A_1|}{\varepsilon^2}\Bigl(\frac{2H}{z_1}+\log\frac{e^2}{\varepsilon}\Bigr),
+\]
+using $K_i\le H/p_i+1$, $|A_{i-1}|\le|A_1|$ and \[\sum_{p\ge z_1}1/p^2\le2/z_1.\] If $S\le\lambda/2$ then $Z_m\le HV_1/2$, so $Z_0-Z_m\ge t:=0.49\,HV_1$. Freedman's inequality~\cite[Theorem 1.6]{Fr} says that a martingale with increments at most $1$ and predictable quadratic variation $V$ satisfies \[\Pr(S_n\ge a\text{ and }V_n\le v\text{ for some }n)\le\exp(-a^2/(2(v+a))).\] Applied to $-Z_i/b$, whose increments are at most $1$ and whose conditional variances add up to at most $\sigma^2/b^2$, with $a=t/b$ and $v=\sigma^2/b^2$, it gives
+\[
+\Pr(S\le\lambda/2)\le\exp\Bigl(-\frac{t^2}{2(\sigma^2+bt)}\Bigr).
+\]
+(The standard form with $bt/3$ in place of $bt$ is stronger; the weaker one is enough.)
+Here \[\sigma^2\le9HV_1L^{1-\varepsilon}/\varepsilon^2\] and \[bt\le1.5HV_1L^{1-\varepsilon}/\varepsilon,\] so the exponent is at least \[0.01\,\varepsilon^2HV_1/L^{1-\varepsilon}.\] Since $H\ge L/2$ and $V_1\gg1/(\varepsilon\log L)$, this is $\gg\varepsilon L^{\varepsilon}/\log L$. Averaging over the residues below $z_1$ proves the lemma.
+\end{proof}
+
+
+The exponent $\varepsilon\le1/40$ in Lemma~\ref{tail} comes only from the first step, which asks the primes below $z_1$ to leave almost exactly $HV_1$ survivors for every $n$. The martingale needs much less: any fixed positive proportion of $HV_1$. A sieve lower bound of the expected order then allows $z_1$ up to a fixed power of $L$ near the sieving limit.
+
+\begin{lemma}\label{tail2}
+Fix $0<\varepsilon<1/2$. There are $\vartheta=\vartheta_\varepsilon>0$ and $c_\varepsilon>0$ such that, with $L$, $n$, $I$, $H$, $S$ and $\lambda$ as in Lemma~\ref{tail},
+\[
+\Pr(S\le\vartheta\lambda)\le\exp\bigl(-c_\varepsilon L^{\varepsilon}/\log^2L\bigr)
+\]
+for all large $L$. For $\varepsilon<20/67$ one may take $\vartheta=4\cdot10^{-6}$.
+\end{lemma}
+
+\begin{proof}
+Put $z_1=L^{\varepsilon}$, \[V_1=\prod_{p<z_1}(1-1/p)\] and \[\Pi=\prod_{z_1\le p\le L}(1-1/p),\] so $\lambda=HV_1\Pi$ and $\Pi\ge\varepsilon/2$. For every $n$, the set $A_1$ of $k\in I$ with $n+k$ free of primes below $z_1$ has $|A_1|\ge2\vartheta HV_1$. For $\varepsilon<20/67$, with $\vartheta=4\cdot10^{-6}$, this follows from the lower bound of Ford's notes~\cite[Theorem 3.3]{FoN} in dimension $\kappa=1$, applied with $z<z_1$ so close to $z_1$ that no prime lies in $[z,z_1)$, so that exactly the primes below $z_1$ are sifted, \[S(\mathcal A,z)\ge0.00001\,XV(z)-\sum_{d\mid P(z),\,d\le z^{3.35}}|r_d|\] for $z$ large, applied to the $H$ consecutive integers $n+k$, $k\in I$, with $g(p)=1/p$, $X=H$ and $|r_d|\le1$. Condition (\(\Omega\)) of~\cite{FoN} holds with $\kappa=1$ and an absolute $B$ by Mertens' theorem, and the remainder sum is at most \[z_1^{3.35}\le L^{3.35\varepsilon}=o(HV_1)\] because $3.35\varepsilon<1$; so \[|A_1|\ge(10^{-5}-o(1))HV_1\ge2\vartheta HV_1.\] For $\varepsilon<1/2$ it is the lower bound of the Rosser--Iwaniec linear sieve, \cite[Theorem 11.12]{FI} in the form quoted in~\cite[Section 3.1]{HBL}: there are $\lambda_d^-$, supported on squarefree $d\mid P(z_1)$ with $d\le D$, equal to $\mu(d)$ or $0$, with \[\sum_{d\mid m}\lambda^-_d\le\sum_{d\mid m}\mu(d)\] for $m\mid P(z_1)$ and \[\sum_d\lambda^-_dh(d)\ge(f(s)+O((\log D)^{-1/6}))\prod_{p<z_1}(1-h(p))\] for $s=\log D/\log z_1\ge2$, under the condition \[\prod_{w\le p<z}(1-h(p))^{-1}\le(1+L_0/\log w)\log z/\log w\] for $z\ge w\ge2$, which $h(p)=1/p$ satisfies with an absolute constant $L_0$ by Mertens' theorem. Summing over the $n+k$, $k\in I$, gives $|A_1|\ge HV_1(f(s)-o(1))-D$. Take \[s=s_\varepsilon=\frac12(2+1/\varepsilon),\] so $2<s<1/\varepsilon$ and \[D=z_1^{s}=L^{(1+2\varepsilon)/2}=o(HV_1);\] since $f(s)>0$ for $s>2$: $f(s)=2e^{\gamma}\log(s-1)/s$ for $2\le s\le4$, and $f$ increases to $1$ (see the definition of $F$ and $f$ in~\cite{Lic}), this gives $|A_1|\ge2\vartheta HV_1$ with $\vartheta=f(s_\varepsilon)/5$. Now run the martingale of Lemma~\ref{tail} from $Z_0=|A_1|$. If $S\le\vartheta\lambda$ then $Z_m=S/\Pi\le\vartheta HV_1\le Z_0/2$, so $Z_0-Z_m\ge t:=\vartheta HV_1$. The increments satisfy \[-D_i\le b=3L^{1-\varepsilon}/\varepsilon\] as before, and with $|A_{i-1}|\le H$ in place of $|A_{i-1}|\le|A_1|$ the conditional variances add up to at most \[\sigma^2=9H^2/(\varepsilon^2z_1)\le9HL^{1-\varepsilon}/\varepsilon^2\] for large $L$. Since \[\sigma^2\ge9H\cdot\frac L2L^{-\varepsilon}/\varepsilon^2,\] the ratio $bt/\sigma^2$ is at most \[\frac23\vartheta\varepsilon V_1\to0,\] so $bt\le\sigma^2$, and Freedman's inequality, in the scaled form used for Lemma~\ref{tail}, gives
+\[
+\Pr(S\le\vartheta\lambda)\le\exp\Bigl(-\frac{t^2}{4\sigma^2}\Bigr)\le\exp\Bigl(-\frac{\vartheta^2\varepsilon^2}{36}HV_1^2L^{\varepsilon-1}\Bigr),
+\]
+and $H\ge L/2$, $V_1\gg1/(\varepsilon\log L)$ give the lemma. Averaging over the residues below $z_1$ is not needed, since the first bound holds for every $n$.
+\end{proof}
+
+The case $\varepsilon<20/67$ rests only on~\cite{FoN}, read in full here; $20/67=1/3.35$ is the reciprocal of the sieving constant $f(1)=3.35$ of~\cite[Theorem 3.3]{FoN}. The case $\varepsilon<1/2$ uses the linear sieve, whose sieving limit $\beta(1)=2$ is best possible~\cite[Section 3.1]{FoN}. Beyond $z_1=H^{1/2}$ no lower bound of the expected order for all intervals is available, so $1/2$ is the limit of this lemma.
+
+The proofs of Lemmas~\ref{tail} and~\ref{tail2} bound a removal $K_i$ by the size $H/p_i+1$ of a whole class modulo $p_i$, while only the elements of $A_1$ in that class can be removed. For the primes $p_i$ below a small power of $L$ the fundamental lemma bounds that number by a constant times $HV_1/p_i$, and this removes the factor $\log L$ from the exponent. The same martingale also controls the upper tail.
+
+\begin{lemma}\label{tail3}
+Fix $0<\varepsilon<1/2$, and let $L$, $n$, $I$, $H$, $S$, $\lambda$, $z_1=L^{\varepsilon}$, $V_1$ and $A_1$ be as in Lemmas~\ref{tail} and~\ref{tail2}. For all large $L$:
+\begin{enumerate}
+\item[(a)] for every $n$, every prime $p$ with $z_1\le p\le L^{3/5}$ and every class $r\bmod p$, at most $51HV_1/p$ elements of $A_1$ lie in the class $r$, and $|A_1|\le51HV_1$;
+\item[(b)] if $\varepsilon\le1/40$, then \[\Pr(S\le\lambda/2)\le\exp(-5\cdot10^{-6}\varepsilon^2L^{\varepsilon}),\] and $\mathbb{E}\,S^r\le(4\lambda)^r$ for every integer \[1\le r\le2\cdot10^{-6}\varepsilon^2L^{\varepsilon};\]
+\item[(c)] with $\vartheta=\vartheta_\varepsilon$ as in Lemma~\ref{tail2}, \[\Pr(S\le\vartheta\lambda)\le\exp(-2\cdot10^{-5}\vartheta^2\varepsilon^2L^{\varepsilon}).\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $w=\min(z_1,L^{1/100})$ and \[V(w)=\prod_{p<w}(1-1/p).\] The $k\in I$ with $k\equiv r\bmod p$ are $N$ integers, $H/p-1<N<H/p+1$, and the numbers $n+k$ form an arithmetic progression with difference $p$. Since $p\ge z_1\ge w$, every squarefree $d\mid\prod_{p'<w}p'$ is prime to $p$, so the number of these $n+k$ divisible by $d$ is $N/d+r_d$ with $|r_d|\le1$. The upper bound of the Corollary (24)--(25) of~\cite{FH}, with the blocks and the $k_j$ of the proof of Lemma~\ref{tail} and $w$ in place of $z_1$, gives at most $NV(w)(e^E+\eta)$ of them free of primes below $w$, with $E<10^{-6}$ as there and \[\eta\le w^{32}N^{-1}V(w)^{-2}\le4L^{0.32}p\,L^{-1}V(w)^{-2}\le4L^{-0.08}V(w)^{-2}\to0.\] Elements of $A_1$ are free of primes below $w$, so at most $1.001(H/p+1)V(w)\le1.002\,HV(w)/p$ of them lie in the class $r$. By Mertens' theorem \[V(w)/V_1\to\log z_1/\log w=\max(1,100\varepsilon)<50,\] which gives the first bound; the second is the same argument with all of $I$ in place of the class.
+
+(b) and (c) Run the martingale of Lemma~\ref{tail} from $Z_0=|A_1|$, with $\Pi\ge\varepsilon/2$ and $P_0=L^{3/5}$. By (a), $K_i\le51HV_1/p_i$ when $p_i\le P_0$, and $K_i\le H/p_i+1\le2L^{2/5}$ when $p_i>P_0$. Since $HV_1/z_1\ge L^{1-\varepsilon-o(1)}$ and $1-\varepsilon>1/2$, for large $L$ both are at most $51HV_1/z_1$; also $|A_{i-1}|/p_i\le|A_1|/z_1\le51HV_1/z_1$. Hence
+\[
+|D_i|\le\frac{51HV_1}{z_1\Pi}\le b:=\frac{106\,HV_1}{\varepsilon z_1}.
+\]
+For the variances, \[\mathbb{E}[K_i^2\mid\cdot]\le\max K_i\cdot\mathbb{E}[K_i\mid\cdot]\le\max K_i\cdot51HV_1/p_i.\] The primes $p_i\le P_0$ contribute at most \[51^2(HV_1)^2\sum_{p\ge z_1}p^{-2}\le5202(HV_1)^2/z_1,\] and the primes $p_i>P_0$ at most \[102L^{2/5}HV_1\sum_{P_0<p\le L}1/p\le102L^{2/5}HV_1\le(HV_1)^2/z_1\] for large $L$. Dividing by $\Pi^2\ge\varepsilon^2/4$, the conditional variances of the $D_i$ add up to at most \[\sigma^2=21000(HV_1)^2/(\varepsilon^2z_1).\] Freedman's inequality in the form used for Lemma~\ref{tail}, applied to $\pm Z_i/b$, gives for $t=\tau HV_1$
+\[
+\Pr(|Z_m-Z_0|\ge t\text{ in a given direction})\le\exp\Bigl(-\frac{t^2}{2(\sigma^2+bt)}\Bigr)\le\exp\Bigl(-\frac{\tau^2\varepsilon^2z_1}{2(21000+106\tau)}\Bigr),
+\]
+using $bt\le106\tau(HV_1)^2/(\varepsilon^2z_1)$. The last exponent is at least $2.3\cdot10^{-5}\tau^2\varepsilon^2z_1$ for $\tau\le1$ and at least $2.3\cdot10^{-5}\tau\varepsilon^2z_1$ for $\tau\ge1$. Recall $Z_m=S/\Pi$ and $\lambda=HV_1\Pi$.
+
+For (c), $Z_0\ge2\vartheta HV_1$ (proof of Lemma~\ref{tail2}), and $S\le\vartheta\lambda$ forces $Z_0-Z_m\ge\vartheta HV_1$; take $\tau=\vartheta$, which is at most $1/5$ in Lemma~\ref{tail2}. For the lower tail in (b), $Z_0\ge(1-2\cdot10^{-5})HV_1$ (proof of Lemma~\ref{tail}), and $S\le\lambda/2$ forces $Z_0-Z_m\ge0.49HV_1$; take $\tau=0.49$, and \[2.3\cdot10^{-5}\cdot0.49^2>5\cdot10^{-6}.\] For the moments in (b), $Z_0\le(1+2\cdot10^{-5})HV_1$, so for an integer $j\ge3$ the event $S\ge j\lambda$ forces \[Z_m-Z_0\ge\frac{j-1}2HV_1;\] with $\tau=(j-1)/2\ge1$ its probability is at most $\exp(-c(j-1)z_1)$, $c=1.15\cdot10^{-5}\varepsilon^2$. Splitting according to $S/\lambda<3$ or $j\le S/\lambda<j+1$,
+\[
+\mathbb{E}\Bigl(\frac S\lambda\Bigr)^r\le3^r+\sum_{j\ge3}(j+1)^re^{-c(j-1)z_1}.
+\]
+If $r\le cz_1/4$, then \[r\log(j+1)\le\frac{cz_1}4(j-1)\] for $j\ge3$, so the sum is at most \[\sum_{j\ge3}e^{-\frac34c(j-1)z_1}\le1\] for large $L$, and \[\mathbb{E}S^r\le(3^r+1)\lambda^r\le(4\lambda)^r.\] The bounds hold for every choice of the residues below $z_1$, hence unconditionally.
+\end{proof}
+
+By (b), \[\mathbb{E}\binom Sr\le\mathbb{E}S^r/r!\le(4e\lambda/r)^r\] for \[1\le r\le2\cdot10^{-6}\varepsilon^2L^{\varepsilon}.\] Also \[S\le|A_1|\le51HV_1\le102\lambda/\varepsilon\] for every $n$ by (a), so \[\mathbb{E}\binom Sr\le(102e\lambda/(\varepsilon r))^r\] for every $r\ge1$; this weaker bound, with no restriction on $r$, could replace the moments of (b) below at the cost of constants.
+
+The tail of Lemma~\ref{tail3}(c) also gives a rate for the density $c_d(K)$ of Section~I.3, much stronger than Lemma~I.9.
+
+\begin{proposition}\label{propdK}
+Fix $d>0$ and $0<\varepsilon<1/2$, and let $K$ be odd and large. Put $H=(K+1)/2$, let $I$ be the set of the $H$ integers $k$ with $K/2<k\le K$, and, for $n$ uniform among the classes modulo $P_H=\prod_{p\le H}p$ with $\gcd(n+1,P_H)=1$, let $S$ be the number of $k\in I$ with $\gcd(n+k,P_H)=1$. When $K^d\ge H$, this is the law of $a-1\bmod P_H$ for $a$ uniform among the reduced classes modulo $M$.
+\begin{enumerate}
+\item[(a)] $c_d(K)\le\exp(-c\,K^{\varepsilon})$ with $c=c(d,\varepsilon)>0$; moreover \[c_d(K)\le\exp\bigl(-K^{1/2}e^{-C(\log K)^{5/6}}\bigr)\] for $d\ge2$, with an absolute $C$.
+\item[(b)] Let $d=2$, and let $b_K$ be the probability that no offset $k\in I$ is open. There are absolute constants $C,c>0$ such that
+\[
+\mathbb{E}\,e^{-CS}\le b_K\le\mathbb{E}\,e^{-cS};
+\]
+in particular \[\exp(-C'K/\log K)\le b_K\le\Pr(S<t)+e^{-ct}\] for every $t\ge1$, with an absolute $C'$.
+\item[(c)] For every $d\ge2$, $c_d(K)\ge c_2(K)\ge\exp(-C''T)$, where $C''$ is absolute and
+\[
+T=\frac{K(\log\log K)^2}{(\log K)^2\log\log\log K}.
+\]
+\item[(d)] Let $n$ be uniform modulo $P_H$, without the condition on $n+1$, and let $S$ be as above. For every fixed $0<\alpha<1$ there is $\delta_\alpha>0$ such that, for large $K$ and every $j\ge H^{\alpha}$,
+\[
+\delta_\alpha\lambda\le\bigl(\mathbb{E}|S-\lambda|^{2j}\bigr)^{1/(2j)}\le408\lambda\qquad\text{and}\qquad\Pr\bigl(S\le(1-\delta_\alpha)\lambda\bigr)\ge\exp(-H^{\alpha}).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+An offset that is closed for some $d$ is closed for every larger $d$, so $A_K$ grows with $d$ and $c_d(K)$ increases with $d$; for (a) we may therefore assume $d\ge2$, so that $K^d>H$. Write $n=a-1$. For each prime $p\le K^d$ the class of $n$ modulo $p$ is uniform among the $p-1$ classes other than $-1$, independently in $p$. The law of $n \bmod P_H$ is therefore the uniform law conditioned on an event of probability \[V=\prod_{p\le H}(1-1/p)\gg1/\log K.\]
+
+Let $\lambda=HV$ and let $A$ be the set of $k\in I$ with $\gcd(n+k,P_H)=1$, so $S=|A|$. By Lemma~\ref{tail3}(c) with $L=H$, applied to the uniform law and divided by $V$, \[\Pr(S\le\vartheta\lambda)\le V^{-1}\exp(-c'H^{\varepsilon})\] with $\vartheta=\vartheta_\varepsilon$ and $c'=c'(\varepsilon)>0$.
+
+An offset $k\in A$ is closed exactly when some prime $p$ with $H<p\le k^d$ divides $n+k$ (so it is open if $k^d\le H$). When $k^d>H$, every $k\in I\setminus A$ is closed, by a prime $p\le H<k^d$. Condition on $n\bmod P_H$; the classes modulo the primes $H<p\le K^d$ stay independent and uniform among the $p-1$ allowed classes. Two elements of $I$ differ by less than $H<p$, so for each such $p$ the indicators $X_{p,k}=1[p\mid n+k]$, $k\in A$, $p\le k^d$, contain at most one $1$. As in the proof of Lemma~\ref{model}, these variables are negatively associated~\cite[Lemma 9 and Proposition 8]{DR}, and the closing indicators $C_k=\max_pX_{p,k}$ are nondecreasing functions of disjoint sets of them, so~\cite[Lemma 4]{DR} gives
+\[
+\Pr(\text{every }k\in A\text{ closed}\mid n\bmod P_H)\le\prod_{k\in A}\Pr(C_k=1)\le\Bigl(1-\prod_{H<p\le K^d}\Bigl(1-\frac1{p-1}\Bigr)\Bigr)^{S}\le(1-c_3)^S,
+\]
+with $c_3=c_3(d)>0$ by Mertens' theorem, since the product tends to $\min(1,1/d)$. Averaging over $n\bmod P_H$ proves the upper bound in (b), with $e^{-c}=1-c_3$ for $d=2$, and the bound $b_K\le\Pr(S<t)+e^{-ct}$ follows by splitting according to $S<t$ or $S\ge t$. For (a), an element of $A_K$ has no open offset, so
+\[
+c_d(K)\le\Pr(S\le\vartheta\lambda)+(1-c_3)^{\vartheta\lambda}\le V^{-1}e^{-c'H^{\varepsilon}}+e^{-c_3\vartheta\lambda},
+\]
+and $\lambda\gg K/\log K$.
+
+The lower bounds use the following fact. Let $\mathcal P$ be a set of primes $p>K$, let the classes of $n$ modulo the $p\in\mathcal P$ be independent, each uniform among the $p-1$ classes other than $-1$, let $B\subseteq[2,K]$ be a fixed set of $s\ge1$ offsets, and suppose that \[\sum_{p\in\mathcal P}1/(p-1)\ge2c_0\] with $c_0>0$ and that $s/(p-1)\le c_0$ for $p\in\mathcal P$. Then
+\[
+\Pr(\text{every }k\in B\text{ has some }p\in\mathcal P\text{ dividing }n+k)\ge(\rho/e)^s,\qquad\rho=1-e^{-c_0}.
+\]
+Indeed, since a prime $p>K$ divides at most one $n+k$ and $-k\not\equiv-1\bmod p$, each $p\in\mathcal P$ hits each $k\in B$ with probability exactly $1/(p-1)$. Cut $\mathcal P$ into $s$ disjoint groups $G_1,\dots,G_s$ with \[\sum_{p\in G_i}1/(p-1)\ge c_0/s\] (fill them one after another; each term is at most $c_0/s$, so each group overshoots by at most $c_0/s$ and the total $2c_0$ suffices). Order the primes of each group, and let $X_i$ be the offset hit by the first prime of $G_i$ that hits $B$, if there is one. The group $G_i$ hits $B$ with probability \[1-\prod_{p\in G_i}(1-s/(p-1))\ge1-e^{-c_0}=\rho,\] and given that, $X_i$ is uniform on $B$ by symmetry; the groups are independent. If every group hits $B$ and $X_1,\dots,X_s$ are distinct, every $k\in B$ is hit, and this has probability at least $\rho^s s!/s^s\ge(\rho/e)^s$.
+
+For the lower bound in (b), condition on $n\bmod P_H$ with $S=s\ge1$, and take $B=A$ and $\mathcal P$ the primes in $(K^{3/2},K^2/4]$. Each exceeds $H$, does not divide $k-1$ for $k\in I$, and satisfies $p\le k^2$ for every $k\in I$; by Mertens' theorem $\sum1/(p-1)$ over them tends to $\log\frac43>2c_0$ with $c_0=1/8$, and $s/(p-1)\le K^{-1/2}$. A hit by such a prime closes the offset, and closing is not undone by the other primes. So \[b_K\ge\mathbb{E}(\rho/e)^S=\mathbb{E}e^{-CS}\] with $C=1-\log\rho$, the term being $1$ when $S=0$. By Jensen's inequality $b_K\ge e^{-C\,\mathbb{E}S}$, and $\mathbb{E}S\ll K/\log K$: for $k\in I$, \[\Pr(\gcd(n+k,P_H)=1)=V^{-1}\prod_{p\le H}(1-\nu_{\{1,k\}}(p)/p)\le2V\,(k-1)/\varphi(k-1),\] and \[\sum_{k\le K}(k-1)/\varphi(k-1)\ll K.\]
+
+For (c) we follow the construction of Y.~Yu~\cite{Yu2}: the shifts of the prime offsets are sifted by the middle primes, the small offsets are repaired by reserved primes, and the remaining offsets are covered by the primes in $(K,K^{6/5}]$. The parameters below are essentially his. Two steps are carried out differently: the classes modulo the middle primes are random, and the remaining prime offsets are counted in mean by Mertens' theorem and Jensen's inequality, where~\cite{Yu2} fixes these classes and counts the survivors with the Selberg upper-bound sieve; and the final covering uses the first-hit argument above, where~\cite{Yu2} counts injections of the survivors into the covering primes. Let $d=2$ and write $\ell_1=\log K$, $\ell_2=\log\log K$, $\ell_3=\log\log\log K$,
+\[
+w=\ell_1^{12},\qquad z=K^{\ell_3/(20\ell_2)},\qquad y=K/\ell_1^3,\qquad T=\frac{K\ell_2^2}{\ell_1^2\ell_3}.
+\]
+We fix the classes of $n$ modulo some primes and let the others be random. First, for the integers $k$ with $w<k\le K^{3/5}$, in increasing order, choose a prime $P_k\in(k^{7/5},2k^{7/5})$ not chosen before; this is possible for large $K$, since that interval contains more than $k$ primes. Let $\mathcal R$ be the set of the $P_k$, and require $n\equiv-k\bmod P_k$; this class is allowed since $P_k>k$, and it closes $k$ since $P_k\le2k^{7/5}\le k^2$. Here \[\sum_{p\in\mathcal R}1/p\le\sum_{k>w}k^{-7/5}\le3w^{-2/5},\] and every $p\in\mathcal R$ lies in $(w,2K^{21/25})$. Second, require $n\equiv0\bmod p$ for every prime $p\le w$ and every prime $p\in(z,y]\setminus\mathcal R$. These conditions have probability at least \[\exp(-\sum_{k\le K^{3/5}}\log(2k^{7/5})-\theta(y))\ge\exp(-2K^{3/5}\log K-2y)=e^{-o(T)}.\]
+
+Every $k\in[2,w]$ is now closed, by a prime factor $p\le k\le k^2$, and every $k\in(w,K^{3/5}]$ is closed by $P_k$. An offset $k\in(K^{3/5},K]$ not yet closed has no prime factor in $[2,w]\cup((z,y]\setminus\mathcal R)$, so one of three things holds. (i) $k$ has a prime factor in $\mathcal R$; there are at most \[K\sum_{p\in\mathcal R}1/p\le3K\ell_1^{-24/5}\] such $k$. (ii) Every prime factor of $k$ is at most $z$; by Rankin's method with $\sigma=1-\eta$, $\eta=5\ell_2/\ell_1$, the number of $z$-smooth $k\le K$ is at most \[K^{\sigma}\prod_{p\le z}(1-p^{-\sigma})^{-1},\] and since $p^{\eta}-1\le\eta e^{\eta\log z}\log p$ for $p\le z$, $e^{\eta\log z}=e^{\ell_3/4}$ and \[\sum_{p\le z}\log p/p\le\log z,\] this is at most \[K\ell_1^{-5}\exp(\ell_2+O(1)+\tfrac14\ell_2^{1/4}\ell_3)\le K\ell_1^{-4+o(1)}.\] (iii) $k$ has a prime factor $p>y$; then $k=pm$ with $m<K/y=\ell_1^3<w$, and $m$ has no prime factor below $w$, so $m=1$ and $k$ is a prime in $(y,K]$. In cases (i) and (ii) there are $o(T)$ offsets in all.
+
+Third, let the classes modulo the primes in $(w,z]\setminus\mathcal R$ be random. For a prime $k\in(y,K]$, the class $-k$ is excluded modulo $p$ only when $p\mid k-1$, and \[\sum_{p>w,\,p\mid k-1}1/p\le\ell_1/(w\log w)=o(1);\] so, by Mertens' theorem, the probability that no prime in $(w,z]\setminus\mathcal R$ divides $n+k$ is at most
+\[
+\exp\Bigl(-\sum_{w<p\le z}\frac1p+\sum_{p\in\mathcal R}\frac1p+o(1)\Bigr)\le\frac{2\log w}{\log z}=\frac{480\,\ell_2^2}{\ell_1\ell_3}
+\]
+for large $K$. Let $B$ be the set of offsets in $[2,K]$ not yet closed and $S'=|B|$. Then \[\mathbb{E}S'\le\pi(K)\cdot480\ell_2^2/(\ell_1\ell_3)+o(T)\le C_0T,\] and $S'\le2K/\log K$ always. Finally, take $\mathcal P$ the primes in $(K,K^{6/5}]$: each satisfies $p\le k^2$ for every $k\in B$, since $B\subseteq(K^{3/5},K]$, the sum of $1/(p-1)$ over them tends to $\log\frac65>2c_0$ with $c_0=1/16$, and $S'/(p-1)\le2/\log K\le c_0$. Their classes are independent of the classes used so far. By the fact above and Jensen's inequality, every offset in $[2,K]$ is closed with probability at least \[e^{-o(T)}\,\mathbb{E}(\rho/e)^{S'}\ge e^{-o(T)}e^{-(1-\log\rho)C_0T}\ge e^{-C''T}.\] This proves $c_2(K)\ge e^{-C''T}$, and $c_d(K)\ge c_2(K)$ for $d\ge2$ as in the proof of (a). The weaker lower bound $\exp(-CK/\log K)$, stated in~\cite{Yu}, has a simpler proof of the same kind: fix $n\equiv0$ modulo every $p\le K^{3/4}$ and close the primes in $(K^{3/4},K]$ by the primes in $(K,K^{3/2}]$.
+\end{proof}
+
+By (b), for $d=2$ the probability $b_K$ is the Laplace transform $\mathbb{E}e^{-cS}$ of $S$, up to the constant in the exponent: closing $s$ survivors by the primes above $H$ costs only $e^{-O(s)}$. So the limit $\varepsilon<1/2$ in (a) comes only from the lower tail of Lemma~\ref{tail3}(c), and along this route an improvement of (a) needs a better lower tail for $S$. By (a) and (c), $\log(1/c_2(K))$ lies between $K^{1/2}e^{-C(\log K)^{5/6}}$ and $C''T$. Part (c) is the theorem of Y.~Yu~\cite{Yu2} (December 2026; produced by an automated pipeline, not refereed).
+
+Part (c) also says how far the lower tail of $S$ is from Gaussian. Since \[c_2(K)\le b_K\le\mathbb{E}'e^{-cS}\le\Pr'(S\le t)+e^{-ct},\] where $'$ refers to the law of $n\bmod P_H$ used in the proof (the uniform law conditioned on an event of probability $V$), the choice $t=2C''T/c$ gives \[\Pr'(S\le t)\ge\frac12e^{-C''T},\] so for the uniform law $\Pr(S\le t)\ge e^{-2C''T}$ for large $K$; note $t=o(\lambda)$. Part (d) shows more: if \[\mathbb{E}(S-\lambda)^{2j}\le(Cj\lambda)^j,\] then \[(\mathbb{E}|S-\lambda|^{2j})^{1/(2j)}\le(Cj\lambda)^{1/2}=o(\lambda)\] for $j=o(\lambda)$, so this Gaussian bound fails at $j=\lceil H^{\alpha}\rceil$ for every fixed $\alpha>0$; a range in which it holds uniformly ends at $j=H^{o(1)}$. In particular it does not hold up to $j\asymp\lambda$, and the moment route to $c_d(K)\le\exp(-cK/\log K)$ is closed, since that bound contradicts (c). The bounds of this kind that are known, those of Montgomery and Vaughan~\cite{MV}, hold for each fixed $j$ with constants that depend on $j$ (see the discussion in~\cite{BK}). G.~Keraitis~\cite{Ke} (December 2026; AI-assisted, not refereed) studies the same $S$ near its mean, with an Edgeworth expansion and cumulant bounds uniform up to order $(\log H)^4$; this gives no tail bound of the strength used here.
+
+\emph{Proof of the second bound in (a).} The lower bound of the linear sieve quoted in the proof of Lemma~\ref{tail2} holds uniformly for $s\ge2$, with an absolute constant in its error term. In that proof take, instead of a fixed $s$, the value $s=2+\delta$ with $\delta=A(\log H)^{-1/6}$, where $A$ is a large absolute constant, $D=H/(\log H)^2$ and $z_1=D^{1/s}$. Since \[f(s)=2e^{\gamma}\log(s-1)/s\ge e^{\gamma}\delta/2\] for large $H$, the main term $f(s)$ exceeds twice the error $O((\log D)^{-1/6})$ of the linear sieve once $A$ is large, and $D=H/(\log H)^2=o(\vartheta HV_1)$, since $\vartheta HV_1\gg H/(\log H)^{7/6}$; so $|A_1|\ge2\vartheta HV_1$ with $\vartheta=e^{\gamma}\delta/10$. The proof of Lemma~\ref{tail3}(c) uses only this lower bound, the class bound (a), valid since $z_1\le L^{3/5}$, and $\Pi\ge\varepsilon/2$, where now $\varepsilon=\log z_1/\log H\ge1/3$; it gives \[\Pr(S\le\vartheta\lambda)\le\exp(-2\cdot10^{-5}\vartheta^2z_1/9).\] As \[\log z_1=\frac12\log H-O((\log H)^{5/6}),\] the proof of (a), in which $\vartheta\lambda\gg K/(\log K)^{7/6}$ is still much larger than $z_1$, gives \[c_d(K)\le\exp\bigl(-K^{1/2}e^{-C(\log K)^{5/6}}\bigr)\] for $d\ge2$, with an absolute $C$.
+
+\emph{Proof of (d).} The argument is the one Maier used for primes in short intervals~\cite{Ma}. Buchstab's function $\omega$ satisfies \[\Phi(x,x^{1/u})\sim\omega(u)x/\log(x^{1/u})\] for fixed $u>1$, where $\Phi(x,y)$ counts the integers $m\le x$ with no prime factor below $y$, and $\omega(u)\to e^{-\gamma}$; Maier~\cite[Lemma 4]{Ma}, as quoted in~\cite[Section 3.6]{La}, showed that $\omega(u)-e^{-\gamma}$ changes sign in every interval $[a-1,a]$, $a\ge2$ (for $\alpha>1/2$ the elementary range $\omega(u)=1/u<e^{-\gamma}$, $e^{\gamma}<u\le2$, suffices). So there is a fixed $u>1/\alpha$ with $\omega(u)<e^{-\gamma}$; put \[\delta=\frac12(1-e^{\gamma}\omega(u))>0\] and $z=H^{1/u}$. Let $m=\min I-1$ and let $\mathcal F$ be the event that $n\equiv-m\bmod p$ for every prime $p\le z$, so \[\Pr(\mathcal F)=\prod_{p\le z}p^{-1}=e^{-\theta(z)}\ge e^{-2z}.\] On $\mathcal F$, an offset $k\in I$ is prime to every $p\le z$ exactly when $k-m\in[1,H]$ is, and the classes modulo the primes in $(z,H]$ stay independent and uniform. Hence
+\[
+\mathbb{E}(S\mid\mathcal F)=\Phi(H,z)\prod_{z<p\le H}\Bigl(1-\frac1p\Bigr)\sim\omega(u)\frac{H}{\log H},\qquad\lambda\sim e^{-\gamma}\frac H{\log H},
+\]
+so \[\mathbb{E}(S\mid\mathcal F)\le(1-\delta)\lambda\] for large $K$. By Jensen's inequality for the conditional law, \[\mathbb{E}|S-\lambda|^{2j}\ge\Pr(\mathcal F)\,|\mathbb{E}(S\mid\mathcal F)-\lambda|^{2j}\ge e^{-2z}(\delta\lambda)^{2j},\] and \[e^{-2z/(2j)}\ge\frac12\] for $j\ge H^{\alpha}$, since $z=H^{1/u}$ and $1/u<\alpha$. For the tail, Markov's inequality gives \[\Pr(S>(1-\delta/2)\lambda\mid\mathcal F)\le(1-\delta)/(1-\delta/2),\] so \[\Pr(S\le(1-\delta/2)\lambda)\ge e^{-2z}\delta/2\ge\exp(-H^{\alpha}).\] Take $\delta_\alpha=\delta/2$. The upper bound holds because $0\le S\le|A_1|\le51HV_1$ for every $n$, by Lemma~\ref{tail3}(a) with $L=H$ and $\varepsilon=1/4$, and $51HV_1\le408\lambda$ since \[\lambda=HV_1\prod_{H^{1/4}\le p\le H}(1-1/p)\ge HV_1/8;\] so $|S-\lambda|\le408\lambda$. This bound for every $n$ also shows that \[(\mathbb E|S-\lambda|^{2j})^{1/(2j)}\asymp_\alpha\lambda\] for $j\ge H^\alpha$: from that range on, the moments see only the deterministic range of $S$.
+
+
+\section{Remarks}\label{sec:remarksII}
+
+The exponent of the lower tail is limited by the first step of Lemmas~\ref{tail}--\ref{tail3}: the linear sieve gives a lower bound of the expected order for every interval only below $z_1=H^{1/2}$, and such a bound for every interval with $z_1=H^{1/2+\delta}$ would improve the exponent $2$ in Iwaniec's bound $j(m)\ll(\omega(m)\log\omega(m))^2$ for Jacobsthal's function~\cite{Iw,Va}. In the author's reading the variance of the martingale is not the obstacle, since the large sieve bounds it for every realization. In the author's reading, the new part of this paper is the stretched-exponential lower tails of Lemmas~\ref{tail}--\ref{tail3}, the upper bound for $c_d(K)$ in Proposition~\ref{propdK}(a), and Theorem~\ref{thm7}.
+
+\begin{thebibliography}{9}
+\bibitem{B} T.~F. Bloom, Erd\H{o}s Problems, Problem 681, \url{https://www.erdosproblems.com/681}.
+\bibitem{FKL} K.~Ford, S.~Konyagin and F.~Luca, Prime chains and Pratt trees, arXiv:0904.0473.
+\bibitem{BK} T.~F. Bloom and V.~Kuperberg, Odd moments and adding fractions, arXiv:2312.09021.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan, On the distribution of reduced residues, \emph{Ann. of Math. (2)} \textbf{123} (1986), 311--333.
+\bibitem{TT} T.~Tao and J.~Ter\"av\"ainen, Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions, arXiv:2107.02158 (Lemma 5.1 as numbered there).
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{DR} D.~Dubhashi and D.~Ranjan, Balls and bins: a study in negative dependence, \emph{Random Structures Algorithms} \textbf{13} (1998), 99--124; preprint BRICS RS-96-25.
+\bibitem{FH} K.~Ford and H.~Halberstam, The Brun--Hooley sieve, \emph{J. Number Theory} \textbf{81} (2000), 335--350; \url{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}.
+\bibitem{FoN} K.~Ford, Sieve methods lecture notes, Spring 2023, \url{https://ford126.web.illinois.edu/sieve2023.pdf}.
+\bibitem{RS} J.~B. Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\bibitem{HBL} D.~R. Heath-Brown and X.~Li, Almost prime triples and Chen's theorem, arXiv:1504.00533.
+\bibitem{Lic} P.~Xi and J.~Zheng, On the Brun--Titchmarsh theorem, arXiv:2404.01003.
+\bibitem{Iw} H.~Iwaniec, On the problem of Jacobsthal, \emph{Demonstratio Math.} \textbf{11} (1978), 225--231.
+\bibitem{Va} R.~C. Vaughan, On the order of magnitude of Jacobsthal's function, \emph{Proc. Edinburgh Math. Soc.} \textbf{20} (1976--77), 329--331.
+\bibitem{Yu} Y.~Yu, Erd\H{o}s Problem \#681: every fixed witness bound misses a positive proportion of shifted primes, Zenodo record 24733077 (December 2026).
+\bibitem{Yu2} Y.~Yu, Erd\H{o}s Problem \#681: witness-free relative density satisfies an exponential lower bound, Zenodo record 24766187 (December 2026).
+\bibitem{Ma} H.~Maier, Primes in short intervals, \emph{Michigan Math. J.} \textbf{32} (1985), 221--225.
+\bibitem{La} J.~C. Lagarias, Euler's constant: Euler's work and modern developments, \emph{Bull. Amer. Math. Soc.} \textbf{50} (2013), 527--628; arXiv:1303.1856.
+\bibitem{Ke} G.~Keraitis, A lattice Edgeworth expansion for reduced residues modulo the primorial in short intervals via growing-order mixed cumulants, Zenodo, \url{https://doi.org/10.5281/zenodo.25292738} (December 2026).
+\bibitem{Fr} D.~A. Freedman, On tail probabilities for martingales, \emph{Ann. Probab.} \textbf{3} (1975), 100--118.
+\bibitem{PI} M.~Osman, Erd\H{o}s Problem 681, I: density zero and moments of reduced residues, working draft, 27 December 2026 (Paper I).
+\bibitem{PIII} M.~Osman, Erd\H{o}s Problem 681, III: a stretched-exponential rate, working draft, 27 December 2026 (Paper III).
+\bibitem{PIV} M.~Osman, Erd\H{o}s Problem 681, IV: infinitely many exceptions for exponential thresholds, working draft, 27 December 2026 (Paper IV).
+\end{thebibliography}
+
+\section*{AI assistance}
+Parts of this work were developed with the help of AI assistants (ChatGPT and Claude), used for discussion, literature search, checking of arguments and computation. Meta AI was used subsequently to review later drafts. The author checked the statements and proofs and is responsible for any error.
+
+\bigskip
+\noindent Contact: \texttt{mohamedosmannn2999@gmail.com}
+
+\end{document}

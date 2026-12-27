@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+
+# compiled programs and run outputs
+code/e681_census
+code/e681_model
+code/*.exe
+code/*.txt
+
+# working files, not part of a release
+REVIEW_*.md
+NOTES_*.md
+COMMIT_MESSAGE.txt
+node_modules/
+package-lock.json

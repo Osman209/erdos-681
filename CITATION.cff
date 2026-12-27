@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem 681: the exceptional set is thin"
+abstract: >-
+  Erdos Problem 681 asks whether every large n has some k with n+k composite and
+  p(n+k) > k^2, where p(m) is the least prime factor of m. This work does not
+  settle it. It proves that for every fixed d the number of n <= X with no k such
+  that n+k is composite and p(n+k) > k^d is O(X exp(-c_d log X / log log X)), and
+  gives upper and lower bounds for the thresholds e^(k^theta) and e^(ck), a
+  stretched-exponential lower tail for reduced residues in short intervals, and an
+  exact count of the exceptions up to 2e13. Research draft, not peer reviewed; no
+  priority is claimed. AI tools were used throughout the work and its review.
+type: software
+authors:
+  - family-names: Osman
+    given-names: Mohamed A.
+    orcid: "https://orcid.org/0009-0004-5912-999X"
+    email: mohamedosmannn2999@gmail.com
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+keywords:
+  - Erdos Problem 681
+  - least prime factor
+  - rough numbers
+  - reduced residues
+  - sieve methods
+preferred-citation:
+  type: report
+  title: "Erdős Problem 681: the exceptional set is thin"
+  authors:
+    - family-names: Osman
+      given-names: Mohamed A.
+      orcid: "https://orcid.org/0009-0004-5912-999X"
+  year: 2026
+  institution:
+    name: Independent researcher

@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\theoremstyle{plain}
+\emergencystretch=3em
+\title{Erd\H{o}s Problem 681, III: a stretched-exponential rate}
+\author{Mohamed Osman\\Independent Researcher}
+\date{Working draft, 27 December 2026 --- not yet reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We continue Papers~I and~II on Erd\H{o}s Problem 681, which asks whether every large $n$ has some $k$ with $n+k$ composite and $p(n+k)>k^2$, $p(m)$ being the least prime factor of $m$. With the lower tails for reduced residues of Paper~II, Bonferroni's inequalities with weights, the Brun--Hooley sieve in the explicit form of Ford and Halberstam and negative association, we prove that for every fixed $d$ the number of $n\le X$ with no $k$ such that $n+k$ is composite and $p(n+k)>k^d$ is $O_d\bigl(X\exp(-c_d\log X/\log\log X)\bigr)$. More precisely, all $n\in[X,2X)$ outside such a set have at least $aL/\log L$ such $k$ in $(L/2,L]$, for a window of length $L=(\delta\log X/\log\log X)^{1/\varepsilon}$ with any $\varepsilon<1/2$. For the condition $p(n+k)>e^{k^\theta}$ with $\theta<1$ the bound is $O(X\exp(-(\log X)^{c}))$, and $O(X\exp(-c_\theta(\log X)^{1-\theta}))$ when $1/2<\theta<1$.
+\end{abstract}
+
+\section{The statement}\label{sec:statementIII}
+
+For Erd\H{o}s Problem 681~\cite{B} we keep the notation of Paper~I~\cite{PI}. Let $p(m)$ denote the least prime factor of $m$ and fix $d>0$. Call $n$ \emph{$d$-good} if there is $k\ge1$ with $n+k$ composite and $p(n+k)>k^d$. For a nondecreasing $g:\mathbb N\to[0,\infty)$ let $E_g(X)$ be the number of $n\le X$ for which no $k\ge1$ has $n+k$ composite and $p(n+k)>e^{g(k)}$, and write $E_d$, $E^{\exp}_\theta$ and $E^{\mathrm{lin}}_c$ for $E_g$ with $g(k)=d\log k$, $k^\theta$ and $ck$; so $E_d(X)$ counts the $n\le X$ that are not $d$-good. Paper~I shows that $E_d(X)\ll X/(\log X)^A$ for every $A$ (Theorem~I.2), that the same holds for $E^{\exp}_\theta(X)$ with $\theta<1$ (Theorem~I.4), and that $E^{\exp}_1(X)=o(X)$ (Theorem~I.5). Results of Papers~I and~II~\cite{PII} are cited as Theorem~I.2, Lemma~II.4 and so on, meaning Theorem~2 of Paper~I.
+
+Lower-tail estimates for reduced residues in short intervals (Lemmas~II.4--II.6) let the method of Theorem~II.1 go back to Problem 681 itself, with a much stronger saving than Theorem~I.2:
+
+\begin{theorem}\label{thm9}
+For every fixed $d>0$ there is $c_d>0$ such that \[E_d(X)\ll_dX\exp\bigl(-c_d\log X/\log\log X\bigr).\] In particular \[E_d(X)\ll_{d,c}X\exp\bigl(-(\log X)^{c}\bigr)\] for every fixed $c<1$. More precisely, for fixed $d>0$ and $0<\varepsilon<1/2$ there are $a,c,\delta>0$, depending on $d$ and $\varepsilon$, such that, with \[L=\lfloor(\delta\log X/\log\log X)^{1/\varepsilon}\rfloor,\] all $n\in[X,2X)$ except $\ll X\exp(-c\log X/\log\log X)$ of them have at least $aL/\log L$ integers $k\in(L/2,L]$ with $n+k$ composite and $p(n+k)>k^d$.
+\end{theorem}
+
+The same method improves Theorem~I.4 from a power of $\log X$ to a stretched exponential.
+
+\begin{theorem}\label{thm10}
+Let $0<\theta<1$ and $s(\theta)=\min(1/2,1-\theta)$. For every fixed $c<s(\theta)/(\theta+s(\theta))$, \[E^{\exp}_\theta(X)\ll_{\theta,c}X\exp\bigl(-(\log X)^{c}\bigr).\] If $1/2<\theta<1$, then \[E^{\exp}_\theta(X)\ll_\theta X\exp\bigl(-c_\theta(\log X)^{1-\theta}\bigr)\] with some $c_\theta>0$.
+\end{theorem}
+
+Theorems~\ref{thm9} and~\ref{thm10} are proved in Sections~\ref{sec:pthm9} and~\ref{sec:pthm10}; they contain Theorems~I.1, I.2 and~I.4. Section~\ref{sec:census} reports an exact count of the exceptions up to $2\cdot10^{13}$ and compares it with a heuristic model; it is a measurement, and no proof uses it.
+
+\section{Proof of Theorem~\ref{thm9}}\label{sec:pthm9}
+
+Since a larger $d$ makes the condition $p(n+k)>k^d$ stronger, $E_d(X)$ increases with $d$, and we may assume $d\ge2$. Put
+\[
+L=\bigl\lfloor(\log X)^{1/3}\bigr\rfloor,\qquad I=\bigl(L-\lceil L/2\rceil,\,L\bigr],\qquad J=\bigl\lfloor L^{1/50}\bigr\rfloor,\qquad z=L^d,
+\]
+and count the exceptional $n\in[X,2X)$. For $k\in I$ write $x_k(n)=1$ when no prime $p\le k^d$ divides $n+k$; an open $k$ with $n+k$ composite gives $p(n+k)>k^d$. Let $\Pi(n)$ be the set of $k\in I$ with $n+k$ prime. As in Section~II.2,
+\[
+1[n\text{ exceptional}]\le\sum_{j<J}\sum_{\substack{U\subseteq I\\|U|=j}}1[n+k\text{ prime }\forall k\in U]\prod_{k\in I\setminus U}\bigl(1-x_k(n)\bigr)+\sum_{\substack{U\subseteq I\\|U|=J}}1[n+k\text{ prime }\forall k\in U].
+\]
+
+\emph{The sieve inputs.} Every count below is the number of $n\in[X,2X)$ for which $n+k$ has no prime factor in a prescribed range for each $k$ in a prescribed set: below $k^d$ for $k\in T$, below $y$ for $k\in U$. We evaluate it with the inequalities of~\cite{FH} (Theorem and Corollary of Section~3, with the remark of Filaseta), exactly as in Section~II.2: $\omega(p)$ is the number of distinct classes $-k \bmod p$ that are excluded, $|r_d|\le\omega(d)$, and, by the Corollary (24)--(25) of~\cite{FH}, the count lies between $XW(1-E-\eta-\eta yE)$ and $XW(e^E+\eta)$, with $W$ its value in the periodic model. If $\omega(p)=p$ for some $p$ (possible only for $p$ at most the number of excluded classes) both the count and $W$ vanish and there is nothing to prove; otherwise $W>0$ and $\eta$ is defined. The primes below $z$ are cut into blocks $[z^{2^{-i}},z^{2^{1-i}})$ with $k_i=K_0$, and the primes in $[z,y)$ into blocks $[y^{2^{-i}},y^{2^{1-i}})\cap[z,y)$ with $k_i=K_1$, where
+\begin{gather*}
+K_0=\text{the least even integer}\ \ge e^4L\log^2L,\qquad K_1=\text{the least even integer}\ \ge\max(e^2\Lambda_J,4L),\\
+y=X^{1/(8K_1)},
+\end{gather*}
+and \[\Lambda_\kappa=2\kappa\log(2\kappa)+3\kappa.\] A set $T$ will have at most $2m+1\le e^2L+2$ elements, so the dimension below $z$ is at most $\kappa_0=e^2L+J+2$ and above $z$ at most $J$. As in Section~II.2 every block below $z$ has $L_i\le\Lambda_{\kappa_0}$ and every block above has $L_i\le\Lambda_J$, so $E\le e^{-K_1/2}\log\log X\le e^{-L}$ for large $X$. Next, \[\prod_iz_i^{k_i}\le z^{2K_0}y^{2K_1}=\exp\bigl(O(L\log^3L)\bigr)X^{1/4},\] and $W\ge X^{-o(1)}$, so $\eta\le X^{-2/3}$. Since $y\le X^{1/32}$, also $\eta yE\le X^{-1/2}$, so the count is $XW(1+O(e^{-L}))+O(X^{1/2}W)$.
+
+\emph{The term with $|\Pi|\ge J$.} Replace ``prime'' by ``no prime factor below $y$'', which is weaker since $n+k>y$, and use only the upper bound. Its periodic value \[W(U)=\prod_{p<y}(1-\nu_U(p)/p)\] is at most $(1+o(1))(C\log L/\log y)^J$: the primes $p>L$ contribute at most \[\prod_{L<p<y}(1-1/p)^J,\] since $\nu_U(p)=J$ there, and the primes $p\le L$ at most $1$. The errors $O(X\eta W(U))$, at most $\binom{|I|}J\le L^J$ of them with $\eta\le X^{-2/3}$, add up to $X^{1/3+o(1)}$. Hence this term is
+\[
+\ll X\binom{|I|}{J}\Bigl(\frac{C\log L}{\log y}\Bigr)^J\le X\Bigl(\frac{8eCK_1L\log L}{J\log X}\Bigr)^J\le X(\log X)^{-J/4}
+\]
+for large $X$, since $K_1=O(L)$ and $\log X\ge L^3$ give \[\frac{8eCK_1L\log L}{J\log X}\ll\frac{\log L}{L^{1+1/50}}\le L^{-0.9}\le(\log X)^{-1/4}\] for large $X$.
+
+\emph{The terms with $|U|=j<J$.} Replace ``prime'' by the event $G_U$ that no prime $p<y$ divides $n+k$, $k\in U$, and \[\prod_{k\in I\setminus U}(1-x_k)\] by Bonferroni's upper bound \[\sum_{t\le2m}(-1)^te_t(x_{I\setminus U}),\] where $2m+1$ is the least odd integer at least $e^2L$. Each term is a count as above, with $|T|=t\le2m$. The relative errors $O(E)\le O(e^{-L})$ are multiplied by at most \[\sum_{T}W(U\cup T)\le2^{|I|}W(U)\le2^LW(U)\] (here $W(U\cup T)\le W(U)$, since adding $T$ only excludes more classes), and the errors $O(X\eta W)$ number at most $2^{L}\binom{L}{j}$; both are negligible. In the periodic model,
+\[
+\mathbb{E}\Bigl[1_{G_U}\sum_{t\le2m}(-1)^te_t(x_{I\setminus U})\Bigr]\le\Pr\bigl(G_U,\ x_k=0\ \forall k\in I\setminus U\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}(x_{I\setminus U})\bigr].
+\]
+Condition on $G_U$ and on the residues modulo the primes $p\le L$. Let $A$ be the set of $k\in I\setminus U$ with $\gcd(n+k,P_L)=1$. For a prime $p$ with $L<p<y$ the residue is uniform among the $p-j$ classes left by $G_U$, and since $p$ exceeds every difference of elements of $I$, the indicators $1[p\mid n+k]$, $k\in I\setminus U$, contain at most one $1$, and $\Pr(p\mid n+k)=1/(p-j)$. By negative association, as in Lemma~II.2,
+\begin{gather*}
+\Pr(x_k=0\ \forall k\in I\setminus U\mid\cdot)\le\prod_{k\in A}(1-u'_k)\le e^{-|A|/(2d^2)},\\
+u'_k=\prod_{L<p\le k^d}\Bigl(1-\frac1{p-j}\Bigr)\ge\prod_{L<p\le L^d}\Bigl(1-\frac2p\Bigr)\ge\frac1{2d^2},
+\end{gather*}
+and, since the $x_k$ are nonincreasing in the same variables (the remark in the proof of Theorem~II.1), \[\mathbb{E}[e_{2m+1}(x)\mid\cdot]\le e_{2m+1}(u'1_A)\le\binom{L}{2m+1}\le(eL/(2m+1))^{2m+1}\le e^{-(2m+1)}\le e^{-L}.\] It remains to bound the probability that $|A|$ is small. Let $\lambda$ be the mean of the number of $k\in I$ with $\gcd(n+k,P_L)=1$, unconditionally; $\lambda\gg L/\log L$. Unconditionally, by Lemma~II.4 with $\varepsilon=1/40$ and the threshold $0.6\lambda$ in place of $\lambda/2$ (the proof is the same with $t=0.39HV_1$), \[\Pr(|A|+j\le0.6\lambda)\le\exp(-cL^{1/40}/\log L).\] Conditioning on $G_U$ at the primes $p\le L$ divides probabilities by at most \[1/\prod_{p\le L}(1-\nu_U(p)/p).\] This is at most $e^{O(j\log L)}$, uniformly in $j$: we may assume $\Pr(G_U)>0$, so $\nu_U(p)\le\min(j,p-1)$; the at most $2j$ primes $p\le2j$ give factors at least $1/p\ge1/L$, and the primes $2j<p\le L$ give $1-\nu_U(p)/p\ge1-j/p\ge e^{-2j/p}$, so the product is at least \[\exp(-2j\log L-2j\sum_{p\le L}1/p)=e^{-O(j\log L)}.\] Moreover $j\log L\le L^{1/50}\log L$, which is negligible against $L^{1/40}/\log L$. So
+\[
+\Pr\bigl(G_U,\ x_k=0\ \forall k\in I\setminus U\bigr)+\mathbb{E}\bigl[1_{G_U}e_{2m+1}\bigr]\le\Pr(G_U)\Bigl(e^{-0.29\lambda/d^2}+e^{-cL^{1/40}/(2\log L)}+e^{-L}\Bigr).
+\]
+Finally \[\sum_{|U|=j}\Pr(G_U)\le\bigl(8eCK_1L\log L/\log X\bigr)^j\le1\] by the same estimate as for the term with $|\Pi|\ge J$, so the terms with $j<J$ together contribute $\ll JX\exp(-cL^{1/40}/(2\log L))$.
+
+\emph{Conclusion.} Altogether
+\[
+E_d(2X)-E_d(X)\ll_dX\bigl(\exp(-c'L^{1/40}/\log L)+(\log X)^{-J/4}\bigr).
+\]
+With $L=\lfloor(\log X)^{1/3}\rfloor$ the two terms are
+\[
+\exp\bigl(-(\log X)^{1/120+o(1)}\bigr)\qquad\text{and}\qquad\exp\bigl(-\tfrac14(\log X)^{1/150+o(1)}\log\log X\bigr);
+\]
+both are at most $\exp(-(\log X)^{1/160})$ for large $X$. Summing over dyadic ranges gives $E_d(X)\ll X\exp(-(\log X)^{1/160})$. \qed
+
+\emph{A second proof, with every exponent below $1$.} The first proof conditions on the set $U$ of prime offsets, and that conditioning forces $J<L^{1/40}$. The following argument avoids it: it bounds the number of open offsets from below and the number of prime offsets from above separately, and it transfers one weighted average instead of the event that all offsets are closed. Because the weighted average has total mass only $e^{O(L^{\varepsilon})}$, the transfer needs relative errors $e^{-O(L^{\varepsilon})}$ rather than $e^{-L}$, and the window may then be much longer than $\log X$. Fix $d\ge2$, $0<\varepsilon<1/2$ and $A>0$ with $\varepsilon A<1$, let $\vartheta$ and $c=c_\varepsilon$ be as in Lemma~II.5, and put
+\begin{gather*}
+L=\bigl\lfloor(\log X)^{A}\bigr\rfloor,\qquad I=\bigl(L-\lceil L/2\rceil,L\bigr],\qquad H=|I|,\qquad \lambda=H\prod_{p\le L}\Bigl(1-\frac1p\Bigr),\\
+J=\Bigl\lceil\frac{\vartheta\lambda}{16d}\Bigr\rceil,\qquad q=\frac{2cd\,L^{\varepsilon}}{\vartheta\lambda\log^2L},
+\end{gather*}
+and \[J'=\lfloor L^{\varepsilon}/\log^4L\rfloor.\] Then $\lambda\asymp L/\log L$, $J\asymp_dL/\log L$, $q\to0$, $qL\ll_dL^{\varepsilon}/\log L$, and \[L^{\varepsilon}=(\log X)^{\varepsilon A}=o(\log X).\] For $n\in[X,2X)$ let $N(n)$ be the number of $k\in I$ with $x_k(n)=1$ (no prime $p\le k^d$ divides $n+k$), and $\Pi(n)$ the number of $k\in I$ with $n+k$ prime. If $n$ is exceptional, every open $k$ has $n+k$ prime, so $N(n)\le\Pi(n)$. If $\Pi(n)\ge J$, there are at least $\binom J{J'}$ sets of $J'$ prime offsets. Hence
+\[
+1[n\text{ exceptional}]\le(1-q)^{N(n)-J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U],
+\]
+since $N(n)<J$ gives $(1-q)^{N(n)-J}\ge1$.
+
+\emph{The prime term.} Replace ``prime'' by ``no prime factor below $y$'', valid since $n+k>y$, with $K'$ the least even integer at least $e^2\Lambda_{J'}$, so $K'=O(J'\log J')$, and $y=X^{1/(8K')}$. The Ford--Halberstam upper bound with blocks of dimension at most $J'$ and every $k_i=K'$ applies as in the first proof: \[\prod_iz_i^{k_i}\le y^{2K'}=X^{1/4}\] and \[W(U)\ge\exp(-O(J'\log J'+J'\log\log X))=X^{-o(1)}.\] As there, $W(U)\le(C\log L/\log y)^{J'}$, since $\nu_U(p)=J'$ for $L<p<y$. Using \[\binom H{J'}/\binom J{J'}\le(eH/J)^{J'}\] and $eH/J\le C_{d,\varepsilon}\log L$ (since $\vartheta$ depends on $\varepsilon$), the prime term is
+\[
+\ll X\Bigl(C_{d,\varepsilon}\log L\cdot\frac{8CK'\log L}{\log X}\Bigr)^{J'}\le X\Bigl(\frac{C'_{d,\varepsilon}J'\log J'\log^2L}{\log X}\Bigr)^{J'}\le Xe^{-J'}
+\]
+for large $X$, because \[J'\log J'\log^2L\le L^{\varepsilon}/\log L=o(\log X).\]
+
+\emph{The weighted term.} Since $(1-q)^{-J}\le e^{2qJ}$, it is enough to bound the sum of \[(1-q)^{N(n)}=\prod_{k\in I}(1-qx_k(n)).\] For $0\le q\le1$ and $0$-$1$ variables $x_k$, Bonferroni's inequalities hold with weights:
+\[
+\prod_k(1-qx_k)\le\sum_{r\le2m}(-q)^re_r(x)\le\prod_k(1-qx_k)+q^{2m+1}e_{2m+1}(x),
+\]
+as one sees by writing \[\prod_k(1-qx_k)=\mathbb{E}_\xi\prod_k(1-\xi_kx_k)\] with independent $\xi_k\in\{0,1\}$ of mean $q$, applying the ordinary inequalities for each $\xi$ and averaging, since $\mathbb{E}_\xi e_r(\xi x)=q^re_r(x)$. The left inequality is used for the integers and the right one in the periodic model. Take $2m+1$ the least odd integer at least $e^2\max(qL,L^{\varepsilon})$, so $2m+1=O(L^{\varepsilon})$ and \[q^{2m+1}e_{2m+1}(x)\le(eqL/(2m+1))^{2m+1}\le e^{-L^{\varepsilon}}.\] Each $e_r$ is a sum over sets $T\subseteq I$ with $|T|=r\le2m$ of counts of $n\in[X,2X)$ with $x_k(n)=1$ for $k\in T$. These are transferred as in Section~II.2, with blocks below $z=L^d$ and every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon}\log L)$. Then $E\le e^{-3L^{\varepsilon}}\log\log z$, \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O_d(L^{\varepsilon}\log^2L))=X^{o(1)}\] (here $\varepsilon A<1$ is used) and \[W(T)\ge\exp(-O(L^{\varepsilon}\log L))=X^{-o(1)},\] so \[\eta\le X^{-1/2}\le e^{-3L^{\varepsilon}}\] and each count is $XW(T)(1+O(e^{-2L^{\varepsilon}}))$, the case $W(T)=0$ being trivial. The total transfer error is at most \[Xe^{-2L^{\varepsilon}}\sum_Tq^{|T|}W(T)\le Xe^{-2L^{\varepsilon}}\sum_r\binom Hrq^r\le Xe^{-2L^{\varepsilon}}(1+q)^H\le Xe^{-L^{\varepsilon}},\] using $W(T)\le1$ and $qH\le qL=o(L^{\varepsilon})$. In the periodic model, condition on the residues modulo the primes $p\le L$, and let $A$ be the set of $k\in I$ with $\gcd(n+k,P_L)=1$. As in the proof of Lemma~II.2, the closed indicators $C_k=1-x_k$, $k\in A$, are nondecreasing functions of disjoint sets of negatively associated variables, and $1-qx_k=1-q+qC_k$ is nonnegative and nondecreasing in $C_k$; so
+\[
+\mathbb{E}\Bigl[\prod_{k\in A}(1-qx_k)\Bigm|\cdot\Bigr]\le\prod_{k\in A}(1-qu_k)\le e^{-q|A|/(2d)},\qquad u_k=\prod_{L<p\le k^d}\Bigl(1-\frac1p\Bigr)\ge\frac1{2d}
+\]
+for large $L$, by Mertens' theorem and $k>L/2$. Hence, by Lemma~II.5,
+\[
+\mathbb{E}(1-q)^{N}\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda/(2d)}\le2e^{-cL^{\varepsilon}/\log^2L}.
+\]
+Since \[2qJ\le q\vartheta\lambda/(8d)+2q=\tfrac c4L^{\varepsilon}/\log^2L+o(1),\] and the Bonferroni remainder and the transfer error add at most \[e^{2qJ}\cdot2e^{-L^{\varepsilon}}\le e^{-L^{\varepsilon}/2},\] the weighted term is \[\ll X e^{-\frac c2L^{\varepsilon}/\log^2L}.\]
+
+\emph{Conclusion.} \[E_d(2X)-E_d(X)\ll_{d,\varepsilon,A}X\bigl(\exp(-\tfrac c2L^{\varepsilon}/\log^2L)+\exp(-L^{\varepsilon}/\log^4L)\bigr),\] and with $L=\lfloor(\log X)^{A}\rfloor$ this is \[\ll X\exp(-(\log X)^{\varepsilon A-o(1)}).\] Given $c'<1$, take $\varepsilon<1/2$ and $A$ with $c'<\varepsilon A<1$, and sum over dyadic ranges. \qed
+
+\emph{A length depending on $X$.} The proof uses $\varepsilon A<1$ only to make four quantities small compared with $\log X$: $J'\log J'\log^2L$ (prime term), the exponent $O_d(L^{\varepsilon}\log^2L)$ in \[\prod_iz_i^{k_i}\le\exp(O_d(L^{\varepsilon}\log^2L))\] and the exponent $O(L^{\varepsilon}\log L)$ in the lower bound for $W(T)$ (transfer), and $3L^{\varepsilon}$ (for $\eta\le e^{-3L^{\varepsilon}}$). A small constant multiple of $\log X$ is enough for each: if \[\prod_iz_i^{k_i}\le X^{1/10}\] and $W\ge X^{-1/10}$, then $\eta\le X^{-7/10}$, and the prime term needs only that its base be at most $1/e$. Now take Lemma~II.4 with $\varepsilon=1/40$ ($\vartheta=1/2$, tail $\exp(-c\varepsilon L^{\varepsilon}/\log L)$, and $\log L$ in place of $\log^2L$ in $q$), every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+C_1L^{\varepsilon}$ with $C_1$ so large that \[e^{-C_1L^{\varepsilon}}(1+q)^H\le e^{-L^{\varepsilon}}\] (possible since now $qL\ll_dL^{\varepsilon}$), \[J'=\lfloor L^{\varepsilon}/\log L\rfloor,\] and
+\[
+L=\Bigl\lfloor\Bigl(\frac{\delta\log X}{(\log\log X)^2}\Bigr)^{1/\varepsilon}\Bigr\rfloor,
+\]
+with $\delta=\delta_d>0$ small. Then $\log L\sim40\log\log X$, so \[L^{\varepsilon}\log^2L\le2\cdot1600\,\delta\log X,\] and since $k_i\ll L^{\varepsilon}\log L$ all four quantities are at most $C_d\delta\log X$, which is at most $\frac1{10}\log X$ (and makes the base of the prime term at most $1/e$) once $\delta$ is small enough in terms of $d$. The two savings are \[\exp(-c\varepsilon L^{\varepsilon}/(2\log L))\] and $\exp(-L^{\varepsilon}/\log L)$, both at most $\exp(-c_d\log X/(\log\log X)^3)$. Lemma~II.5 is not needed here.
+
+\emph{Removing one more $\log\log X$.} Keep $\varepsilon=1/40$, $\vartheta=1/2$, $J=\lceil\lambda/(32d)\rceil$ and the same $L$, and use Lemma~II.6(b) in place of Lemma~II.4; let $c_1=5\cdot10^{-6}\varepsilon^2$ and $c_2=2\cdot10^{-6}\varepsilon^2$ be its constants. Three changes are made.
+
+First, the prime term. Split \[W(U)=\prod_{p\le L}(1-\nu_U(p)/p)\cdot\prod_{L<p<y}(1-\nu_U(p)/p).\] The second factor is at most $(C\log L/\log y)^{J'}$ as before. The first is the probability in the periodic model that all $n+k$, $k\in U$, are prime to $P_L$, so its sum over the $U\subseteq I$ with $|U|=J'$ is \[\mathbb{E}\binom S{J'}\le(4e\lambda/J')^{J'},\] provided $J'\le c_2L^{\varepsilon}$. With \[\binom J{J'}\ge(J/J')^{J'}\] and $\lambda/J\le32d$, the prime term is at most
+\[
+X\Bigl(128e\,d\,C\frac{\log L}{\log y}\Bigr)^{J'}(1+o(1))\le X\Bigl(\frac{C_dJ'\log J'\log L}{\log X}\Bigr)^{J'},
+\]
+where the remainders $O(X\eta W(U))$ are handled as before. Take $J'=\lfloor c_2L^{\varepsilon}\rfloor$; the factor $eH/J\asymp\log L$ of the earlier bound has disappeared.
+
+Second, the weight. Put $q=c_qL^{\varepsilon}/\lambda$ with $c_q=\min(c_2/(5e^3),\,8dc_1)$, and let $2m+1$ be the least odd integer at least $4e^3c_qL^{\varepsilon}$, so $2m+1\le c_2L^{\varepsilon}$. Since $x_k\le1[\gcd(n+k,P_L)=1]$, $e_r(x)\le\binom Sr$, so \[\sum_{|T|=r}W(T)=\mathbb{E}\,e_r(x)\le(4\lambda)^r/r!\] for $r\le2m+1$. The Bonferroni remainder is at most \[q^{2m+1}(4\lambda)^{2m+1}/(2m+1)!\le(4eq\lambda/(2m+1))^{2m+1}\le e^{-(2m+1)},\] and the transfer error is at most \[Xe^{-2L^{\varepsilon}}\sum_rq^r(4\lambda)^r/r!\le Xe^{-2L^{\varepsilon}+4c_qL^{\varepsilon}}\le Xe^{-L^{\varepsilon}};\] the bound $(1+q)^H$ is no longer used, and every $k_i$ is the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon}\log L)$.
+
+Third, the tail. In the model, \[\mathbb{E}(1-q)^N\le\Pr(|A|\le\lambda/2)+e^{-q\lambda/(4d)}\le e^{-c_1L^{\varepsilon}}+e^{-c_qL^{\varepsilon}/(4d)}.\] Since $2qJ\le c_qL^{\varepsilon}/(16d)+o(1)$ and $c_q/(16d)\le c_1/2$, the weighted term is $\ll Xe^{-c_qL^{\varepsilon}/(16d)}$.
+
+The four quantities of the previous paragraph are again at most $C_d\delta\log X$: \[J'\log J'\log L\le c_2L^{\varepsilon}\log^2L,\] \[\prod_iz_i^{k_i}\le\exp(O_d(L^{\varepsilon}\log^2L))\] and $W(T)\ge\exp(-O(L^{\varepsilon}\log L))$. So for $\delta$ small in terms of $d$ the two savings are $\exp(-c_qL^{\varepsilon}/(16d))$ and $\exp(-J')$, both at most $\exp(-c_d\log X/(\log\log X)^2)$ since \[L^{\varepsilon}\ge\delta\log X/(2(\log\log X)^2).\]
+
+\emph{A sharper $\Lambda_\kappa$.} In the bounds above the factor $\log L$ in $k_i=O(L^{\varepsilon}\log L)$, and the factor $\log J'$ in $K'$, come only from the term $2\kappa\log(2\kappa)$ of $\Lambda_\kappa$, which counts each prime $p\le2\kappa$ as $\log(2\kappa)$. These primes give at most \[\sum_{p\le2\kappa}\log p=\theta(2\kappa)<2.04\kappa\] in all, by~\cite[Theorem 9]{RS}, and the primes $p>2\kappa$ of a block give at most $2.7\kappa$ as before; so every block has $L_j\le5\kappa$. Hence every $k_i$ may be the least even integer at least $5e^2\kappa+3L^{\varepsilon}$, with $\kappa=2m+1$, so $k_i=O(L^{\varepsilon})$, and $K'$ the least even integer at least $5e^2J'$, so $K'=O(J')$; the bounds for $E$ hold as before since $k_i+1\ge e^2L_j$ in every block. Now \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O_d(L^{\varepsilon}\log L)),\] the base of the prime term is at most $C_dJ'\log L/\log X$, and $W(T)\ge(\log z)^{-\kappa}e^{-O(\kappa)}$, $W(U)\ge(\log y)^{-J'}e^{-O(J')}$ as in Section~II.2. Take
+\[
+L=\Bigl\lfloor\Bigl(\frac{\delta\log X}{\log\log X}\Bigr)^{1/\varepsilon}\Bigr\rfloor
+\]
+with $\delta=\delta_d$ small. Then \[L^{\varepsilon}\log L\le40\,\delta\log X,\] $J'\log L\le c_2L^{\varepsilon}\log L$, and the exponents $O(L^{\varepsilon}\log\log L)$ and $J'\log\log X+O(J')$ in the lower bounds for $W(T)$ and $W(U)$ are all at most \[C_d\delta\log X\le\frac1{10}\log X,\] and the base of the prime term is at most $1/e$. The two savings $\exp(-c_qL^{\varepsilon}/(16d))$ and $\exp(-J')$ are then at most $\exp(-c_d\log X/\log\log X)$. This proves the first statement of Theorem~\ref{thm9}.
+
+\emph{Many witnesses, and any $\varepsilon<1/2$.} Call $k\in I$ a witness for $n$ when $n+k$ is composite and $p(n+k)>k^d$, and let $W(n)$ be their number. Since $W$ decreases as $d$ grows we may assume $d\ge2$. Every open $k$ with $n+k$ composite is a witness, so $W(n)\ge N(n)-\Pi(n)$. Fix $0<\varepsilon<1/2$, let $\vartheta=\vartheta_\varepsilon$ be as in Lemma~II.5 and \[c_1=2\cdot10^{-5}\vartheta^2\varepsilon^2\] as in Lemma~II.6(c), and put $B=102/\varepsilon$, so that $S\le|A_1|\le51HV_1\le B\lambda$ for every $n$, by Lemma~II.6(a) and \[\lambda=HV_1\prod_{L^{\varepsilon}\le p\le L}(1-1/p)\ge\varepsilon HV_1/2.\] Put
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda}{64d}\Bigr\rceil,\qquad q=\frac{c_qL^{\varepsilon}}{\lambda},\qquad c_q=\min\Bigl(\frac1B,\frac{8dc_1}{\vartheta}\Bigr),\qquad J'=\lfloor L^{\varepsilon}\rfloor,
+\]
+with \[L=\lfloor(\delta\log X/\log\log X)^{1/\varepsilon}\rfloor,\] so $\log L\sim\varepsilon^{-1}\log\log X$ and \[L^{\varepsilon}\log L\le2\varepsilon^{-1}\delta\log X.\] If $W(n)<J$, then either $N(n)<2J$ or $\Pi(n)>N(n)-J\ge J$. Hence
+\[
+1[W(n)<J]\le(1-q)^{N(n)-2J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U],
+\]
+and since every exceptional $n$ has $W(n)=0$, this also bounds the exceptions. Run the last proof with two changes. First, Lemma~II.6(b) is replaced by the bound $S\le B\lambda$ for every $n$: it gives \[\mathbb{E}\binom S{J'}\le(eB\lambda/J')^{J'}\] for the prime term, and \[\sum_{|T|=r}W(T)\le\mathbb{E}\binom Sr\le(B\lambda)^r/r!\] for every $r$ in the weighted term, with no restriction on $r$. Second, the tail is that of Lemma~II.6(c). The prime term is at most \[X(eB\lambda/J\cdot C\log L/\log y)^{J'}(1+o(1))\le X(C_{d,\varepsilon}J'\log L/\log X)^{J'},\] since $\lambda/J\le64d/\vartheta$. In the weighted term take $2m+1$ the least odd integer at least $e^2L^{\varepsilon}$; since \[qB\lambda=Bc_qL^{\varepsilon}\le L^{\varepsilon},\] the Bonferroni remainder is at most \[(eqB\lambda/(2m+1))^{2m+1}\le e^{-L^{\varepsilon}}\] and the transfer error at most \[Xe^{-2L^{\varepsilon}}\sum_rq^r(B\lambda)^r/r!\le Xe^{-L^{\varepsilon}}.\] In the model \[\mathbb{E}(1-q)^N\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda/(2d)}\le e^{-c_1L^{\varepsilon}}+e^{-c_q\vartheta L^{\varepsilon}/(2d)},\] and $(1-q)^{-2J}\le e^{4qJ}$ with \[4qJ\le c_q\vartheta L^{\varepsilon}/(16d)+o(1)\le c_1L^{\varepsilon}/2+o(1).\] So the weighted term is \[\ll Xe^{-c_q\vartheta L^{\varepsilon}/(16d)}.\] With the sharper $\Lambda_\kappa$, every $k_i=O(L^{\varepsilon})$ and $K'=O(J')$, and the quantities to be kept below $\frac1{10}\log X$ are $O_d(L^{\varepsilon}\log L)$, $O(L^{\varepsilon}\log\log L)$ and $J'\log\log X+O(J')$, while the base of the prime term is \[O_{d,\varepsilon}(L^{\varepsilon}\log L/\log X);\] all are at most $C_{d,\varepsilon}\delta\log X$, respectively $C_{d,\varepsilon}\delta$. For $\delta$ small in terms of $d$ and $\varepsilon$ the two savings \[\exp(-c_q\vartheta L^{\varepsilon}/(16d))\] and $\exp(-J')$ are at most $\exp(-c\log X/\log\log X)$, and $J\ge aL/\log L$ with $a>0$ depending on $d$ and $\varepsilon$, since $\lambda\gg L/\log L$. This proves the last statement of Theorem~\ref{thm9}, and with it, for every $\varepsilon<1/2$, the bound $E_d(X)\ll X\exp(-c\log X/\log\log X)$ on a window of length \[(\delta\log X/\log\log X)^{1/\varepsilon}.\]
+
+\begin{remark}
+Theorem~\ref{thm9} contains Theorems~I.1 and~I.2. The first proof gives the exponent $1/160$, the second the first statement of Theorem~\ref{thm9}. Both proofs have been checked once.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm10}}\label{sec:pthm10}
+
+The proof is the second proof of Theorem~\ref{thm9} with the thresholds $k^d$ replaced by $e^{k^\theta}$; we give the changes. Fix $0<\theta<1$, $0<\varepsilon<s(\theta)$ and $A>0$ with $A(\theta+\varepsilon)<1$, let $\vartheta$ and $c=c_\varepsilon$ be as in Lemma~II.5, and let $L$, $I$, $H$, $\lambda$ be as there, with $L=\lfloor(\log X)^A\rfloor$. Call $k\in I$ open for $n$, $x_k(n)=1$, when no prime $p\le e^{k^\theta}$ divides $n+k$; an open $k$ with $n+k$ composite gives $p(n+k)>e^{k^\theta}$. Put $z=e^{L^\theta}$ and, for $k\in I$, \[u_k=\prod_{L<p\le e^{k^\theta}}(1-1/p).\] By Mertens' theorem, for large $L$,
+\[
+u_-:=\frac{\log L}{2L^\theta}\le u_k\le u_+:=\frac{4\log L}{L^\theta}\qquad(k\in I).
+\]
+Put
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda u_-}{16}\Bigr\rceil,\qquad q=\frac{2c\,L^{\varepsilon}}{\vartheta\lambda u_-\log^2L},\qquad J'=\Bigl\lfloor\frac{L^{\varepsilon}}{\log^4L}\Bigr\rfloor.
+\]
+Since $\lambda u_-\asymp L^{1-\theta}$ and $\varepsilon<1-\theta$, we have $J\asymp L^{1-\theta}$, $q\to0$ and $J'\le J$ for large $L$; also $qu_+H\ll L^{\varepsilon}/\log L$, because $u_+/u_-=8$ and $H/\lambda\ll\log L$. As before,
+\[
+1[n\text{ exceptional}]\le(1-q)^{N(n)-J}+\binom J{J'}^{-1}\sum_{\substack{U\subseteq I\\|U|=J'}}1[n+k\text{ prime }\forall k\in U].
+\]
+
+\emph{The prime term.} The bound of Section~\ref{sec:pthm9} holds word for word, except that now $eH/J\le C_\theta L^\theta$, so the prime term is
+\[
+\ll X\Bigl(C_\theta L^\theta\cdot\frac{8CK'\log L}{\log X}\Bigr)^{J'}\le X\Bigl(\frac{C'_\theta L^{\theta}J'\log J'\log L}{\log X}\Bigr)^{J'}\le Xe^{-J'},
+\]
+because \[L^\theta J'\log J'\log L\le L^{\theta+\varepsilon}=o(\log X).\]
+
+\emph{The weighted term.} The integer side uses \[\prod_k(1-qx_k)\le\sum_{r\le2m}(-q)^re_r(x)\] as before. In the periodic model, given the residues modulo the primes $p\le L$, the open indicators $x_k\le1_A(k)$ are nonincreasing functions of disjoint sets of the negatively associated variables of the proof of Lemma~II.2, so \[\mathbb{E}[e_r(x)\mid\cdot]\le e_r(u1_A)\le(u_+H)^r/r!.\] Hence \[\sum_{|T|=r}W(T)=\mathbb{E}\,e_r(x)\le(u_+H)^r/r!,\] and the Bonferroni remainder is at most $(equ_+H/(2m+1))^{2m+1}$. Take $2m+1$ the least odd integer at least $e^2\max(qu_+H,L^{\varepsilon})$, so $2m+1=O(L^{\varepsilon})$ and the remainder is at most $e^{-L^{\varepsilon}}$. The transfer is as in Section~\ref{sec:pthm9}, now with $\omega(p)$ the number of distinct classes $-k\bmod p$ with $k\in T$ and $p\le e^{k^\theta}$, since the threshold depends on $k$, and with blocks below $z=e^{L^\theta}$ and every $k_i$ the least even integer at least $e^2\Lambda_{2m+1}+3L^{\varepsilon}$: then $E\le e^{-3L^{\varepsilon}}\log\log z$, \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O(L^{\theta+\varepsilon}\log L))=X^{o(1)}\] (here $A(\theta+\varepsilon)<1$ is used), and \[W(T)\ge\exp(-O(L^{\varepsilon}\log L))=X^{-o(1)},\] so each count is $XW(T)(1+O(e^{-2L^{\varepsilon}}))$ and the total transfer error is at most
+\[
+Xe^{-2L^{\varepsilon}}\sum_rq^r\frac{(u_+H)^r}{r!}\le Xe^{-2L^{\varepsilon}+qu_+H}\le Xe^{-L^{\varepsilon}}.
+\]
+In the model, \[\mathbb{E}[\prod_{k\in A}(1-qx_k)\mid\cdot]\le\prod_{k\in A}(1-qu_k)\le e^{-qu_-|A|},\] so by Lemma~II.5
+\[
+\mathbb{E}(1-q)^N\le\Pr(|A|\le\vartheta\lambda)+e^{-q\vartheta\lambda u_-}\le2e^{-cL^{\varepsilon}/\log^2L}.
+\]
+Since \[2qJ\le q\vartheta\lambda u_-/8+2q=\tfrac c4L^{\varepsilon}/\log^2L+o(1),\] and the Bonferroni remainder and the transfer error add at most \[e^{2qJ}\cdot2e^{-L^{\varepsilon}}\le e^{-L^{\varepsilon}/2},\] the weighted term is \[\ll Xe^{-\frac c2L^{\varepsilon}/\log^2L}.\]
+
+\emph{Conclusion.} \[E^{\exp}_\theta(2X)-E^{\exp}_\theta(X)\ll X\exp(-(\log X)^{A\varepsilon-o(1)}).\] As $\varepsilon\uparrow s(\theta)$ and $A\uparrow1/(\theta+\varepsilon)$, $A\varepsilon$ takes every value below $s(\theta)/(\theta+s(\theta))$; summing over dyadic ranges proves the first statement of Theorem~\ref{thm10}. \qed
+
+\emph{The endpoint for $1/2<\theta<1$.} Take $\varepsilon=1-\theta<1/2$, let $\vartheta$, $c_1$ and $B=102/\varepsilon$ be as in the paragraph on many witnesses in Section~\ref{sec:pthm9}, so $S\le B\lambda$ for every $n$, and put $L=\lfloor\delta\log X\rfloor$, $z=e^{L^\theta}$, $u_\pm$ as above, and
+\[
+J=\Bigl\lceil\frac{\vartheta\lambda u_-}{32}\Bigr\rceil,\qquad q=\frac{c_qL^{\varepsilon}}{\lambda u_-},\qquad c_q=\min\Bigl(\frac1{8B},\frac{8c_1}{\vartheta}\Bigr),\qquad J'=\lfloor J/2\rfloor.
+\]
+Now \[\lambda u_-\asymp L^{1-\theta}=L^{\varepsilon},\] so $J\asymp L^{\varepsilon}$, $J'\asymp_\theta L^{\varepsilon}$, $J'\le J$ and $q$ is at most a constant multiple of $c_q$; we take $\delta$ and then $c_q$ smaller if needed, so that $q\le1/2$. The prime term: as in the paragraph on many witnesses, the sum over $U$ of the factor of $W(U)$ from the primes $p\le L$ is \[\mathbb{E}\binom S{J'}\le(eB\lambda/J')^{J'},\] and \[\lambda/J\le32/(\vartheta u_-)\ll L^\theta/\log L,\] so the base of the prime term is at most \[(eB\lambda/J)\cdot C\log L\cdot8K'/\log X\le C_\theta L^{\theta}K'/\log X,\] and with the sharper $\Lambda_\kappa$ ($K'=O(J')$) this is at most \[C'_\theta L^{\theta}J'/\log X\le C'_\theta\delta;\] for $\delta$ small it is at most $1/e$, and the prime term is at most $Xe^{-J'}$. The weighted term: \[\mathbb{E}[e_r(x)\mid\cdot]\le e_r(u1_A)\le(u_+S)^r/r!\le(u_+B\lambda)^r/r!,\] and \[qu_+B\lambda=8Bc_qL^{\varepsilon}\le L^{\varepsilon}.\] With $2m+1$ the least odd integer at least $e^2L^{\varepsilon}$ the Bonferroni remainder is at most $e^{-L^{\varepsilon}}$, and with every $k_i$ the least even integer at least $5e^2(2m+1)+3L^{\varepsilon}$, so $k_i=O(L^{\varepsilon})$, the transfer error is at most \[Xe^{-2L^{\varepsilon}+qu_+B\lambda}\le Xe^{-L^{\varepsilon}}:\] here \[\prod_iz_i^{k_i}\le z^{2k_1}=\exp(O(L^{\theta+\varepsilon}))=\exp(O(\delta\log X))\] and $W(T)\ge\exp(-O(L^{\varepsilon}\log L))$, both within $X^{\pm1/10}$ for $\delta$ small. In the model, by Lemma~II.6(c), \[\mathbb{E}(1-q)^N\le e^{-c_1L^{\varepsilon}}+e^{-c_q\vartheta L^{\varepsilon}},\] and $(1-q)^{-J}\le e^{2qJ}$ with \[2qJ\le c_q\vartheta L^{\varepsilon}/16+O(1)\le c_1L^{\varepsilon}/2+O(1).\] So
+\[
+E^{\exp}_\theta(2X)-E^{\exp}_\theta(X)\ll_\theta X\bigl(e^{-c_q\vartheta L^{\varepsilon}/16}+e^{-J'}\bigr)\ll X\exp\bigl(-c_\theta(\log X)^{1-\theta}\bigr),
+\]
+and summing over dyadic ranges proves the second statement of Theorem~\ref{thm10}. \qed
+
+\begin{remark}
+Theorem~\ref{thm10} contains Theorem~I.4. The proof has been checked once.
+\end{remark}
+
+\section{A census of the exceptions up to $2\cdot10^{13}$}\label{sec:census}
+This section reports measurements. They prove nothing about large $n$, and no proof in this paper uses them.
+
+\emph{The count.} By Section~I.2 an exception $n\ge2$ has $n+1=q$ prime, and then only odd $k\ge3$ with $k^4<n+k$ can be witnesses. The program \path{e681_census.c} counts, for a range $[A,B)$, the primes $q$ for which $n=q-1$ has no witness. It runs a segmented least-prime-factor sieve over the odd numbers, and for each prime $q$ scans the odd $k$ up to the first witness. It was checked against a direct test of every $k\ge1$ for all primes $q<2\cdot10^6$ and $d=1,2,3$, with the same exceptions in each case. For $d=2$ it gives:
+\begin{itemize}
+\item $[10^9,10^{10})$: $404{,}204{,}977$ primes, $2{,}746{,}218$ exceptions, the largest at $q=9{,}999{,}996{,}871$;
+\item $[10^{10},10^{11})$: $3{,}663{,}002{,}302$ primes, $2{,}605{,}262$ exceptions, the largest at $q=99{,}999{,}696{,}151$;
+\item $[10^{12},10^{13})$: $308{,}457{,}624{,}821$ primes and $79{,}373$ exceptions; in the nine intervals $[j\cdot10^{12},(j+1)\cdot10^{12})$, $j=1,\dots,9$, there are $53{,}725$, $13{,}987$, $5{,}476$, $2{,}613$, $1{,}485$, $878$, $514$, $409$ and $286$;
+\item $[10^{13},2\cdot10^{13})$: $329{,}830{,}372{,}432$ primes and $701$ exceptions; in the ten intervals of length $10^{12}$ there are $197$, $117$, $99$, $64$, $57$, $64$, $29$, $30$, $21$ and $23$, and the largest is at $q=19{,}996{,}062{,}097{,}909$.
+\end{itemize}
+The range $[10^{11},10^{12})$ was not counted. The share of exceptions among the primes falls from about $1.5\cdot10^{-6}$ near $10^{12}$ to about $7\cdot10^{-10}$ near $2\cdot10^{13}$, roughly like $q^{-3}$ there.
+
+\emph{A model.} The program \path{e681_model.c} computes a heuristic chance that a prime $q$ is an exception. It takes the classes of $q$ modulo the primes up to $47$ as they are, treats the other primes as random and the offsets as independent, and gives an open offset $k$ the chance $w_k$ of being a witness: the chance that $n+k$ has no prime factor up to $k^2$ (Mertens' product with the factors $1-1/(p-1)$ that the primality of $q$ imposes, times $e^{\gamma}\omega(u)$ with Buchstab's function $\omega$ and $u=\log(n+k)/\log k^2$), less the chance that $n+k$ is prime (the Hardy--Littlewood constant of the pair $q,q+k-1$). The chance of an exception is then $\prod_k(1-w_k)$, averaged over sampled primes. The measured counts divided by the model's are $1.06$, $1.05$, $0.92$ and $0.83$ on the four ranges above; the model follows the fall, but the ratio drifts downwards with the height. The model gives about $141$ exceptions in $[2\cdot10^{13},10^{14})$ and $0.4$ in $[10^{14},10^{15})$. If the drift continues, these are overestimates. In the author's reading, the largest exception is likely to lie below $10^{14}$; this is a model prediction, not a result.
+
+
+\section{Remarks}\label{sec:remarksIII}
+
+Theorem~\ref{thm9} does not reach $E_d(X)\ll X^{1-\delta}$: the windows used have length a power of $\log X$, and the transfer needs $z^{O(L^{\varepsilon})}$ to be at most a small power of $X$. In the author's reading, the new part of this paper is the bounds of Theorems~\ref{thm9} and~\ref{thm10}, with the count of witnesses, which combine the lower tails of Paper~II with weighted Bonferroni inequalities and the Brun--Hooley sieve.
+
+\begin{thebibliography}{9}
+\bibitem{B} T.~F. Bloom, Erd\H{o}s Problems, Problem 681, \url{https://www.erdosproblems.com/681}.
+\bibitem{FH} K.~Ford and H.~Halberstam, The Brun--Hooley sieve, \emph{J. Number Theory} \textbf{81} (2000), 335--350; \url{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}.
+\bibitem{RS} J.~B. Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\bibitem{PI} M.~Osman, Erd\H{o}s Problem 681, I: density zero and moments of reduced residues, working draft, 27 December 2026 (Paper I).
+\bibitem{PII} M.~Osman, Erd\H{o}s Problem 681, II: lower tails for reduced residues and the rate at $\theta=1$, working draft, 27 December 2026 (Paper II).
+\end{thebibliography}
+
+\section*{AI assistance}
+Parts of this work were developed with the help of AI assistants (ChatGPT and Claude), used for discussion, literature search, checking of arguments and computation. Meta AI was used subsequently to review later drafts. The author checked the statements and proofs and is responsible for any error.
+
+\bigskip
+\noindent Contact: \texttt{mohamedosmannn2999@gmail.com}
+
+\end{document}
